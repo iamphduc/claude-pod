@@ -6,6 +6,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 - **`/pod:report` is removed.** `/pod:code` and `/pod:autopilot` write the plan report at plan end, and `/pod:report` repeated that step by hand, with less in it: no final PR, so no review verdict and no feature details. Every plan that reaches plan end still gets its report in `pod-docs/reports/`.
 - **The reporter has one mode.** Its **final PR** field is now required, so it always writes the feature details, and it no longer reads an old plan's `## Queue log`. The page template moved to `skills/code/report-page.html`.
+- **Plan end waits for the report.** `/pod:code` and autopilot no longer run the reporter in the background: the plan-end hand-back comes after the report is written. Before, the hand-back could come first, so closing the session lost the report and the feature details, and the reporter's worktree could still exist when step 6 checked for none.
 
 ## pod 0.19.0 — 2026-11-27
 
