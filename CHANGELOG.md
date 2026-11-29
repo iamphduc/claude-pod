@@ -2,6 +2,12 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.22.0 — 2026-11-29
+
+- **`/pod:research` picks the angles that fit the idea.** It used to give its researchers the first angles in a fixed order (what exists, then gaps, then how it's built), so an idea like storing API keys safely never got a researcher on risks unless it ran 5. Now it picks how many researchers and which angles fit, still at most 3 (5 with `--deep`), and tells you the angles in one line.
+- **`/pod:research` no longer brings back parked ideas.** `/pod:plan` does it right after, so research stays on the idea you asked about and doesn't search again for an idea you already have. `/pod:plan` and `/pod:task` still bring parked ideas back.
+- **`/pod:research` follows the skill template,** and the CI shape check now covers it.
+
 ## pod 0.21.0 — 2026-11-28
 
 - **`/pod:ship` runs a small idea as a task without asking.** Before, it stopped to ask "Run it as `/pod:task` instead of a plan?". Now, when the idea is one change, it says so and why in one line, then runs `/pod:task`. A task still ends in a reviewed PR that you merge. `/pod:plan` run on its own still asks. The new eval `ship-small-task` checks that a small idea gets no question and no interview, and that the task starts.
