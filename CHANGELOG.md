@@ -5,7 +5,6 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 ## pod 0.22.0 — 2026-11-29
 
 - **`/pod:research` picks the angles that fit the idea.** It used to give its researchers the first angles in a fixed order (what exists, then gaps, then how it's built), so an idea like storing API keys safely never got a researcher on risks unless it ran 5. Now it picks how many researchers and which angles fit, still at most 3 (5 with `--deep`), and tells you the angles in one line.
-- **`/pod:research` no longer brings back parked ideas.** `/pod:plan` does it right after, so research stays on the idea you asked about and doesn't search again for an idea you already have. `/pod:plan` and `/pod:task` still bring parked ideas back.
 - **`/pod:research` follows the skill template,** and the CI shape check now covers it.
 
 ## pod 0.21.0 — 2026-11-28

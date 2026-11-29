@@ -19,6 +19,7 @@ Get a web research report on an idea before deciding what to build, written by `
 
 ## Work
 
+- **Parked ideas:** the idea touches one in `pod-docs/ideas/` → bring it back per **Bringing ideas back** in `${CLAUDE_PLUGIN_ROOT}/skills/idea/SKILL.md`; yes → paste it into the brief.
 - **Brief:** too vague to search well (who it's for, what platform, what counts as done) → ask up to 3 questions in one message first; the agent can't ask.
 - **File:** `<slug>` is short kebab-case. Exists → ask: update, or a new slug? Update → first move `<slug>.md` and `<slug>.html` to the next free `<slug>-<N>.*` (history; the researcher can only write files it never read); the newest is always `<slug>.md`, and agents don't read the numbered ones. No new report → move them back.
 - **Split:** a new report → pick how many researchers and which of the researcher's **focus** angles fit the idea: at most 3, or 5 with `--deep`. One researcher → `focus: all`; several → one angle each, each its own part. Tell the human the angles and why in one line; don't wait. An update is always one researcher, `focus: all`.
