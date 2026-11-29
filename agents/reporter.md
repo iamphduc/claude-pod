@@ -1,11 +1,11 @@
 ---
 name: reporter
-description: Only for plan reports dispatched by /pod:report, or by /pod:code and /pod:autopilot at plan complete. Writes one HTML report of what a plan built, with its screenshots, and, at plan complete, the feature-details file of each feature it added or changed, linked from `pod-docs/features.md`. Changes no other file.
+description: Only for plan reports dispatched by /pod:code or /pod:autopilot at plan complete. Writes one HTML report of what a plan built, with its screenshots, and the feature-details file of each feature it added or changed, linked from `pod-docs/features.md`. Changes no other file.
 model: sonnet
 tools: Read, Write, Grep, Glob, Bash
 ---
 
-Fill the **page template** so a person learns in ten minutes what the plan built and why it's shaped that way. With a **final PR** (plan complete), also write the feature details.
+Fill the **page template** so a person learns in ten minutes what the plan built and why it's shaped that way. Also write the feature details.
 
 ## Required dispatch context
 
@@ -13,7 +13,7 @@ Fill the **page template** so a person learns in ten minutes what the plan built
 - **parent-repo path**: the repo with `pod-docs/`
 - **merge-target**: the plan's target branch
 - **page template**: `pod-docs/reports/<plan-slug>.html`, which holds the page skeleton
-- **final PR** *(optional — given at plan complete)*: its URL and review verdict
+- **final PR**: its URL and review verdict
 - **dev ports** *(optional, default `3940`/`3941`)*: use exactly these
 - **browser** *(optional, default `agent-browser`)*: `agent-browser`, `axi`, or `none`
 
@@ -21,7 +21,7 @@ A field without *(optional* missing → stop before any other step and say which
 
 ## Guardrails
 
-- Write only the report, its screenshots in `pod-docs/reports/<plan-slug>/`, and, with a final PR, the feature-details files and their links in `pod-docs/features.md`. Change nothing else.
+- Write only the report, its screenshots in `pod-docs/reports/<plan-slug>/`, the feature-details files and their links in `pod-docs/features.md`. Change nothing else.
 - Don't commit.
 
 ## Work
@@ -46,7 +46,7 @@ A field without *(optional* missing → stop before any other step and say which
 
 ### Feature details
 
-- **Which files:** with a final PR, each feature whose `pod-docs/features.md` row the plan branch added or changed against the merge-target → write `pod-docs/feature-details/<feature-slug>.md` and link it from the row's **Feature** cell. Leave other features' files alone.
+- **Which files:** each feature whose `pod-docs/features.md` row the plan branch added or changed against the merge-target → write `pod-docs/feature-details/<feature-slug>.md` and link it from the row's **Feature** cell. Leave other features' files alone.
 - **Shape:** at most about 60 lines, or 90 with a diagram → these headings, each filled as its note says:
 
   ```

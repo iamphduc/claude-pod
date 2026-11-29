@@ -2,9 +2,15 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
-## pod 0.20.0 — 2026-11-28
+## pod 0.21.0 — 2026-11-28
 
 - **`/pod:ship` runs a small idea as a task without asking.** Before, it stopped to ask "Run it as `/pod:task` instead of a plan?". Now, when the idea is one change, it says so and why in one line, then runs `/pod:task`. A task still ends in a reviewed PR that you merge. `/pod:plan` run on its own still asks. The new eval `ship-small-task` checks that a small idea gets no question and no interview, and that the task starts.
+
+## pod 0.20.0 — 2026-11-28
+
+- **`/pod:report` is removed.** `/pod:code` and `/pod:autopilot` write the plan report at plan end, and `/pod:report` repeated that step by hand, with less in it: no final PR, so no review verdict and no feature details. Every plan that reaches plan end still gets its report in `pod-docs/reports/`.
+- **The reporter has one mode.** Its **final PR** field is now required, so it always writes the feature details. The page template moved to `skills/code/report-page.html`.
+- **A failed report is written again on resume.** The reporter runs in the background at plan end. If it stopped before it filled the page, for example because the session closed, the next `/pod:code` or `/pod:autopilot` on the plan runs it again, before the merged-plan cleanup. Before, `/pod:report` was the only way to write it again.
 
 ## pod 0.19.1 — 2026-11-28
 
