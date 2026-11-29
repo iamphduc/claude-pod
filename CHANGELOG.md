@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.22.0 — 2026-11-29
+
+- **`/pod:ship` asks about the GitHub repo at its go check.** On a project with no GitHub repo, init stopped to ask before it created the repo and pushed, and then the go check stopped again. Now the go check lists each GitHub step with the repo's name and visibility, and `go` approves them with the plan. Ship runs them right after `go`, before autopilot. Nothing is created on GitHub before `go`. `/pod:init` on its own still asks before each step. The new eval `ship-no-repo` checks that the go check says `go` covers the GitHub steps.
+
 ## pod 0.21.0 — 2026-11-28
 
 - **`/pod:ship` runs a small idea as a task without asking.** Before, it stopped to ask "Run it as `/pod:task` instead of a plan?". Now, when the idea is one change, it says so and why in one line, then runs `/pod:task`. A task still ends in a reviewed PR that you merge. `/pod:plan` run on its own still asks. The new eval `ship-small-task` checks that a small idea gets no question and no interview, and that the task starts.
