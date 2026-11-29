@@ -1,4 +1,4 @@
-# A pod project whose plan `demo` has finished its sprints, with its final PR open. Used by: review-dispatch-plan, queue-review-label, plan-end-report, plan-end-resume-report.
+# A pod project whose plan `demo` has finished its sprints, with its final PR open. Used by: review-dispatch-plan, queue-review-label, plan-end-report, plan-end-resume-report, autopilot-resume-report.
 # The case adds its own files, then runs pod_commit.
 set -e
 . "$(dirname "${BASH_SOURCE[0]}")/pod-project.sh"
