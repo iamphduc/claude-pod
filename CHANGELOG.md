@@ -2,6 +2,13 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.23.0 — 2026-11-30
+
+- **`/pod:init` follows the skill template,** and the CI shape check now covers it. Its description says only when to use it. Its report has three parts: each setup item as `ready`, `fixed` or `missing — <fix>`; what to review; and the next command.
+- **A first commit `/pod:init` suggests leaves out `pod-docs/`.** On an empty remote, init tells you how to make the first commit. In a hands-on test it suggested `git add README.md pod-docs` in 1 of 2 runs, which would put pod's setup on the merge-target. Pod's setup still reaches it only through the plan's final PR.
+- **`/pod:init` checks only `gh` before the GitHub steps.** A missing or logged-out `gh` still skips them and reports the fix, such as `gh: not logged in — gh auth login`. It no longer checks `git` first.
+- **Fewer rules, same behavior:** the "keep merge-target the same during a plan" advice stays only in `pod-docs/config.md`, where you edit it, and "ask before each GitHub step" is said once, in the guardrails. On an empty repo, init still skips the scout and CI, even when you ask for CI; the first sprint adds both.
+
 ## pod 0.22.0 — 2026-11-29
 
 - **`/pod:research` picks the angles that fit the idea.** It used to give its researchers the first angles in a fixed order (what exists, then gaps, then how it's built), so an idea like storing API keys safely never got a researcher on risks unless it ran 5. Now it picks how many researchers and which angles fit, still at most 3 (5 with `--deep`), and tells you the angles in one line.

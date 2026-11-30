@@ -1,37 +1,42 @@
 ---
 name: init
-description: Use when the user types /pod:init or asks to set up pod in a project. Creates the project-owned docs in pod-docs/ (codebase brief, decisions, handoff queue, plans/sprints folders) without overwriting anything. Also when the user asks to update pod's docs.
+description: Use when the user types /pod:init or asks to set up pod in a project, or to update pod's docs.
 ---
 
-Set up the project's pod files so the other commands can run, then stop.
+Set up a project so the other pod commands can run: pod's docs in `pod-docs/`, a map of the code, and a GitHub `origin` with a first commit. The human gets what is ready, what was fixed, what is still missing, and the next command.
 
-**Guardrails:** never overwrite or delete an existing file. **Ask before anything that creates things off this machine** (a GitHub repo, a push). Commit nothing; `/pod:code` commits pod's setup to the plan branch.
+## Guardrails
 
-## Docs version
+- Never overwrite or delete an existing file.
+- Ask before each step that creates something off this machine, such as a GitHub repo or a push.
+- Commit nothing: pod never commits to the merge-target, and `/pod:code` commits pod's setup to the plan branch. A first commit you suggest leaves out `pod-docs/`.
 
-Every pod skill reads this before touching pod's files. The current version is **2**.
+## Work
 
-- `pod-docs/README.md` has a `pod docs: <N>` line → version N.
-- No such line, but `docs/codebase-structure.md` or `docs/handoff-queue.md` exists → version 1 (pod's files in `docs/`, before `pod-docs/`).
-- Neither → not set up: `/pod:init` sets it up; skills that only write to `pod-docs/` create what they need.
-- Not version 2 → every skill, this one included, stops and changes nothing: `pod's docs here are version <N>; this pod reads version 2.` Version 1 (in `docs/`) → add `To move them, run: node ${CLAUDE_PLUGIN_ROOT}/skills/init/upgrade-docs-v1.js` with the real path; newer → add `Update pod.`
+### Docs version
 
-**Set up** means `pod-docs/codebase-structure.md` exists, the repo has an `origin`, and a first commit.
+- **Current version:** **2**. Every pod skill checks the version before it touches pod's files.
+- **Version line:** `pod-docs/README.md` has a `pod docs: <N>` line → version N.
+- **Version 1:** no such line, but `docs/codebase-structure.md` or `docs/handoff-queue.md` exists → version 1 (pod's files in `docs/`, before `pod-docs/`).
+- **Not set up:** neither → `/pod:init` sets it up; skills that only write to `pod-docs/` create what they need.
+- **Other version:** not version 2 → every skill, this one included, stops and changes nothing: `pod's docs here are version <N>; this pod reads version 2.` Version 1 → add `To move them, run: node ${CLAUDE_PLUGIN_ROOT}/skills/init/upgrade-docs-v1.js` with the real path; newer → add `Update pod.`
+- **Set up:** pod counts a project as set up when `pod-docs/codebase-structure.md` exists, the repo has an `origin`, and a first commit.
 
-## Config
+### Config
 
-`pod-docs/config.md` holds the project's `merge-target`: the branch plans go to through their final PR. pod reads it and never writes it; the human edits it.
+- **Merge-target:** the branch plans go to through their final PR. A `--merge-target` flag wins, then `merge-target` in `pod-docs/config.md`, then origin's default branch (no file, or an empty value). The human edits that file; pod only reads it.
 
-- **Which value wins:** a `--merge-target` flag, then this file, then origin's default branch. No file, or an empty value → the default.
-- **During a plan:** the plan's branch is cut from its merge-target, so keep it the same until the plan ends.
+### Setup
 
-## Setup
+- **Docs:** copy `${CLAUDE_PLUGIN_ROOT}/skills/init/scaffold/pod-docs/` into `pod-docs/`, skipping files that exist.
+- **Map:** the repo has application code, and the brief still has `<!-- … -->` placeholders or `pod-docs/features.md` has no rows → dispatch `pod:scout` with only the repo root and relay its summary. An empty repo gets its map from the first sprint's bootstrap.
+- **CI:** only when the human asks → add `.github/workflows/pod-ci.yml` per **Bootstrap CI** in `${CLAUDE_PLUGIN_ROOT}/agents/sprint-planner.md`, for the brief's runtime, and fill the brief's `## CI`. gitleaks is free for personal repos; an organization needs a `GITLEAKS_LICENSE` secret.
+- **CI in an empty repo:** the human asks for CI and the repo has no application code → skip it and say the first sprint's bootstrap adds it.
+- **Tools:** `gh` is missing or not logged in → report the fix and skip the GitHub steps.
+- **Ready to run:** no GitHub repo → create one (private unless told otherwise) whose first commit comes from GitHub, and base the local branch on it. Local commits but no `origin` → create it and push them. Anything else, such as an empty remote or a clashing local file → tell the human how to get a first commit.
 
-- **Docs:** copy `${CLAUDE_PLUGIN_ROOT}/skills/init/scaffold/pod-docs/` into `pod-docs/`, skipping files that exist. Report what was created and what was already there.
-- **Empty repo** (no application code): skip the scout and CI; the plan's first sprint bootstraps both.
-- **Map the project:** `pod-docs/codebase-structure.md` still has `<!-- … -->` placeholders, or `pod-docs/features.md` has no rows → dispatch `pod:scout` with only the repo root (its file has the rest) and relay its summary.
-- **CI:** the human asks for CI → add `.github/workflows/pod-ci.yml` as the **Bootstrap CI** rule in `${CLAUDE_PLUGIN_ROOT}/agents/sprint-planner.md` describes, for the brief's runtime (gitleaks is free for personal repos; an organization needs a `GITLEAKS_LICENSE` secret). Update `## CI`.
-- **Tools:** `git` and `gh` are installed and `gh` is logged in → else report each missing one with its fix in **Ready to run**, e.g. `gh: not logged in — gh auth login`, and hold the GitHub steps until it's fixed.
-- **Ready to run:** `/pod:code` and `/pod:autopilot` need an `origin` remote with a first commit. No GitHub repo → create one (private unless told otherwise) whose first commit comes from GitHub, and base the local branch on it; local commits but no `origin` → create the repo and push them. Anything else (an empty remote, a local file that clashes) → tell the human how to get a first commit there. Wait for a yes before each step. Report each as `ready` / `fixed` / `missing — <fix>`.
+## Hand back
 
-Finish by telling the human to review the brief, `pod-docs/features.md`, and any new known issues (the **Smoke recipe** is required — engineers use it to run and check every slice), record decisions in `pod-docs/decisions.md` as they're made. Then run `/pod:plan` — or, if a plan already exists, `/pod:sprint` or `/pod:autopilot`.
+- **Setup:** each of docs, map, origin, and CI if added, as `ready` / `fixed` / `missing — <fix>`, such as `gh: not logged in — gh auth login`. For docs, which files were created and which were already there.
+- **Review:** the brief, `pod-docs/features.md`, and any new known issues. The brief's **Smoke recipe** must be right: engineers run it to check every slice. Record decisions in `pod-docs/decisions.md` as they're made.
+- **Next:** `/pod:plan`, or `/pod:sprint` or `/pod:autopilot` if a plan exists.
