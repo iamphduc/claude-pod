@@ -56,7 +56,7 @@ A step that touches a one-way door or security is always `Read`. Name what to ch
 
 ## Try it
 
-The final plan PR only, after `## Risks`: a `## Try it` heading, then at most 8 numbered steps to run in the app, each `<N>. <one action> → <what you should see>`. Give one step per user-facing change, in the order a person meets them. A changed feature with nothing new to see, such as reworded docs, gets no step. pod-flow shows these steps as the plan's checklist. A plan with no user-facing change leaves out the section.
+The final plan PR only, after `## Risks`: a `## Try it` heading, then at most 8 numbered steps to run in the app, each `<N>. <one action> → <what you should see>`. Give one step per user-facing change, in the order a person meets them. A changed feature with nothing new to see, such as reworded docs, gets no step. A plan with no user-facing change leaves out the section.
 
 ## Proof
 
