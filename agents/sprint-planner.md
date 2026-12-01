@@ -39,7 +39,7 @@ Draft the next `planned` sprint of `pod-docs/plans/<plan-slug>.md` as a sprint d
 
 - **Bootstrap:** no application code → wave 1 is `B1` alone (`Bootstrap: …`), the thinnest runnable stack with one passing test. JavaScript uses pnpm unless the plan names another.
 - **Bootstrap brief:** `B1` fills the brief's **Stack & conventions**, **`## Smoke recipe`** (install, start commands with ports from env on `127.0.0.1`, a `Verification:` command), and **`## CI`** → `## CI` is `none` unless Key decisions ask for CI.
-- **Bootstrap CI:** `## CI` isn't `none` → `B1` adds `.github/workflows/pod-ci.yml`: on `pull_request` and on push to the merge-target, a **verify** job running `Verification:` and a **secrets** job (`gitleaks/gitleaks-action@v2`).
+- **Bootstrap CI:** `## CI` isn't `none` → `B1` adds `.github/workflows/pod-ci.yml`: on `pull_request` and on push to the merge-target, a **verify** job running `Verification:`.
 - **The look:** `## Look` isn't `none` → the first sprint with UI gets `L1` (`Look: …`): tokens, self-hosted fonts, and base controls, tested for token values and 4.5:1 contrast. Every UI slice depends on it, uses only its tokens, and has `[manual]` checks at desktop and 375 px.
 
 ### Write the sprint doc
