@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.24.0 — 2026-12-01
+
+- **pod's CI no longer runs a gitleaks secret scan.** The workflow `B1` or `/pod:init` adds now has only the **verify** job. The scan used `gitleaks/gitleaks-action`, which reads only a branch's own non-merge commits. A wave PR is made of merges, so its slices' commits were never scanned and the job passed with 0 commits read. Across about 2,600 commits in pod projects, it had no real secret to find. Projects set up before 0.24 keep their `secrets` job until you remove it from `.github/workflows/pod-ci.yml`. For a secret check, turn on GitHub's secret scanning and push protection, which are free on public repos.
+
 ## pod 0.23.0 — 2026-11-30
 
 - **`/pod:init` follows the skill template,** and the CI shape check now covers it. Its description says only when to use it. Its report has three parts: each setup item as `ready`, `fixed` or `missing — <fix>`; what to review; and the next command.

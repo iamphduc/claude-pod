@@ -30,7 +30,7 @@ Set up a project so the other pod commands can run: pod's docs in `pod-docs/`, a
 
 - **Docs:** copy `${CLAUDE_PLUGIN_ROOT}/skills/init/scaffold/pod-docs/` into `pod-docs/`, skipping files that exist.
 - **Map:** the repo has application code, and the brief still has `<!-- … -->` placeholders or `pod-docs/features.md` has no rows → dispatch `pod:scout` with only the repo root and relay its summary. An empty repo gets its map from the first sprint's bootstrap.
-- **CI:** only when the human asks → add `.github/workflows/pod-ci.yml` per **Bootstrap CI** in `${CLAUDE_PLUGIN_ROOT}/agents/sprint-planner.md`, for the brief's runtime, and fill the brief's `## CI`. gitleaks is free for personal repos; an organization needs a `GITLEAKS_LICENSE` secret.
+- **CI:** only when the human asks → add `.github/workflows/pod-ci.yml` per **Bootstrap CI** in `${CLAUDE_PLUGIN_ROOT}/agents/sprint-planner.md`, for the brief's runtime, and fill the brief's `## CI`.
 - **CI in an empty repo:** the human asks for CI and the repo has no application code → skip it and say the first sprint's bootstrap adds it.
 - **Tools:** `gh` is missing or not logged in → report the fix and skip the GitHub steps.
 - **Ready to run:** no GitHub repo → create one (private unless told otherwise) whose first commit comes from GitHub, and base the local branch on it. Local commits but no `origin` → create it and push them. Anything else, such as an empty remote or a clashing local file → tell the human how to get a first commit.
