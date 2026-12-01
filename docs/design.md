@@ -120,7 +120,7 @@ A `/pod:task` change skips the whole plan machinery — no sprint doc, no smoke 
 
 ## PR bodies
 
-Every PR pod opens has the same body (`skills/code/pr-template.md`), in two layers. The top layer is for your merge choice: what changes and why, a **review guide**, and the risks. The folded **Proof** holds what the agents must show: the repro, each test's red and green commits, the checks run, and the browser rows.
+Every PR pod opens has the same body (`skills/code/pr-template.md`), in two layers. The top layer is for your merge choice: what the PR does in one sentence, a **What changed** list by behavior, the risks, and then a **review guide** that links each step's diff. The folded **Proof** holds what the agents must show: the repro, each test's red and green commits, the checks run, and the browser rows.
 
 - **The review guide is the story of the change.** It lists the steps in the order they were built, and each step links to only its own diff: a commit, a slice's merge, or a fix. You read the PR step by step instead of as one wall of diff. Reviewing in commit order is the core of [Reviewer First Pull Requests](https://www.5xx.engineer/2025/02/13/rfprs.html), and Warp's agent skill puts the guide right after the summary ([write-pr-description](https://github.com/warpdotdev/common-skills/blob/8792394ff1b655e0af451b8fabb68ef0cfcbd208/.agents/skills/write-pr-description/SKILL.md)).
 - **Weights say where to spend your attention.** `Read` marks logic, data, contracts, one-way doors, and security. `Skim` marks tests, renames, and docs. `Done` marks waves reviewed earlier. You read less, but you read the right parts.

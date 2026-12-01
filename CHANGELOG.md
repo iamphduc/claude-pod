@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.25.0 — 2026-12-01
+
+- **Pod's PR bodies open with what changed.** The summary is one sentence on what the PR does and why. A new **What changed** list follows, with one bullet per change a person notices, named by its area and told as behavior. Before, a PR with five changes packed them into one paragraph. Then come the risks, Try it on a final plan PR, and the **Review guide** with each step's diff link, which used to come before the risks. The folded Proof is unchanged.
+- **A two-way Door line is the bare `Door: two-way`.** PRs had added an undo with every commit ID even when the change was two-way, so the first line you read was a list of IDs. A one-way door still gives its `undo:`, which `/pod:code` copies into the queue.
+
 ## pod 0.24.0 — 2026-12-01
 
 - **pod's CI no longer runs a gitleaks secret scan.** The workflow `B1` or `/pod:init` adds now has only the **verify** job. The scan used `gitleaks/gitleaks-action`, which reads only a branch's own non-merge commits. A wave PR is made of merges, so its slices' commits were never scanned and the job passed with 0 commits read. Across about 2,600 commits in pod projects, it had no real secret to find. Projects set up before 0.24 keep their `secrets` job until you remove it from `.github/workflows/pod-ci.yml`. For a secret check, turn on GitHub's secret scanning and push protection, which are free on public repos.
