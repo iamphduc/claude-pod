@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Dispatch, TreeLine } from '../types'
-import { buildTree, fit, foldKey, GLYPH, header, isFoldable, latestHalt, mainCheckout, milestones, parseDispatch, parseQueue, parsePlan, parseSprint, prefixes, pullOf, questionGlyph, short, snapshot, tryItSteps, turnTokens, uncheckedReminder, visibleLines } from './model'
+import { buildTree, fit, foldKey, GLYPH, header, isFoldable, latestHalt, mainCheckout, parseDispatch, parseQueue, parsePlan, parseSprint, prefixes, pullOf, questionGlyph, snapshot, turnTokens, visibleLines } from './model'
 import type { PlanDoc, SprintDoc } from './model'
 
 const PANE = 'pod-flow'
@@ -17,12 +17,7 @@ const tokens = atom({ plugin: 'pod-flow', key: 'tokens' } as const, {} as Record
 const planShown = atom({ plugin: 'pod-flow', key: 'planShown' } as const, '')
 const NO_PLAN = 'No plan in pod-docs/plans yet.'
 
-/** A check's whole text, as it opens: the full sentence, or the name and how to reach it. */
-const checkText = (row: TreeLine) => row.detail ?? [row.text, row.note].filter(Boolean).join(' · ')
 const emptyNote = atom({ plugin: 'pod-flow', key: 'emptyNote' } as const, NO_PLAN)
-// The hand-back's checklist: what you ticked, and whether you pressed Run app. Yours alone, never in pod's docs.
-const ticked = atom({ plugin: 'pod-flow', key: 'ticked' } as const, [] as string[])
-const isAppRunning = atom({ plugin: 'pod-flow', key: 'isAppRunning' } as const, false)
 // The hand-back PR you said continue after, once merged: its part folds to one line.
 const handBackClosed = atom({ plugin: 'pod-flow', key: 'handBackClosed' } as const, 0)
 
@@ -39,31 +34,12 @@ const PULL_CHECK_MS = 30_000
 
 let isTimerOn = false
 let refreshing: Promise<void> = Promise.resolve()
-let told: Set<string> | undefined
 const lastSeen: Record<string, number> = {}
 const merged = new Set<number>()
 const pullCheckedAt: Record<number, number> = {}
-const bodyOf: Record<number, string> = {}
-const bodyAskedAt: Record<number, number> = {}
 // The latest `gh` calls a refresh started.
 let ghWork: Promise<unknown> = Promise.resolve()
 const GH_WAIT_MS = 5000
-
-/** Reads the hand-back PR's body, for its `Try it` steps, once per PR; a failed `gh` tries again after PULL_CHECK_MS. */
-async function loadChecks($: Dollar, number: number, cwd: string) {
-  const now = await $.clock.now()
-  if (bodyOf[number] !== undefined || now - (bodyAskedAt[number] ?? -Infinity) < PULL_CHECK_MS) return
-  bodyAskedAt[number] = now
-  try {
-    const { exitCode, stdout } = await $.process.run(['gh', 'pr', 'view', String(number), '--json', 'body', '--jq', '.body'], { cwd, timeoutMs: 20_000 })
-    if (exitCode === 0) {
-      bodyOf[number] = stdout
-      void refresh($)
-    }
-  } catch {
-    // No checklist yet: the button still shows.
-  }
-}
 
 /**
  * Asks GitHub whether the hand-back's PR has merged, at most once per PULL_CHECK_MS, off the refresh path.
@@ -78,9 +54,6 @@ async function checkPull($: Dollar, number: number, cwd: string) {
     if (exitCode === 0 && stdout.trim() === 'MERGED') {
       merged.add(number)
       await refresh($)
-      // Seen merged once: one soft line for the checks left, never a block or a question.
-      const reminder = uncheckedReminder(await read($, lines))
-      if (reminder) $.ui.log(reminder)
     }
   } catch {
     // The row stays as it is.
@@ -137,34 +110,12 @@ async function sprintDocs($: Dollar, dir: string, isArchived: boolean): Promise<
   return docs
 }
 
-/**
- * A narrow terminal, or another plugin's pane in front, hides the tree: tell the run's milestones in the transcript instead.
- * What was already true when this module loaded is not news, so the first tree only sets the baseline.
- */
-async function logMilestones($: Dollar) {
-  const all = await read($, lines)
-  if (all.length === 0) return
-  const found = milestones(all)
-  if (!told) {
-    told = new Set(found.keys())
-    return
-  }
-  // Hidden also when placed but behind another pane (only one is shown at a time).
-  const isVisible = (await $.ui.panes()).some(pane => pane.id === PANE && pane.isPlaced && pane.isShown)
-  for (const [key, text] of found) {
-    if (told.has(key)) continue
-    told.add(key)
-    if (!isVisible) $.ui.log(text)
-  }
-}
-
 /** One refresh at a time, so a slow one never draws over a newer tree; a failed engine call keeps the last tree. */
 async function refresh($: Dollar): Promise<void> {
   // Each call waits for the one before it and then runs on its own `$`: a hook's `$` is only good while that hook runs.
   const run = refreshing.then(async () => {
     try {
       await buildLines($)
-      await logMilestones($)
     } catch {
       // The tree stays as it was; the next tick tries again.
     }
@@ -194,15 +145,13 @@ async function buildLines($: Dollar) {
   const pull = halt && pullOf(halt.body)
   // Off the refresh path; kept so a text answer can wait for it.
   // A call already under way makes the next one return at once: chained, so the wait still covers it.
-  if (pull) ghWork = Promise.all([ghWork, checkPull($, Number(pull[1]), root), loadChecks($, Number(pull[1]), root)])
+  if (pull) ghWork = Promise.all([ghWork, checkPull($, Number(pull[1]), root)])
   const queue = parseQueue(queueText)
   const known = await read($, spawns)
   const spent = await read($, tokens)
   const now = await $.clock.now()
-  const steps = pull ? tryItSteps(bodyOf[Number(pull[1])] ?? '') : []
   const isHandBackClosed = pull !== null && pull !== undefined && (await read($, handBackClosed)) === Number(pull[1])
-  const app = { steps, ticked: await read($, ticked), isAppRunning: await read($, isAppRunning), isHandBackClosed }
-  await update($, lines, () => buildTree({ plan, sprints, spawns: known, live, halt: halt?.body, haltType: halt?.type, now, lastSeen, queue, tokens: spent, merged: [...merged], ...app }))
+  await update($, lines, () => buildTree({ plan, sprints, spawns: known, live, halt: halt?.body, haltType: halt?.type, now, lastSeen, queue, tokens: spent, merged: [...merged], isHandBackClosed }))
 }
 
 /** Keeps the tree fresh: a timer, started once per load of this module. */
@@ -304,14 +253,10 @@ export const register: Register = on => {
       await update($, tokens, () => ({}))
       await update($, expanded, () => [])
       await update($, planShown, () => '')
-      await update($, ticked, () => [])
-      await update($, isAppRunning, () => false)
       await update($, handBackClosed, () => 0)
       for (const id of Object.keys(lastSeen)) delete lastSeen[id]
       merged.clear()
       for (const n of Object.keys(pullCheckedAt)) delete pullCheckedAt[Number(n)]
-      // The next tree sets a fresh baseline, so nothing already there is told again.
-      told = undefined
       if (await read($, isActive)) await refresh($)
       return { text: 'pod flow reset.' }
     }
@@ -344,86 +289,15 @@ export const register: Register = on => {
     const width = Math.max(20, e.props.bodyColumns - 2)
     const summary = header(all, width)
     // The plan is the header, the tree's root: its rows start at the sprints.
-    const tree = visibleLines(all, open).filter(l => l.kind !== 'plan')
-    // The pane's own rows, less the header's one.
-    const room = Math.max(1, (e.props.scroll?.bodyRows ?? (e.viewport?.rows ?? 30) - 4) - 1)
-    // A blank line before each tree sets it apart from the header and the tree above. It takes a row of the room too.
-    // Run app gets a divider in place of the gap: the run is over, the part below is yours.
-    const isGapRow = (row: TreeLine) => row.depth <= 1 && !row.isContinued && (row.kind !== 'app' || row.status === 'done')
-    // Run app: its divider above, its gap below, and the fold line once all are ticked.
-    const height = (row: TreeLine) => (isGapRow(row) ? 2 : 1) + (row.kind === 'app' && row.status !== 'done' ? (row.detail ? 3 : 2) : 0) + openRows(row)
-    // An open check takes the rows its whole text wraps to.
-    const openRows = (row: TreeLine) =>
-      row.kind === 'check' && open.includes(`check-open ${row.text}`) ? Math.ceil(checkText(row).length / Math.max(10, width - 2)) - 1 : 0
-    const fits = (list: TreeLine[]) => list.reduce((used, row) => used + height(row), 0) <= room
-    // The pane scrolls, but its window starts at the top: at the hand-back, when all of it won't fit,
-    // the finished sprints give way, so the checklist shows without a scroll. What needs you stays.
-    let isDoneSprint = false
-    const withoutDone = tree.filter(l => {
-      if (l.depth <= 1) isDoneSprint = l.kind === 'sprint' && l.status === 'done'
-      return !isDoneSprint
-    })
-    const rows = !fits(tree) && tree.some(l => l.kind === 'app') ? withoutDone : tree
+    const rows = visibleLines(all, open).filter(l => l.kind !== 'plan')
     const stems = prefixes(rows)
-    const isGap = (i: number) => isGapRow(rows[i]!)
+    // A blank line sets each top-level row apart from the one above.
+    const isGap = (i: number) => rows[i]!.depth <= 1 && !rows[i]!.isContinued
 
     const draw = (row: TreeLine, i: number) => {
       const glyph = row.isContinued ? ' ' : row.kind === 'concern' ? '⚠' : row.kind === 'hint' ? '➜' : row.kind === 'question' ? questionGlyph(row) : (GLYPH[row.status] ?? '·')
       // What you do next, or what waits on you: never dim.
       const isForYou = row.kind === 'hint' || (row.kind === 'question' && row.status !== 'done')
-      if (row.kind === 'app' && row.status === 'done') {
-        // The plan is done and you moved on: one quiet line, no button, no list.
-        return <Text wrap="truncate-end" color={COLOR.done}>{[`${GLYPH.done} ${row.text}`, row.note].filter(Boolean).join(' · ')}</Text>
-      }
-      if (row.kind === 'app') {
-        // Sends your reply, as if typed: the orchestrator starts or stops the app per /pod:code's **Run app**.
-        const press = async () => {
-          const isRunning = await read($, isAppRunning)
-          await $.prompt.submit({ text: isRunning ? 'stop app' : 'run app', asUser: true })
-          await update($, isAppRunning, () => !isRunning)
-          await refresh($)
-        }
-        // All ticked: the list folds to one line, which opens it again.
-        const isOpen = open.includes(foldKey(row))
-        const toggle = () => update($, expanded, list => (isOpen ? list.filter(s => s !== foldKey(row)) : [...list, foldKey(row)]))
-        // A real button, in the accent color: the one thing to press at the hand-back.
-        return (
-          <Box flexDirection="column" marginBottom={1}>
-            <Text dimColor>{'─'.repeat(width)}</Text>
-            <Box flexDirection="row">
-              <Button key="run-app" variant="primary" label={row.text} onPress={press} />
-              {row.note && <Text>{`  then ${row.note}:`}</Text>}
-            </Box>
-            {row.detail && <Button key="checks" plain label={`${isOpen ? '▾' : '▸'} ${row.detail}`} onPress={toggle} />}
-          </Box>
-        )
-      }
-      if (row.kind === 'check') {
-        const tick = async () => {
-          await update($, ticked, list => (list.includes(row.text) ? list.filter(t => t !== row.text) : [...list, row.text]))
-          await refresh($)
-        }
-        const box = row.status === 'done' ? '☑' : '☐'
-        const isDone = row.status === 'done'
-        // A plain list under the button, no tree: one line each, the name cut to fit, how to reach it after.
-        const line = fit(row.text, row.note && short(row.note, Math.max(8, Math.floor(width / 3))), width - 2)
-        // The box ticks. The text opens a cut row whole, wrapped; a row already whole ticks too.
-        const isOpenable = line.includes('…') || (row.detail !== undefined && row.detail !== row.text)
-        const key = `check-open ${row.text}`
-        const isOpen = isOpenable && open.includes(key)
-        const toggle = () => update($, expanded, list => (list.includes(key) ? list.filter(s => s !== key) : [...list, key]))
-        return (
-          // A gap that never shrinks, and the text in a column of its own: wrapped, it stays under itself, not the box.
-          <Box flexDirection="row" columnGap={1}>
-            <Box flexShrink={0}>
-              <Button key={`check:${row.text}`} plain dimColor={isDone} label={box} onPress={tick} />
-            </Box>
-            <Box flexShrink={1}>
-              <Button key={`open:${row.text}`} plain dimColor={isDone} label={isOpen ? checkText(row) : line} onPress={isOpenable ? toggle : tick} />
-            </Box>
-          </Box>
-        )
-      }
       if (isFoldable(row)) {
         const key = foldKey(row)
         const isOpen = open.includes(key)

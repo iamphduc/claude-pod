@@ -347,62 +347,11 @@ export function header(lines: TreeLine[], width = Infinity): string {
   return room >= MIN_NAME ? `${plan.text.slice(0, room - 1)}… · ${rest}` : rest
 }
 
-/** The symbol for each status, shared by the tree and the transcript lines. */
+/** The symbol for each status, shared by the tree and the text output. */
 export const GLYPH: Record<string, string> = { running: '●', pushed: '◐', done: '✓', blocked: '✗', waiting: '○' }
-
-/** How many unticked checks the reminder names before `and N more`. */
-const REMINDER_NAMES = 3
-
-/** A soft reminder for a `continue` with checks still unticked at the hand-back: it names them and goes on. */
-export function uncheckedReminder(lines: TreeLine[]): string | undefined {
-  const left = lines.filter(l => l.kind === 'check' && l.status !== 'done').map(l => short(l.text, 40))
-  if (left.length === 0) return undefined
-  const names = left.length > REMINDER_NAMES ? `${left.slice(0, REMINDER_NAMES).join('; ')} and ${left.length - REMINDER_NAMES} more` : left.join('; ')
-  const end = /[.…]$/.test(names) ? '' : '.'
-  return `☐ Merged with ${left.length} ${left.length === 1 ? 'check' : 'checks'} not ticked: ${names}${end}`
-}
-
-/** The divider over Run app in the text version, which has no width to fill. */
-const DIVIDER = 30
 
 /** A question waits with a `?`; a blocked one keeps its `✗`, and an answered one has a `✓`. */
 export const questionGlyph = (line: TreeLine) => (line.status === 'blocked' ? GLYPH.blocked : line.status === 'done' ? GLYPH.done : '?')
-
-/**
- * The run's turning points in the tree: a wave opens its PR or finishes, a slice is blocked,
- * a sprint or the plan finishes, the run stops. Keyed so each is told once; the text leads with the tree's symbol,
- * and what needs the person (blocked, halted, waiting on you) leads with that in capitals.
- */
-export function milestones(lines: TreeLine[]): Map<string, string> {
-  const found = new Map<string, string>()
-  const sprintCount = lines.filter(l => l.kind === 'sprint').length
-  let sprintNumber = 0
-  for (const [i, line] of lines.entries()) {
-    const where = `${line.sprint} · ${line.text}`
-    if (line.kind === 'plan' && line.status === 'done') found.set('plan', `${GLYPH.done} plan ${line.text} done`)
-    if (line.kind === 'sprint') {
-      sprintNumber++
-      if (line.status === 'done') found.set(`sprint ${line.text}`, `${GLYPH.done} sprint ${line.text} done (${sprintNumber}/${sprintCount})`)
-    }
-    if (line.kind === 'wave') {
-      const pr = /PR (#\d+ )?open/.exec(line.note ?? '')?.[0]
-      if (pr) found.set(`${where} ${pr}`, `${GLYPH.pushed} ${where} · ${pr}`)
-      if (line.status === 'done') found.set(`${where} done`, `${GLYPH.done} ${where} done`)
-    }
-    if (line.kind === 'slice' && line.status === 'blocked') found.set(`${where} blocked`, `${GLYPH.blocked} BLOCKED · ${where}`)
-    if (line.kind === 'question' && line.status !== 'done') found.set(`question ${line.text}`, [`${questionGlyph(line)} NEEDS YOU`, line.text, line.note].filter(Boolean).join(' · '))
-    if (line.kind === 'halt') {
-      // The action leads, so the line says what to do before why.
-      const after = lines.slice(i + 1)
-      const end = after.findIndex(l => l.kind !== 'hint')
-      const hint = (end < 0 ? after : after.slice(0, end)).map(l => l.text).join(', ')
-      // A merged hand-back needs nothing from the person, so it isn't in capitals.
-      const text = line.status === 'done' ? line.text : line.text.toUpperCase()
-      found.set(`halt ${line.note ?? line.text}`, [`${GLYPH[line.status]} ${text}`, hint, line.note].filter(Boolean).join(' · '))
-    }
-  }
-  return found
-}
 
 /**
  * The run as a little tree, for where no pane can draw: finished sprints as one count, then only
@@ -466,17 +415,6 @@ export function snapshot(lines: TreeLine[]): string {
       const end = after.findIndex(l => l.kind !== 'hint')
       const hints = end < 0 ? after : after.slice(0, end)
       if (hints.length > 0) row(2, `➜ ${hints.map(h => h.text).join(', ')}`)
-    } else if (line.kind === 'app' && line.status === 'done') {
-      row(1, [`${glyph} ${line.text}`, line.note].filter(Boolean).join(' · '))
-    } else if (line.kind === 'app') {
-      // No button where no pane draws: say what to reply. A divider sets your part apart from the run, as in the pane.
-      row(1, '─'.repeat(DIVIDER))
-      row(1, `${glyph} ${line.text}  reply '${line.text.toLowerCase()}'`)
-      if (line.detail) row(1, line.detail)
-    } else if (line.kind === 'check' && !lines.some(l => l.kind === 'app' && l.detail)) {
-      // A plain list, no tree: the name whole, then how to reach it on a line of its own.
-      row(1, `${line.status === 'done' ? '☑' : '☐'} ${line.text}`)
-      if (line.note) row(1, `  ${line.note}`)
     }
   }
   const stems = prefixes(rows)
@@ -497,12 +435,12 @@ export function visibleLines(lines: TreeLine[], expanded: string[]): TreeLine[] 
   return shown
 }
 
-/** A finished sprint with a board folds, so does a finished wave in a sprint still running, and the checklist once all are ticked. */
+/** A finished sprint with a board folds, so does a finished wave in a sprint still running. */
 export const isFoldable = (line: TreeLine) =>
-  line.detail !== undefined && (((line.kind === 'sprint' || line.kind === 'wave') && line.status === 'done') || line.kind === 'app')
+  line.detail !== undefined && (line.kind === 'sprint' || line.kind === 'wave') && line.status === 'done'
 
-/** What `expanded` keeps for an opened row: the sprint's slug, the sprint and wave, or `checks`. */
-export const foldKey = (line: TreeLine) => (line.kind === 'app' ? 'checks' : line.kind === 'wave' ? `${line.sprint}/${line.text}` : (line.sprint ?? ''))
+/** What `expanded` keeps for an opened row: the sprint's slug, or the sprint and wave. */
+export const foldKey = (line: TreeLine) => (line.kind === 'wave' ? `${line.sprint}/${line.text}` : (line.sprint ?? ''))
 
 const MIN_HEAD = 16
 
@@ -617,72 +555,9 @@ export type TreeInput = {
   tokens?: Record<string, number>
   /** Pull request numbers known to be merged: the queue keeps a hand-back pending after its PR merges. */
   merged?: number[]
-  /** The steps of the hand-back PR's `Try it` list, to check by hand; the ones ticked; whether the app was started. */
-  steps?: TryStep[]
-  ticked?: string[]
-  isAppRunning?: boolean
   /** You said continue after the hand-back's PR merged: the hand-back part folds to one line. */
   isHandBackClosed?: boolean
 }
-
-/** The most steps a "Try it" list gives: a list longer than this is not one you run through. */
-const MAX_STEPS = 8
-
-export type TryStep = { text: string; note?: string }
-
-/**
- * The steps of a PR body's `Try it` list (`skills/code/pr-template.md`): `1. <action> → <what you should see>`,
- * as the action and the expectation, at most MAX_STEPS. The list ends at its first line that is not a step.
- */
-export function tryItSteps(body: string): TryStep[] {
-  const lines = body.split(/\r?\n/)
-  const steps: TryStep[] = []
-  let inList = false
-  for (const line of lines) {
-    const heading = /^#{1,6}\s+(.*?)\s*$/.exec(line)
-    if (heading) {
-      inList = /^try it\b/i.test(plainText(heading[1] ?? ''))
-      continue
-    }
-    if (!inList || line.trim() === '') continue
-    const item = /^\s*(?:\d+[.)]|[-*])\s+(.*)$/.exec(line)
-    if (!item) {
-      inList = false
-      continue
-    }
-    // At the first arrow: what you should see can have arrows of its own (`Settings → API keys`).
-    const [, action = '', see] = /^(.*?)(?:\s*(?:→|->)\s*(.*))?$/.exec(item[1] ?? '') ?? []
-    const text = plainText(action)
-    if (!text || steps.some(s => s.text === text)) continue
-    steps.push({ text, note: see ? plainText(see) || undefined : undefined })
-    if (steps.length === MAX_STEPS) break
-  }
-  return steps
-}
-
-/** Markdown links, bold and code as plain text, with no end stop. */
-const plainText = (text: string) => text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').trim().replace(/[.\s]+$/, '')
-
-/**
- * What you check before or after the merge: the plan's one-way doors still pending, then the steps to try in the
- * running app, from the PR's `Try it` list. A door you accepted (its wave PR merged) and a decision already recorded
- * stay out: the hand-back names them, and neither is something you check by running the app.
- */
-function checklist(queue: QueueEntry[], plan: PlanDoc, steps: TryStep[]): { text: string; note?: string; detail?: string }[] {
-  const doors = queue
-    .filter(e => isForPlan(e, plan) && e.plan && e.isPending && /^one-way door/i.test(concernText(e.body)))
-    .map(e => {
-      const whole = withoutUndo(concernText(e.body))
-      // Short: `PR #74: <its first clause>`. The open row says it whole, with how to undo it,
-      // what you weigh before you merge a door.
-      const undo = undoOf(e.body)
-      return { text: firstClause(shortDoor(whole)), detail: `${whole}.${undo ? ` Undo: ${undo}.` : ''}` }
-    })
-  return [...doors, ...steps]
-}
-
-/** A sentence up to its first `;`, `(` or comma: the reason after it is too long for one line. */
-const firstClause = (text: string) => text.split(/\s*[;(]|,\s/)[0]!.replace(/[.\s]+$/, '')
 
 /** A door's sentence up to its `, undo: <how>`, with no end stop. */
 const withoutUndo = (text: string) => text.split(/,?\s*\bundo:/i)[0]!.replace(/[.\s]+$/, '')
@@ -696,17 +571,13 @@ const shortDoor = (text: string) => {
   return m ? `${m[1] ? `PR ${m[1]}` : 'One-way'}: ${m[2]}` : text
 }
 
-/** The sentence after a door's `Undo:`, plain: `restore the backup`. */
-const undoOf = (body: string) =>
-  /\bUndo:\s*(.+?)(?:\.(?:\s|$)|$)/i.exec(body.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, ''))?.[1]?.trim() || undefined
-
 /** The pull request a halt or hand-back links to, by its number. */
 export const pullOf = (text: string) => /https?:\/\/[^\s,;)]+?\/pull\/(\d+)/.exec(text)
 
 const ENDED = new Set(['completed', 'failed', 'killed'])
 const PLANNER = /(^|:)sprint-planner$/
 
-export function buildTree({ plan, sprints, spawns, live, halt, haltType, now, lastSeen = {}, queue = [], tokens = {}, merged = [], steps = [], ticked = [], isAppRunning = false, isHandBackClosed = false }: TreeInput): TreeLine[] {
+export function buildTree({ plan, sprints, spawns, live, halt, haltType, now, lastSeen = {}, queue = [], tokens = {}, merged = [], isHandBackClosed = false }: TreeInput): TreeLine[] {
   const spent = tokenTotals(spawns, tokens, sprints, plan.slug)
   // Live until it ends: an agent `waiting` on its own background work, `pending` or `idle` is still at it.
   const running = live.filter(a => !ENDED.has(a.status))
@@ -866,31 +737,12 @@ export function buildTree({ plan, sprints, spawns, live, halt, haltType, now, la
     const isHandBack = haltType !== 'BLOCKED' && !/still failing/i.test(haltText) && HAND_BACK.test(haltText)
     // A pull request URL reads as its short number.
     const pull = pullOf(haltText)
-    // At the hand-back, merged or not: run the app and look at what the plan changed.
-    const items = checklist(queue, plan, steps)
-    const tickedCount = items.filter(c => ticked.includes(c.text)).length
-    const appLines = (): TreeLine[] =>
-      // After the merge and your continue, nothing is left to do here: one line says how it went.
-      isHandBackClosed
-        ? [{ depth: 1, kind: 'app', text: 'plan done', status: 'done', note: items.length > 0 ? `checked ${tickedCount}/${items.length}` : undefined }]
-        : [
-            {
-              depth: 1,
-              kind: 'app',
-              text: isAppRunning ? 'Stop app' : 'Run app',
-              status: isAppRunning ? 'running' : 'waiting',
-              note: items.length > 0 ? `check these (${tickedCount}/${items.length})` : undefined,
-              // All ticked: the list folds to this line, and opens again when pressed.
-              detail: items.length > 0 && tickedCount === items.length ? `✓ all ${items.length} checked` : undefined,
-            },
-            ...items.map((c): TreeLine => ({ depth: 2, kind: 'check', text: c.text, status: ticked.includes(c.text) ? 'done' : 'waiting', note: c.note, detail: c.detail })),
-          ]
     if (isHandBack && pull && merged.includes(Number(pull[1]))) {
       // The hand-back's PR is in. Until your continue, pod still has to delete the plan branch and free its ports.
       // Waiting, not done, until then: the plan still has loose ends for you to let pod clear.
       lines.push({ depth: 1, kind: 'halt', text: `PR #${pull[1]} merged`, status: isHandBackClosed ? 'done' : 'pushed' })
       const cleanUp: TreeLine[] = isHandBackClosed ? [] : [{ depth: 2, kind: 'hint', text: 'continue to clean up', status: 'waiting' }]
-      return [...lines, ...cleanUp, ...appLines()]
+      return [...lines, ...cleanUp]
     }
     lines.push({
       depth: 1,
@@ -907,7 +759,6 @@ export function buildTree({ plan, sprints, spawns, live, halt, haltType, now, la
       // The note's end is the first thing a narrow pane cuts, so the PR to merge gets a line of its own.
       lines.push({ depth: 2, kind: 'hint', text: `merge PR #${pull[1]}`, status: 'waiting' })
     }
-    if (isHandBack) lines.push(...appLines())
   }
   return lines
 }
