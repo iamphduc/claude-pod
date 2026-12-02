@@ -16,7 +16,9 @@ Every PR pod opens uses this body: `/pod:code` writes the wave, `Review fixes`, 
 <Edge cases, limits, decisions made for the human — or `None known`>
 
 ## Try it
+<Goal: what this change lets a person check, and the state to start from (a private window, a test account)>
 1. <The final plan PR only: one action> → <what you should see>
+   Check: <what this step proves>
 
 ## Review guide
 1. <Weight> [<step>](<link>) — <what to check in it>
@@ -56,7 +58,7 @@ A step that touches a one-way door or security is always `Read`. Name what to ch
 
 ## Try it
 
-The final plan PR only, after `## Risks`: a `## Try it` heading, then at most 8 numbered steps to run in the app, each `<N>. <one action> → <what you should see>`. Give one step per user-facing change, in the order a person meets them. A changed feature with nothing new to see, such as reworded docs, gets no step. A plan with no user-facing change leaves out the section.
+The final plan PR only, after `## Risks`: a `## Try it` heading, a goal line, then at most 8 numbered steps to run in the app, each `<N>. <one action> → <what you should see>` with an indented `Check: <what this step proves>` line below it. The goal line names what a person can check now and the state to start from (a private window, a test account). Give one step per user-facing change, in the order a person meets them. A changed feature with nothing new to see, such as reworded docs, gets no step. A plan with no user-facing change leaves out the section.
 
 ## Proof
 
