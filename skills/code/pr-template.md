@@ -58,7 +58,7 @@ A step that touches a one-way door or security is always `Read`. Name what to ch
 
 ## Try it
 
-The final plan PR only, after `## Risks`: a `## Try it` heading, a goal line, then at most 8 numbered steps to run in the app, each `<N>. <one action> → <what you should see>` with an indented `Check: <what this step proves>` line below it. The goal line names what a person can check now and the state to start from (a private window, a test account). Give one step per user-facing change, in the order a person meets them. A changed feature with nothing new to see, such as reworded docs, gets no step. A plan with no user-facing change leaves out the section.
+The final plan PR only, after `## Risks`: a `## Try it` heading, a goal line, then at most 8 numbered steps to run in the app, each `<N>. <one action> → <what you should see>` with an indented `Check: <what this step proves>` line below it. Leave the Check line out when the expected result already shows why the step matters. The goal line names what a person can check now and the state to start from (a private window, a test account). Give one step per user-facing change, in the order a person meets them. A changed feature with nothing new to see, such as reworded docs, gets no step. A plan with no user-facing change leaves out the section.
 
 ## Proof
 
