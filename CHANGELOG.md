@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.25.2 — 2026-12-02
+
+- **The final plan PR's `Try it` list says why.** It opens with a goal line: what a person can check, and the state to start from, such as a private window. Each step may end with a `Check:` line below it, saying what the step proves. A step whose result already shows that gets no check line.
+
 ## pod 0.25.1 · pod-flow 0.7.0 — 2026-12-01
 
 - **pod-flow no longer writes lines to the transcript.** It wrote the run's milestones when the pane was hidden or too narrow, and it wrote a line at each merge with unticked checks. Read the tree in the pane, or run `/pod-flow text`.
