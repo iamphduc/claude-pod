@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.25.3 — 2026-12-02
+
+- **`/pod:code`'s fix pass is shorter.** The rule for step 3 no longer repeats the PR template, which step 1 already names. Its behavior is unchanged.
+
 ## pod 0.25.2 — 2026-12-02
 
 - **The final plan PR's `Try it` list says why.** It opens with a goal line: what a person can check, and the state to start from, such as a private window. Each step may end with a `Check:` line below it, saying what the step proves. A step whose result already shows that gets no check line.
