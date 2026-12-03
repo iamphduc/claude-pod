@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.25.4 — 2026-12-02
+
+- **Known issues are one file each, named by slug.** The scout and `/pod:code` write `pod-docs/known-issues/<slug>.md` and add a line to `pod-docs/known-issues/index.md`, which `/pod:init` creates. A project with a single-file list can move it entry by entry; `pod-docs/README.md` says how. Existing files keep their names, and nothing needs a version change.
+
 ## pod 0.25.3 — 2026-12-02
 
 - **`/pod:code`'s fix pass is shorter.** The rule for step 3 no longer repeats the PR template, which step 1 already names. Its behavior is unchanged.
