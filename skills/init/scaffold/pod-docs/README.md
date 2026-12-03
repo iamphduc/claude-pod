@@ -23,7 +23,7 @@ pod-docs/
 ├── codebase-structure.md   guide to your code, with the smoke recipe
 ├── features.md             how to prove each feature works
 ├── feature-details/        how each feature works and why, one file each
-├── known-issues/           gotchas, one file each
+├── known-issues/           gotchas, one file each; index.md lists them
 └── sprints/                the current sprint, plus archive/ for finished ones
 ```
 
