@@ -4,7 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.25.4 — 2026-12-02
 
-- **Known issues are one file each, named by slug.** The scout and `/pod:code` write `pod-docs/known-issues/<slug>.md` and add a line to `pod-docs/known-issues/index.md`, which `/pod:init` creates. A project with a single-file list can move it entry by entry; `pod-docs/README.md` says how. Existing files keep their names, and nothing needs a version change.
+- **Known issues are one file each, named by slug.** The scout and `/pod:code` write `pod-docs/known-issues/<slug>.md` and add a line to `pod-docs/known-issues/index.md`, which `/pod:init` creates. A project with a single-file list at `pod-docs/known-issues.md` keeps working: pod reads that file too. Its entries can move into the folder entry by entry; `pod-docs/README.md` says how. Existing files keep their names, and nothing needs a version change.
 
 ## pod 0.25.3 — 2026-12-02
 

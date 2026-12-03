@@ -31,7 +31,7 @@ Read each sprint doc before `/pod:code` starts it. Keep the `pod docs:` line: po
 
 ## Moving known issues from one file to a folder
 
-If your known issues are one long file, move them when you next touch each one:
+If your known issues are one long file at `pod-docs/known-issues.md`, pod still reads it. To move them into the folder, do it when you next touch each one:
 
 1. Create `known-issues/` if it is missing.
 2. Split each entry into `known-issues/<slug>.md`, in the scout's shape: **What**, **Applies to**, **Cause**, **Work with it**, **Source**.
