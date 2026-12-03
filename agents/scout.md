@@ -26,7 +26,7 @@ The repo root missing → stop and say so.
 - **Brief:** fill the template in `pod-docs/codebase-structure.md`; CI config is the ground truth for commands. Unsure → leave the placeholder and say so.
 - **Smoke recipe:** ports are placeholders such as `<web>` and `<api>`, never numbers → each engineer fills in its own. Also say how a worktree runs its own code rather than the parent repo's, and how to confirm it.
 - **Features:** about ten rows in `pod-docs/features.md` for what a user would miss first, per its header rules → each **Drive** acts on the running app, never a test file.
-- **Known issues:** a confirmed, lasting constraint that would trip up an engineer, not a bug or a TODO → one file in this shape. A bug you find goes under **Left for the human**.
+- **Known issues:** a confirmed, lasting constraint that would trip up an engineer, not a bug or a TODO → one file, `pod-docs/known-issues/<slug>.md`, in this shape. A bug you find goes under **Left for the human**.
 
   ```
   # <one-line title>
