@@ -19,7 +19,7 @@ Set up a project so the other pod commands can run: pod's docs in `pod-docs/`, a
 - **Version line:** `pod-docs/README.md` has a `pod docs: <N>` line → version N.
 - **Version 1:** no such line, but `docs/codebase-structure.md` or `docs/handoff-queue.md` exists → version 1 (pod's files in `docs/`, before `pod-docs/`).
 - **Not set up:** neither → `/pod:init` sets it up; skills that only write to `pod-docs/` create what they need.
-- **Other version:** not version 2 → every skill, this one included, stops and changes nothing: `pod's docs here are version <N>; this pod reads version 2.` Version 1 → add `To move them, run: node ${CLAUDE_PLUGIN_ROOT}/skills/init/upgrade-docs-v1.js` with the real path; newer → add `Update pod.`
+- **Other version:** not version 2 → every skill, this one included, stops and changes nothing: `pod's docs here are version <N>; this pod reads version 2.` Version 1 → add `To move them, run: node ${CLAUDE_PLUGIN_ROOT}/skills/init/upgrade-docs-v1.js` with the real path; newer → add `Update pod.` `pod-docs/known-issues.md` exists → add `pod still reads pod-docs/known-issues.md; a later pod release will stop. See pod-docs/README.md.`
 - **Set up:** pod counts a project as set up when `pod-docs/codebase-structure.md` exists, the repo has an `origin`, and a first commit.
 
 ### Config
