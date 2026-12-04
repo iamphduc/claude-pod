@@ -77,14 +77,17 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 ### Keep the queue and the board
 
 - **Concerns:** every engineer `BLOCKED`, `PENDING`, and `SOLVED` goes to the queue. A `NOTE` that changes what users see, or leaves out part of the plan's Scope → a `PENDING` for the human; the wave still merges.
+- **Tell the human:** `PushNotification` when you halt or hand back, and once per queue entry that needs their decision → keep going on the value in use. A look decision comes with a self-contained design draft in `pod-docs/design-drafts/`, as-built next to each option.
+- **Status board:** slice `pending` → `pushed` → `done` when the wave PR merges (`blocked` waits for the human); PR `—` → the wave PR URL, `blocked`, or `merged`; Confidence from the engineer; Doc Status `archived` when the doc moves to `pod-docs/sprints/archive/`.
+- **Watch for stalls:** every 15 minutes, check each unfinished agent's transcript (`~/.claude/projects/<project>/<session>/subagents/agent-<agentId>.jsonl`, not the `Agent` result's `output_file`) → no recent activity → stop it and dispatch again once; a second stall → halt `BLOCKED`. Give your own long commands a time limit.
+
+### Known issues
+
 - **Known issues:** a tool or machine limit the next engineer will hit → into `pod-docs/known-issues/<slug>.md` before the next wave, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`). `<slug>.md` already exists → add to it or pick a new slug, never overwrite.
 - **Issue in the old file:** the issue is already in `pod-docs/known-issues.md` → move that entry into `pod-docs/known-issues/<slug>.md` and delete it from the old file, instead of writing a second copy.
 - **Old known-issues file:** `pod-docs/known-issues.md` exists → tell the human once: pod still reads it; a later release will stop. Its entries move into `pod-docs/known-issues/` (see `pod-docs/README.md`). When the last entry has moved, delete the file. An entry that can't be moved cleanly stays, and the run reports it.
 - **Known-issues index:** write its line to `pod-docs/known-issues/index.md`. Missing → create it first, with one line for each file already there. A file with no **Applies to** line gets `—`.
 - **Browser hang:** a reported browser hang → probe again and warn the engineers still to come.
-- **Tell the human:** `PushNotification` when you halt or hand back, and once per queue entry that needs their decision → keep going on the value in use. A look decision comes with a self-contained design draft in `pod-docs/design-drafts/`, as-built next to each option.
-- **Status board:** slice `pending` → `pushed` → `done` when the wave PR merges (`blocked` waits for the human); PR `—` → the wave PR URL, `blocked`, or `merged`; Confidence from the engineer; Doc Status `archived` when the doc moves to `pod-docs/sprints/archive/`.
-- **Watch for stalls:** every 15 minutes, check each unfinished agent's transcript (`~/.claude/projects/<project>/<session>/subagents/agent-<agentId>.jsonl`, not the `Agent` result's `output_file`) → no recent activity → stop it and dispatch again once; a second stall → halt `BLOCKED`. Give your own long commands a time limit.
 
 ### Sprint complete
 
