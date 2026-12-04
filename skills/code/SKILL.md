@@ -45,7 +45,6 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 ### Preflight
 
 - **Before the first wave:** the **docs version** is current (per `${CLAUDE_PLUGIN_ROOT}/skills/init/SKILL.md`), the merge-target is on `origin` (none → tell the human to push it, `git push origin origin/<default branch>:refs/heads/<merge-target>`, or to fix the flag or **Config**), and the `## Smoke recipe` is filled in. A lone `B1` in wave 1 writes it → check again before wave 2.
-- **Old known-issues file:** `pod-docs/known-issues.md` exists → tell the human once: pod still reads it; a later release will stop. Its entries move into `pod-docs/known-issues/` (see `pod-docs/README.md`).
 - **Shell:** run pod's commands through Bash (Git Bash on Windows), and PowerShell only for the project's own scripts → `agent-browser` hangs when PowerShell captures its output.
 - **Browser:** the project has a UI → prove a headless browser opens and closes a page twice, each call under 30 seconds; the hang shows after a close, and `--version` proves nothing. It passes → `browser: agent-browser`.
 - **Browser choice:** the probe fails → reuse a `## <date> — browser: <choice>` entry in `pod-docs/decisions.md`. None → ask once with `AskUserQuestion` (**Install agent-browser**, **Use chrome-devtools-axi**, or **Stop**), prove the choice the same way, and record it under that title. A recorded `devtools-mcp` is no longer offered → ask again.
@@ -79,6 +78,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 
 - **Concerns:** every engineer `BLOCKED`, `PENDING`, and `SOLVED` goes to the queue. A `NOTE` that changes what users see, or leaves out part of the plan's Scope → a `PENDING` for the human; the wave still merges.
 - **Known issues:** a tool or machine limit the next engineer will hit → into `pod-docs/known-issues/<slug>.md` before the next wave, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`). `<slug>.md` already exists → add to it or pick a new slug, never overwrite.
+- **Old known-issues file:** `pod-docs/known-issues.md` exists → tell the human once: pod still reads it; a later release will stop. Its entries move into `pod-docs/known-issues/` (see `pod-docs/README.md`).
 - **Known-issues index:** write its line to `pod-docs/known-issues/index.md`. Missing → create it first, with one line for each file already there. A file with no **Applies to** line gets `—`.
 - **Browser hang:** a reported browser hang → probe again and warn the engineers still to come.
 - **Tell the human:** `PushNotification` when you halt or hand back, and once per queue entry that needs their decision → keep going on the value in use. A look decision comes with a self-contained design draft in `pod-docs/design-drafts/`, as-built next to each option.
