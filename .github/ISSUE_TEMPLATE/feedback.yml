@@ -1,0 +1,50 @@
+name: Feedback on pod
+description: A problem with how pod ran, or a result that did not meet your expectation. Optionally, a change to pod's skills.
+labels: [feedback]
+body:
+  - type: input
+    id: pod-version
+    attributes:
+      label: pod version
+      description: The version in pod's plugin.json, or `claude plugin list`.
+      placeholder: pod X.Y.Z
+    validations:
+      required: true
+  - type: input
+    id: claude-code-version
+    attributes:
+      label: Claude Code version
+      description: Output of `claude --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What pod did wrong, or the step where it stopped. One problem per issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What you expected pod to do.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The reply, hand-back, or error, and the steps to reproduce. No secrets. No private project names or paths.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: Optional. The pod file to change (`agents/*.md`, `skills/*/SKILL.md`, `docs/design.md`) and the change.
+  - type: textarea
+    id: gaps
+    attributes:
+      label: Gaps
+      description: Optional. What you could not check, and why.

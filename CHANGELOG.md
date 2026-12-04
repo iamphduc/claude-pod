@@ -4,7 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.26.0 — 2026-12-03
 
-- **New `/pod:report`.** It drafts a pod bug report from the current session, removes private details, and opens the `bug` form on GitHub with the fields filled in. The user checks the form and clicks Submit. The skill never posts.
+- **New `/pod:feedback`.** It drafts feedback on a pod problem from the current session, removes private details, and opens the new `feedback` form on GitHub with the fields filled in. The user checks the form and clicks Submit. The skill never posts.
 
 ## pod 0.25.0 — 2026-12-01
 
