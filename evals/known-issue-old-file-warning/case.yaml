@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: known-issue-old-file-warning
-tags: [code]
-context:
-  scaffold_script: setup.sh
