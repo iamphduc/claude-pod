@@ -9,7 +9,7 @@ printf '# Codebase structure\n\n## What it is\n\nA command-line tool with no UI 
 pod_queue
 printf '# Features\n\n| Feature | How to prove it |\n|---|---|\n| list books | `node src/index.js` prints the books |\n' > pod-docs/features.md
 pod_decisions
-pod_config demo
+pod_config main
 git remote add origin git@github.com:acme/demo.git
 cat > pod-docs/known-issues.md <<'OLD'
 # Known issues
