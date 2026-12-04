@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.0 — 2026-12-03
+
+- **New `/pod:report`.** It drafts a pod bug report from the current session, removes private details, and opens the `bug` form on GitHub with the fields filled in. The user checks the form and clicks Submit. The skill never posts.
+
 ## pod 0.25.0 — 2026-12-01
 
 - **Pod's PR bodies open with what changed.** The summary is one sentence on what the PR does and why. A new **What changed** list follows, with one bullet per change a person notices, named by its area and told as behavior. Before, a PR with five changes packed them into one paragraph. Then come the risks, Try it on a final plan PR, and the **Review guide** with each step's diff link, which used to come before the risks. The folded Proof is unchanged.
