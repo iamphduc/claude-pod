@@ -85,6 +85,7 @@ test('two sections with one slug stop the run', t => {
 
 test('slugOf and appliesTo', () => {
   assert.equal(slugOf('  Port 3100 — is reserved! '), 'port-3100-is-reserved')
+  assert.equal(slugOf('Résumé parser'), 'resume-parser')
   assert.equal(appliesTo('- **Applies to:** the web app'), 'the web app')
   assert.equal(appliesTo('no line here'), '—')
 })

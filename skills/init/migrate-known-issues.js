@@ -17,7 +17,7 @@ const isTracked = (root, path) => {
 }
 
 /** The slug for a section title: lowercase words joined by "-". */
-const slugOf = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+const slugOf = title => title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
 /** The value of an **Applies to:** or **Who it affects:** line in a section, or the dash that marks none. */
 function appliesTo(body) {
