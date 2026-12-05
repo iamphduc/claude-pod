@@ -19,9 +19,9 @@ const isTracked = (root, path) => {
 /** The slug for a section title: lowercase words joined by "-". */
 const slugOf = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
-/** The value of an **Applies to:** line in a section, or the dash that marks none. */
+/** The value of an **Applies to:** or **Who it affects:** line in a section, or the dash that marks none. */
 function appliesTo(body) {
-  const match = body.match(/\*\*Applies to:?\*\*:?\s*(.+)/)
+  const match = body.match(/\*\*(?:Applies to|Who it affects):?\*\*:?\s*(.+)/i)
   return match ? match[1].trim() : '—'
 }
 
@@ -31,19 +31,30 @@ function appliesTo(body) {
  */
 function parse(text) {
   const lines = text.split(/\r?\n/)
-  const first = lines.findIndex(line => line.startsWith('## '))
+  // A "## " line inside a fenced code block is text, not a heading.
+  const isHeading = []
+  let fenced = false
+  for (const line of lines) {
+    if (line.startsWith('```')) {
+      fenced = !fenced
+      isHeading.push(false)
+    } else {
+      isHeading.push(!fenced && line.startsWith('## '))
+    }
+  }
+  const first = isHeading.indexOf(true)
   if (first === -1) throw new Error('No "## " sections in pod-docs/known-issues.md: nothing to split, or the file has another shape.')
   const preamble = lines.slice(0, first).join('\n').trim()
   if (preamble && !/^# [^\n]*$/.test(preamble)) throw new Error('Text before the first "## " section is not just a "# " title. Move it by hand, then run this again.')
 
   const entries = []
   let current = null
-  for (const line of lines.slice(first)) {
-    if (line.startsWith('## ')) {
-      current = { title: line.slice(3).trim(), body: [] }
+  for (let i = first; i < lines.length; i++) {
+    if (isHeading[i]) {
+      current = { title: lines[i].slice(3).trim(), body: [] }
       entries.push(current)
     } else {
-      current.body.push(line)
+      current.body.push(lines[i])
     }
   }
   return entries.map(entry => {

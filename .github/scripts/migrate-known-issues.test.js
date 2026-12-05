@@ -89,6 +89,17 @@ test('slugOf and appliesTo', () => {
   assert.equal(appliesTo('no line here'), '—')
 })
 
+test('a ## line inside a code block stays in its issue', () => {
+  const entries = parse('## One\n\n```md\n## not a heading\n```\n\n## Two\n\nbody\n')
+  assert.deepEqual(entries.map(e => e.title), ['One', 'Two'])
+  assert.match(entries[0].body, /## not a heading/)
+})
+
+test('Who it affects maps to the index line', () => {
+  const entries = parse('## Browser hang\n\n**Who it affects:** anyone on Windows.\n')
+  assert.equal(entries[0].applies, 'anyone on Windows.')
+})
+
 test('parse reads entries in order', () => {
   const entries = parse(OLD)
   assert.deepEqual(entries.map(e => e.slug), ['tests-need-docker', 'port-3100-is-reserved'])
