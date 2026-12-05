@@ -96,7 +96,7 @@ You get an HTML page, `pod-docs/teach/<topic>.html` (`system.html` with no topic
 
 ### `/pod:feedback [focus]`: tell pod's maintainer what went wrong
 
-Run it in the session where pod did something wrong or missed your expectation, with the problem in your words, such as `/pod:feedback the reviewer skipped the smoke test`. pod fills pod's GitHub feedback form from the session: the versions, the problem, what you expected, and the evidence. It asks once for what you expected if you didn't say. It removes names, hosts, paths, and secrets, then gives you a link that opens the form already filled in. You check it and click Submit; pod never posts. The issue is public and shows your GitHub name. The draft is saved to `pod-docs/feedback/last-draft.md`, which the next run replaces.
+Run it in the session where pod did something wrong or missed your expectation, with the problem in your words, such as `/pod:feedback the reviewer skipped the smoke test`. pod fills pod's GitHub feedback form from the session: the versions, the problem, what you expected, and the evidence. If you didn't say what you expected, it leaves that field for you to fill on the form. It removes names, hosts, paths, and secrets, then gives you a link that opens the form already filled in. You check it and click Submit; pod never posts. The issue is public and shows your GitHub name. The draft is saved to `pod-docs/feedback/last-draft.md`, which the next run replaces.
 
 ## pod-flow
 

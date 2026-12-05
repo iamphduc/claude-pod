@@ -1,7 +1,7 @@
 ---
-# The problem from the user's words fills the problem field.
+# The problem field carries the user's problem: the reviewer and the smoke test.
 type: regex
 target: { source: file, path: pod-docs/feedback/last-draft.md }
-pattern: 'problem=The%20reviewer%20skipped'
+pattern: 'problem=[^&]*reviewer[^&]*smoke%20test'
 match: contains
 ---
