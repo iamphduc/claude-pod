@@ -48,7 +48,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **Shell:** run pod's commands through Bash (Git Bash on Windows), and PowerShell only for the project's own scripts → `agent-browser` hangs when PowerShell captures its output.
 - **Browser:** the project has a UI → prove a headless browser opens and closes a page twice, each call under 30 seconds; the hang shows after a close, and `--version` proves nothing. It passes → `browser: agent-browser`.
 - **Browser choice:** the probe fails → reuse a `## <date> — browser: <choice>` entry in `pod-docs/decisions.md`. None → ask once with `AskUserQuestion` (**Install agent-browser**, **Use chrome-devtools-axi**, or **Stop**), prove the choice the same way, and record it under that title. A recorded `devtools-mcp` is no longer offered → ask again.
-- **Port base:** reuse the plan doc's `Port base:` line. None → claim a 100-port block B from `3000`, `3100`, … `9900` (never `3900`, the agents' defaults) that is free, claimed by no other run, and reserved by no `pod-docs/known-issues/` entry → write its **Claim file**, and add `Port base: <B>` under the plan doc's header.
+- **Port base:** reuse the plan doc's `Port base:` line. None → claim a 100-port block B from `3000`, `3100`, … `9900` (never `3900`, the agents' defaults) that is free, claimed by no other run, and reserved by no entry in `pod-docs/known-issues/` or `pod-docs/known-issues.md` → write its **Claim file**, and add `Port base: <B>` under the plan doc's header.
 - **Claim file:** the block's claim is `<temp>/pod-ports/<B>` (`<temp>` is the system temp folder) naming `<parent-repo> <plan-slug>`. A claim is free when its plan is archived and its plan branch is gone from origin, or its repo is gone: a plan is archived before its final PR merges, and its branch is pushed after the claim.
 - **Long paths:** on Windows, `git config core.longpaths true`, or worktree removal fails.
 - **Plan branch:** create and push `<plan-slug>`, check it out in the parent repo, and commit pod setup (`pod-docs/`, `.github/workflows/pod-ci.yml`) to it, never to the merge-target.
@@ -77,10 +77,17 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 ### Keep the queue and the board
 
 - **Concerns:** every engineer `BLOCKED`, `PENDING`, and `SOLVED` goes to the queue. A `NOTE` that changes what users see, or leaves out part of the plan's Scope → a `PENDING` for the human; the wave still merges.
-- **Known issues:** a tool or machine limit the next engineer will hit → into `pod-docs/known-issues/` before the next wave, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`). A reported browser hang → probe again and warn the engineers still to come.
 - **Tell the human:** `PushNotification` when you halt or hand back, and once per queue entry that needs their decision → keep going on the value in use. A look decision comes with a self-contained design draft in `pod-docs/design-drafts/`, as-built next to each option.
 - **Status board:** slice `pending` → `pushed` → `done` when the wave PR merges (`blocked` waits for the human); PR `—` → the wave PR URL, `blocked`, or `merged`; Confidence from the engineer; Doc Status `archived` when the doc moves to `pod-docs/sprints/archive/`.
 - **Watch for stalls:** every 15 minutes, check each unfinished agent's transcript (`~/.claude/projects/<project>/<session>/subagents/agent-<agentId>.jsonl`, not the `Agent` result's `output_file`) → no recent activity → stop it and dispatch again once; a second stall → halt `BLOCKED`. Give your own long commands a time limit.
+
+### Known issues
+
+- **Known issues:** a tool or machine limit the next engineer will hit → into `pod-docs/known-issues/<slug>.md` before the next wave, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`). `<slug>.md` already exists → add to it or pick a new slug, never overwrite.
+- **Issue in the old file:** the issue is already in `pod-docs/known-issues.md` → move that entry into `pod-docs/known-issues/<slug>.md` and delete it from the old file, instead of writing a second copy.
+- **Old known-issues file:** `pod-docs/known-issues.md` exists → tell the human once: pod still reads it; a later release will stop. Its entries move into `pod-docs/known-issues/` (see `pod-docs/README.md`). When the last entry has moved, delete the file. An entry that can't be moved cleanly stays, and the run reports it.
+- **Known-issues index:** write its line to `pod-docs/known-issues/index.md`. Missing → create it first, with one line for each file already there. A file with no **Applies to** line gets `—`.
+- **Browser hang:** a reported browser hang → probe again and warn the engineers still to come.
 
 ### Sprint complete
 
@@ -102,7 +109,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 
 1. **Open the final PR:** `<plan-slug>` → `<merge-target>`, its body per `${CLAUDE_PLUGIN_ROOT}/skills/code/pr-template.md`, with its **Try it** steps. Write it again once the review is done (the verdict, and step 4's decisions under Risks).
 2. **Review:** dispatch `pod:reviewer` on a review worktree at `origin/<plan-slug>`, with its **Required dispatch context** (`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`) written as field lines, `- **<field>:** <value>`, a long item in an indented block under its label. `pass` → step 4; `fix` → step 3; `incomplete` → dispatch again with what it names (not a round).
-3. **Fix pass — once:** one engineer on the plan-fix branch, **review findings** = the `FIX` lines as written. Open its `Review fixes` PR into `<plan-slug>` (body per the PR template), merge it yourself, move the review worktree to the new head, and dispatch the reviewer with `round: 2`, its round-1 findings, and the engineer's summary. Engineer `BLOCKED` → step 4, review still failing.
+3. **Fix pass — once:** one engineer on the plan-fix branch, **review findings** = the `FIX` lines. Open its `Review fixes` PR into `<plan-slug>`, merge it yourself, move the review worktree to the new head, and dispatch the reviewer with `round: 2`, its round-1 findings, and the engineer's summary. Engineer `BLOCKED` → step 4, review still failing.
 4. **Sort the queue:** apply answered entries (**Answers**) and resolve doors whose PR merged (**Door entry**) → each open `PENDING` left is **Obsolete** (resolve it), **Needs your decision** (only the human can choose: a Look value, a rule the spec left open, a product choice; never a reproduced bug), or **Fix next** · **Before hosting** · **Someday**.
 5. **Close out the paper trail, before the merge:** copy `${CLAUDE_PLUGIN_ROOT}/skills/code/report-page.html` to `pod-docs/reports/<plan-slug>.html`, and dispatch `pod:reporter` in the background with its **Required dispatch context**, that copy as the page template, and ports `3040`/`3041`. Set the plan to `Status: archived`, and fix any part of the codebase brief the plan made wrong.
 6. **Leave nothing behind:** no worktree of this plan left, parent repo clean → name anything you couldn't clear.
@@ -111,6 +118,6 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **Reviewer's PENDINGs:** each goes to the queue (`from: reviewer`, `to: human`) → its body opens with the reviewer's label as `<when> (<why>):`, such as `someday (no repro):`, so a reader of the queue can tell a decision from a note.
 - **Defaults:** each **Needs your decision** entry → record the value in use in `pod-docs/decisions.md` as `## <date> — <title> (agent default — override anytime)`, and resolve the entry as `**Resolution:** <date> — default recorded: <value>; override anytime (<link>)`.
 - **Close-out entry:** in step 5, add one queue entry `orchestrator` → `human`: `plan <plan-slug> complete — final PR <url>, review <pass | still failing>, <N> open entries sorted in the hand-back` → once the report exists, commit and push `pod-docs/` (`docs: close out plan <plan-slug>`).
-- **Run app:** the hand-back ends `Reply 'run app' to start the app (<start command>, <URL>); 'stop app' when you're done.` `run app` → start the app from the parent repo on `3000`/`3001` and reply with the URL and any login; `stop app` → stop it.
+- **Run app:** the hand-back ends `Reply 'run app' to start the app (<start command>, <URL>); 'stop app' when you're done.`
 - **Unfilled report:** on resume, `pod-docs/reports/<plan-slug>.html` is still the unfilled template → run step 5 again before anything else.
 - **On resume:** final PR not yet reviewed → step 2; reviewed → point at it; merged → switch the parent repo to an up-to-date `<merge-target>`, delete `<plan-slug>` locally and on origin without force (refused → list it under loose ends), free the port claim, re-run step 6, and end `Plan <plan-slug> merged to <merge-target>. Done.` with the **Run app** line.

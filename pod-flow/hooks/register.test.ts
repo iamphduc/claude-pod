@@ -58,11 +58,6 @@ const world = (on: Parameters<typeof mock.clock>[0], opened: string[], isPlaced 
     opened.push(e.id)
     return { value: isPlaced ? { isPlaced: true as const } : { isPlaced: false as const, reason: 'terminal is 100 columns, below 144' } }
   })
-  on('ui.panes', () => ({ value: opened.map(id => ({ id, title: 'pod flow', isShown, isFocused: false, isPlaced })) }))
-  on('ui.log', (_$, e) => {
-    logged.push(e.text)
-    return { value: undefined }
-  })
   return clock
 }
 
@@ -78,38 +73,6 @@ test('another skill leaves the pane closed', async ($, on) => {
   world(on, opened)
   await $.skill.prompt({ skill: 'pod:task', text: 'fix it' })
   expect(opened).toEqual([])
-})
-
-test('a narrow terminal tells each new milestone in the transcript, once', async ($, on) => {
-  const logged: string[] = []
-  const files = docs()
-  world(on, [], false, logged, files)
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  expect(logged).toEqual([])
-  files['pod-docs/sprints/one.md'] = SPRINT.replace('| pending |', '| blocked |')
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  expect(logged).toEqual(['✗ BLOCKED · one · A1 First slice'])
-})
-
-test('a drawn pane keeps milestones out of the transcript', async ($, on) => {
-  const logged: string[] = []
-  const files = docs()
-  world(on, [], true, logged, files)
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  files['pod-docs/sprints/one.md'] = SPRINT.replace('| pending |', '| blocked |')
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  expect(logged).toEqual([])
-})
-
-test('a pane behind another plugin pane counts as hidden', async ($, on) => {
-  const logged: string[] = []
-  const files = docs()
-  world(on, [], true, logged, files, false)
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  files['pod-docs/sprints/one.md'] = SPRINT.replace('| pending |', '| blocked |')
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  expect(logged).toEqual(['✗ BLOCKED · one · A1 First slice'])
 })
 
 test('the turns of a spawned agent add up its tokens, and other loops add none', async ($, on) => {
@@ -308,55 +271,6 @@ const handBack = (pull: number) => ({
   'pod-docs/handoff-queue.md': `- \`[2026-10-09 · PENDING · orchestrator → human · plan: demo]\` plan demo complete — final PR https://github.com/me/demo/pull/${pull}, review pass **Resolution:** pending`,
 })
 
-test('in a narrow pane, a cut check opens whole from its text and ticks from its box', async ($, on) => {
-  world(on, [], true, [], handBack(8))
-  // The final PR's Try it list: one long step.
-  const body = '## Try it\n1. Open the summary of an older v1/v2 book that has a literal x → the x renders bold, as in new books.'
-  on('process.run', (_$, e) => ({ value: { exitCode: 0, stdout: e.argv.includes('body') ? body : 'OPEN\n', stderr: '' } as never }))
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  await run($, 'text')
-  const pane = await $.ui.mount({ plugin: 'pod-flow', surface: 'terminal', component: 'Pane', requestId: 'pod-flow', props: { bodyColumns: 44 } as never })
-  const step = 'Open the summary of an older v1/v2 book that has a literal x'
-  const key = `open:${step}`
-  // One line: a long expectation is cut before the step it belongs to.
-  const text = async () => (await pane.find({ key }))?.text
-  expect(await text()).toBe('Open the summary of an …  the x renders…')
-  expect(await pane.find({ type: 'Button', text: /^☐$/ })).toBeDefined()
-  // The text opens the whole step and what you should see, and closes it again; it never ticks.
-  await pane.press({ key })
-  expect(await text()).toBe(`${step} · the x renders bold, as in new books`)
-  await pane.press({ key })
-  expect(await text()).toBe('Open the summary of an …  the x renders…')
-  expect(await pane.find({ type: 'Button', text: /^☑$/ })).toBeUndefined()
-  // The box ticks: the only check, so the list folds.
-  await pane.press({ key: `check:${step}` })
-  expect(await pane.find({ type: 'Button', text: /^▸ ✓ all 1 checked$/ })).toBeDefined()
-})
-
-test('at the hand-back, a short pane drops the finished sprints and keeps the rest; neither pane cuts the rows', async ($, on) => {
-  const files = {
-    ...handBack(8),
-    'pod-docs/plans/demo.md': PLAN.replace('| one | First | active | — |', '| zero | Before | done | — |\n| one | First | active | zero |'),
-    'pod-docs/sprints/zero.md': SPRINT.replace('# Sprint: One', '# Sprint: Zero').replace('Slug: one · Status: active', 'Slug: zero · Status: done').replace('| one-A1 | — | pending |', '| zero-A1 | #3 | done |'),
-  }
-  world(on, [], true, [], files)
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  const mount = (bodyRows: number) =>
-    $.ui.mount({ plugin: 'pod-flow', surface: 'terminal', component: 'Pane', requestId: 'pod-flow', props: { bodyColumns: 80, scroll: { offset: 0, bodyRows } } as never })
-  const short = await mount(4)
-  expect(await short.find({ type: 'Button', text: /^▸ zero/ })).toBeUndefined()
-  // A sprint not done stays: only the finished ones give way.
-  expect(await short.find({ type: 'Text', text: /^● one/ })).toBeDefined()
-  expect(await short.find({ type: 'Text', text: /◐ waiting/ })).toBeDefined()
-  expect(await short.find({ type: 'Button', text: /^Run app$/ })).toBeDefined()
-  // The pane scrolls what it can't show: no row is cut for it.
-  expect(await short.find({ type: 'Text', text: /more lines/ })).toBeUndefined()
-  await short.unmount()
-  const tall = await mount(40)
-  expect(await tall.find({ type: 'Button', text: /^▸ zero/ })).toBeDefined()
-  expect(await tall.find({ type: 'Button', text: /^Run app$/ })).toBeDefined()
-})
-
 test('a hand-back whose PR has merged shows it merged, waiting on your resume to clean up', async ($, on) => {
   const asked: string[][] = []
   world(on, [], true, [], handBack(9))
@@ -375,7 +289,6 @@ test('a hand-back whose PR has merged shows it merged, waiting on your resume to
   await $.skill.prompt({ skill: 'pod:autopilot', text: 'demo' })
   const after = (await run($, 'text')).text
   expect(after).toContain('✓ PR #9 merged')
-  expect(after).toContain('✓ plan done')
   expect(after).not.toContain('continue to clean up')
 })
 
@@ -392,7 +305,6 @@ test('resuming with the command after the merge keeps the archived plan in view,
   const after = (await run($, 'text')).text
   expect(after).not.toContain('Plan finished')
   expect(after).toContain('✓ PR #11 merged')
-  expect(after).toContain('✓ plan done')
 })
 
 test('a hand-back stays waiting when gh cannot tell', async ($, on) => {
@@ -413,15 +325,14 @@ test('the pane puts the plan in its header, and the tree starts at the sprints',
   expect(await pane.find({ type: 'Text', text: /^● one/ })).toBeDefined()
 })
 
-test('a blank line sets each tree apart, the first from the header too', async ($, on) => {
+test('a blank line sets each top-level row apart, the first from the header too', async ($, on) => {
   world(on, [], true, [], handBack(11))
   await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
   const pane = await $.ui.mount({ plugin: 'pod-flow', surface: 'terminal', component: 'Pane', requestId: 'pod-flow', props: { bodyColumns: 80 } as never })
-  // Two trees, sprint one and the hand-back: a gap over each. Run app has a divider instead, and a gap below.
+  // Two top-level rows, sprint one and the hand-back: a gap over each.
   const drawn = JSON.stringify(await pane.drawn())
   expect(drawn.match(/"marginTop":1/g) ?? []).toHaveLength(2)
-  expect(await pane.find({ type: 'Text', text: /^─{20,}$/ })).toMatchObject({ props: { dimColor: true } })
-  expect(drawn.match(/"marginBottom":1/g) ?? []).toHaveLength(1)
+  expect(drawn.match(/"marginBottom":1/g) ?? []).toHaveLength(0)
 })
 
 test("a new plan's tree leaves out the last plan's hand-back", async ($, on) => {
@@ -462,97 +373,6 @@ test('a finished wave in a running sprint draws folded, as a button', async ($, 
   expect(await pane.find({ type: 'Button', text: /^├─ ▸ wave 1 {2}1 slice$/ })).toBeDefined()
   expect(await pane.find({ type: 'Text', text: /A1 First slice/ })).toBeUndefined()
   expect(await pane.find({ type: 'Text', text: /A2 Second slice/ })).toBeDefined()
-})
-
-test('at the hand-back, Run app sends your reply and turns into Stop app, and each Try it step ticks', async ($, on) => {
-  const body = '## Try it\n1. Saved keys → Settings → API keys'
-  const asked: string[] = []
-  const sent: { text: string; asUser?: boolean }[] = []
-  world(on, [], true, [], handBack(12))
-  on('process.run', (_$, e) => {
-    asked.push(e.argv.join(' '))
-    return { value: { exitCode: 0, stdout: e.argv.includes('body') ? body : 'OPEN\n', stderr: '' } as never }
-  })
-  on('prompt.submit', (_$, e) => {
-    sent.push({ text: e.text, asUser: (e.origin as { asUser?: boolean } | undefined)?.asUser })
-    return { text: e.text } as never
-  })
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  // The body is read once per PR, beside the merge check.
-  await run($, 'text')
-  expect(asked.filter(a => a.includes('body'))).toHaveLength(1)
-  const pane = await $.ui.mount({ plugin: 'pod-flow', surface: 'terminal', component: 'Pane', requestId: 'pod-flow', props: { bodyColumns: 100 } as never })
-  // A primary button, not a plain row; each check on one line, how to reach it after the name.
-  expect(await pane.find({ type: 'Button', text: /^Run app$/ })).toMatchObject({ props: { variant: 'primary' } })
-  expect(await pane.find({ type: 'Text', text: /^ {2}then check these \(0\/1\):$/ })).toBeDefined()
-  // A plain list, no tree lines.
-  expect(await pane.find({ type: 'Button', text: /^☐$/ })).toBeDefined()
-  // A row shown whole has nothing to open: its text ticks too.
-  expect((await pane.find({ key: 'open:Saved keys' }))?.text).toBe('Saved keys  Settings → API keys')
-
-  await pane.press({ key: 'run-app' })
-  expect(sent).toEqual([{ text: 'run app', asUser: true }])
-  expect(await pane.find({ type: 'Button', text: /^Stop app$/ })).toBeDefined()
-  await pane.press({ key: 'run-app' })
-  expect(sent.at(-1)).toEqual({ text: 'stop app', asUser: true })
-  expect(await pane.find({ type: 'Button', text: /^Run app$/ })).toBeDefined()
-
-  // The last tick folds the list; pressing the fold opens it again.
-  await pane.press({ key: 'check:Saved keys' })
-  expect(await pane.find({ type: 'Button', text: /^Saved keys/ })).toBeUndefined()
-  expect(await pane.find({ type: 'Button', text: /^▸ ✓ all 1 checked$/ })).toBeDefined()
-  await pane.press({ key: 'checks' })
-  expect(await pane.find({ type: 'Button', text: /^▾ ✓ all 1 checked$/ })).toBeDefined()
-  expect(await pane.find({ type: 'Button', text: /^☑$/ })).toBeDefined()
-  await pane.press({ key: 'open:Saved keys' })
-  expect(await pane.find({ type: 'Button', text: /^☐$/ })).toBeDefined()
-  // A tick is yours alone: nothing goes to the chat.
-  expect(sent).toHaveLength(2)
-})
-
-test('the merge brings one soft reminder of the checks left; continue after it folds the hand-back to one line', async ($, on) => {
-  const body = '## Try it\n1. Saved keys → Settings'
-  const logged: string[] = []
-  let state = 'OPEN'
-  const clock = world(on, [], true, logged, handBack(14))
-  on('process.run', (_$, e) => ({ value: { exitCode: 0, stdout: e.argv.includes('body') ? body : `${state}\n`, stderr: '' } as never }))
-  // Core takes the prompt as typed.
-  on('prompt.submit', (_$, e) => ({ text: e.text }) as never)
-  await $.skill.prompt({ skill: 'pod:autopilot', text: 'run' })
-  await run($, 'text')
-
-  // Before the merge, continue changes nothing and says nothing.
-  expect((await $.prompt.submit({ text: 'continue' } as never)).text).toBe('continue')
-  expect((await run($, 'text')).text).toContain('☐ Saved keys')
-  expect(logged).toEqual([])
-
-  // The merge is seen on the next check: one line, for the check left.
-  state = 'MERGED'
-  await clock.advance(31_000)
-  await run($, 'text')
-  expect(logged).toEqual(['☐ Merged with 1 check not ticked: Saved keys.'])
-  await run($, 'text')
-  expect(logged).toHaveLength(1)
-
-  // Continue after the merge: the hand-back part is one line, and your reply goes through as typed.
-  expect((await $.prompt.submit({ text: 'continue' } as never)).text).toBe('continue')
-  const { text } = await run($, 'text')
-  expect(text).toContain('✓ plan done · checked 0/1')
-  expect(text).not.toContain('Run app')
-})
-
-test('the first /pod-flow text already has the checklist, as under -p, where there is no second call', async ($, on) => {
-  const body = '## Try it\n1. Saved keys → Settings → API keys'
-  world(on, [], true, [], handBack(13))
-  // No surface draws, as under -p.
-  on('session.surfaces', () => ({ value: [] }))
-  // gh answers after the refresh that asked it has drawn the tree.
-  on('process.run', (_$, e) => {
-    return { value: { exitCode: 0, stdout: e.argv.includes('body') ? body : 'OPEN\n', stderr: '' } as never }
-  })
-  const { text } = await run($, 'preview')
-  expect(text).toContain("○ Run app  reply 'run app'")
-  expect(text).toContain('\n☐ Saved keys\n  Settings → API keys')
 })
 
 test('a failing engine call during refresh leaves the tree as it was', async ($, on) => {

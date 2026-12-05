@@ -102,7 +102,7 @@ You get an HTML page, `pod-docs/teach/<topic>.html` (`system.html` with no topic
 /plugin install pod-flow@pod
 ```
 
-The tree opens beside the transcript when you start `/pod:autopilot` or `/pod:ship`. Its first group, **needs you**, lists the queue entries waiting on your answer: a `BLOCKED`, a decision, a product choice, or a one-way door. At the plan's hand-back, when the final PR waits for you to merge, a **Run app** button starts the app for you to look at (it sends `run app`, as if you typed it), above a short checklist: the one-way doors still pending, then the final PR's **Try it** steps, each an action and what you should see. To open it again, run `/pod-flow`. Other commands:
+The tree opens beside the transcript when you start `/pod:autopilot` or `/pod:ship`. Its first group, **needs you**, lists the queue entries waiting on your answer: a `BLOCKED`, a decision, a product choice, or a one-way door. At the plan's hand-back, when the final PR waits for you to merge, the tree ends with that wait. To open it again, run `/pod-flow`. Other commands:
 
 - `/pod-flow preview`: open the tree on this project's docs without a run.
 - `/pod-flow text`: print the tree as a few lines, for a narrow terminal.
@@ -157,7 +157,7 @@ pod-docs/
 ├── codebase-structure.md   guide to your code (scout writes it, you keep it up to date)
 ├── features.md             how to prove each feature works (scout starts it, each wave adds rows)
 ├── feature-details/        how each feature works and why, one file each (written at plan end)
-├── known-issues/           gotchas, one file each (e.g. "tests need Docker")
+├── known-issues/           gotchas, one file each, listed in index.md (e.g. "tests need Docker")
 └── sprints/                the current sprint, plus archive/ for finished ones
 ```
 

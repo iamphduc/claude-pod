@@ -6,6 +6,24 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 - **New `/pod:feedback`.** It drafts feedback on a pod problem from the current session, removes private details, and opens the new `feedback` form on GitHub with the fields filled in. The user checks the form and clicks Submit. The skill never posts.
 
+## pod 0.25.4 — 2026-12-02
+
+- **Known issues are one file each, named by slug.** The scout and `/pod:code` write `pod-docs/known-issues/<slug>.md` and add a line to `pod-docs/known-issues/index.md`, which `/pod:init` creates. A project with a single-file list at `pod-docs/known-issues.md` keeps working: pod reads that file too. Its entries can move into the folder entry by entry; `pod-docs/README.md` says how. Existing files keep their names, and nothing needs a version change. `/pod:code` tells the human once when that file exists, because a later release will stop reading it.
+## pod 0.25.3 — 2026-12-02
+
+- **`/pod:code`'s fix pass is shorter.** The rule for step 3 no longer repeats the PR template, which step 1 already names. Its behavior is unchanged.
+
+## pod 0.25.2 — 2026-12-02
+
+- **The final plan PR's `Try it` list says why.** It opens with a goal line: what a person can check, and the state to start from, such as a private window. Each step may end with a `Check:` line below it, saying what the step proves. A step whose result already shows that gets no check line.
+
+## pod 0.25.1 · pod-flow 0.7.0 — 2026-12-01
+
+- **pod-flow no longer writes lines to the transcript.** It wrote the run's milestones when the pane was hidden or too narrow, and it wrote a line at each merge with unticked checks. Read the tree in the pane, or run `/pod-flow text`.
+- **The pod-flow pane no longer shows the hand-back checklist.** At the hand-back, the tree ends at the merge wait. The **Run app** button, the list of one-way doors, and the **Try it** steps are gone from the pane. To start the app, still reply `run app`.
+- **`/pod:code` no longer explains how to start the app.** The hand-back still offers `run app` and `stop app`. Claude starts and stops the app when you type them.
+- **The PR template no longer says pod-flow shows the Try it steps.** The steps are still written in the final PR.
+
 ## pod 0.25.0 — 2026-12-01
 
 - **Pod's PR bodies open with what changed.** The summary is one sentence on what the PR does and why. A new **What changed** list follows, with one bullet per change a person notices, named by its area and told as behavior. Before, a PR with five changes packed them into one paragraph. Then come the risks, Try it on a final plan PR, and the **Review guide** with each step's diff link, which used to come before the risks. The folded Proof is unchanged.
