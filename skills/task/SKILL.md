@@ -41,7 +41,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 ### Review
 
 - **Skip:** `--no-review` → no reviewer; hand back.
-- **Dispatch:** the full PR body is written, since the reviewer checks it → dispatch `pod:reviewer` (on `--model`, else no `model`) with `kind: task` and every field of its **Required dispatch context** (`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`), as field lines `- **<field>:** <value>`, with a long item (the task, the Repro) in an indented block under its label.
+- **Dispatch:** the full PR body is written, since the reviewer checks it → dispatch `pod:reviewer` (on `--model`, else no `model`) with `kind: task` and every field of its **Required dispatch context** (`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`), as field lines `- **<field>:** <value>`, one line per field, with a long item (the task, the Repro) in an indented block under its label.
 - **Incomplete:** `incomplete` → dispatch again with what it names; that isn't the fix pass.
 - **Pending:** the reviewer reports `PENDING`s → they go to the queue (`from: reviewer`, `to: human`), each body opening with the reviewer's label as `<when> (<why>):`, such as `someday (no repro):`.
 - **Fix pass:** `fix` → one fix pass: an engineer on the build's model in the same worktree and branch (the build engineer if it can still take a message, else a new one), with the task, its **merge-target branch**, its ports and browser, the PR URL, and **review findings** = the `FIX` lines.

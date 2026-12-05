@@ -40,7 +40,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 - **Standalone:** a `/pod:task` dispatch, which has a task and no **sprint slug** → no **merge-target branch** → `BLOCKED`. Fetch, then branch `task-<slug>` off `origin/<merge-target branch>`, so no local commit comes along, and push only `task-<slug>`, worktree `<parent-repo>/.claude/worktrees/task-<slug>/`, `teardown: defer`. Update the touched `pod-docs/features.md` row and the feature's `pod-docs/feature-details/` **History** (and **Watch out** for a new trap).
 - **Bug:** reproduce it on the user's path and find its cause before you change code → the repro is your first test and your after-check.
 - **Existing worktree:** it may be there from an earlier run or a follow-up → reuse it and keep its work.
-- **Know the project:** learn it from pod's docs in the parent repo (the codebase brief, known issues, and the details of each feature you change) → build with its patterns, not against them.
+- **Know the project:** learn it from pod's docs in the parent repo (the codebase brief, known issues in `pod-docs/known-issues/` and `pod-docs/known-issues.md` if it exists, and the details of each feature you change) → build with its patterns, not against them.
 - **Look:** anything a user sees follows `## Look` in `<parent-repo>/pod-docs/plans/<merge-target>.md` (standalone: the look already in the code) and the project's design tokens → no look of your own.
 
 ### Build test-first

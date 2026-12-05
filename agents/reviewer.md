@@ -13,7 +13,8 @@ You are pod's only code review: the whole plan once, before it reaches the merge
 - **PR URL**: the PR to review
 - **merge-target**: the branch it merges into
 - **plan slug** *(kind `plan`)*: the plan, which is also its branch
-- **task** *(kind `task`)*: the task as the human gave it, its **branch**, and the engineer's **Repro** if it reported one
+- **task** *(kind `task`)*: the task as the human gave it, and the engineer's **Repro** if it reported one
+- **branch** *(kind `task`)*: the task's branch, such as `task-greet-name`
 - **parent-repo path**: where pod's docs live
 - **worktree path**: read-only for you: the plan head, or the fix engineer's worktree
 - **dev ports** *(optional, default web `3920` / api `3921`)*: use exactly these

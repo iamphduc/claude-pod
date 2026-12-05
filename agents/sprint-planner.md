@@ -22,7 +22,7 @@ Draft the next `planned` sprint of `pod-docs/plans/<plan-slug>.md` as a sprint d
 
 ### Cut the slices
 
-- **Context:** the brief, `pod-docs/known-issues/`, and the `pod-docs/feature-details/` files the sprint changes → `pod-docs/decisions.md` wins over the plan. From archived sprints, read only **Shared contract** and **Sprint summary**.
+- **Context:** the brief, `pod-docs/known-issues/` and `pod-docs/known-issues.md` (if it exists), and the `pod-docs/feature-details/` files the sprint changes → `pod-docs/decisions.md` wins over the plan. From archived sprints, read only **Shared contract** and **Sprint summary**.
 - **The queue:** a pending `BLOCKED` in `pod-docs/handoff-queue.md` → stop and tell the human. Fold in `PENDING` work that fits. One waiting on the human → build on the value in use, unless you can't plan without it: then stop and ask.
 - **Follow the plan:** each In-scope item under this sprint's goal lands in a slice, and slices follow the parts of **How it fits together** → one that doesn't fit: say so and stop.
 - **Split only where it pays:** a slice only for parallel work or a risk worth its own check → work that feeds one later step goes in that step's slice.
