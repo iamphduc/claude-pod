@@ -42,6 +42,7 @@ In a monorepo, run pod from the repo root too. pod treats the whole repo as one 
 | Make one small change, outside any plan | `/pod:task <task>` |
 | Learn how a codebase, or one feature of it, works and why | `/pod:teach [topic]` |
 | Save an idea for later | `/pod:idea <idea>` |
+| Report a pod bug, or a result that missed your expectation | `/pod:feedback` |
 
 Each command is explained in [docs/commands.md](docs/commands.md).
 

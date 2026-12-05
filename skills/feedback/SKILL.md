@@ -1,0 +1,33 @@
+---
+name: feedback
+description: Use when the user types /pod:feedback [focus] or asks to report a pod bug, a pod result that missed their expectation, or a change pod should make.
+argument-hint: "[focus]"
+---
+
+Turn a pod problem from this session into a link that opens pod's GitHub feedback form with the fields filled in. The user checks the form and clicks Submit. This skill never posts.
+
+## Args
+
+- `[focus]`: the problem, in the user's words. No focus → ask what went wrong.
+
+## Guardrails
+
+- Never post. Only the user clicks Submit on the form.
+- Write no file. Change nothing in the project or in pod.
+- The report is public and shows the user's GitHub name. Remove what is private before the link is made.
+
+## Work
+
+1. **Draft:** fill each field of the form in `${CLAUDE_PLUGIN_ROOT}/.github/ISSUE_TEMPLATE/feedback.yml` from this session. A field you cannot fill stays empty, and you say so. Never guess.
+2. **Scrub:** remove names, hosts, URLs, paths, `owner/repo` strings, emails, token-like strings, and private code from the draft. Replace each with a general term such as "the project". A secret found → stop, and tell the user where, never the value.
+3. **Link:** build a new-issue link for `iamphduc/claude-pod` with `template=feedback.yml`, a title, and one query parameter per filled field, named by the field's `id` in the form. Encode each value.
+4. **Length:** if the link is too long to open, shorten the evidence, or give the text to paste.
+
+- **Expected:** fill it only from the user's own words. Not said → leave it empty for the user to fill on the form.
+- **Plain words:** write each field so a maintainer who wasn't in the session can read it once and understand: short sentences, plain words, no internal shorthand. Keep the user's meaning, and add no detail the session doesn't show.
+
+## Hand back
+
+- **Link:** the link, the fields it fills, and the required fields left empty. The user checks the text and clicks Submit. The form shows their GitHub name.
+- **Text:** when there is no link, the text for each field, to paste into the form.
+- **Stopped:** what stopped it, such as a secret found in the draft.
