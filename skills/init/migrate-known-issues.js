@@ -5,11 +5,13 @@
 // Each "## " section becomes <slug>.md, with its text unchanged. It writes index.md, then deletes the old file.
 // It commits nothing, and it stops before it changes anything if it can't do the whole split.
 const { execFileSync } = require('node:child_process')
-const { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } = require('node:fs')
+const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs')
 const { join } = require('node:path')
 
 const OLD = join('pod-docs', 'known-issues.md')
 const DIR = join('pod-docs', 'known-issues')
+/** The index's title and intro, the same text /pod:init copies into new projects. */
+const INDEX_TEMPLATE = join(__dirname, 'scaffold', 'pod-docs', 'known-issues', 'index.md')
 
 const git = (root, ...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 const isTracked = (root, path) => {
@@ -75,6 +77,7 @@ function parse(text) {
 function migrate(root) {
   if (!existsSync(join(root, OLD))) throw new Error('No pod-docs/known-issues.md: nothing to split.')
   if (git(root, 'status', '--porcelain').trim()) throw new Error('The git tree has changes. Commit or stash them first, so the split is easy to review.')
+  if (!isTracked(root, OLD)) throw new Error('git does not track pod-docs/known-issues.md. Commit it first, so the split can be undone.')
   if (existsSync(join(root, DIR, 'index.md'))) throw new Error('pod-docs/known-issues/index.md already exists. Merge the two by hand, then run this again.')
 
   const entries = parse(readFileSync(join(root, OLD), 'utf8'))
@@ -86,9 +89,7 @@ function migrate(root) {
   }
 
   const index = [
-    '# Known issues',
-    '',
-    'One line per issue. Each issue is its own file, `<slug>.md`. When the scout or the code orchestrator writes an issue file, it adds that file\'s line here.',
+    readFileSync(INDEX_TEMPLATE, 'utf8').trimEnd(),
     '',
     ...entries.map(entry => `- [${entry.slug}](${entry.slug}.md) — ${entry.title} · Applies to: ${entry.applies}`),
     '',
@@ -100,8 +101,7 @@ function migrate(root) {
   }
   writeFileSync(join(root, DIR, 'index.md'), index)
 
-  if (isTracked(root, OLD)) git(root, 'rm', '-q', OLD)
-  else rmSync(join(root, OLD))
+  git(root, 'rm', '-q', OLD)
 
   return [
     `Wrote ${entries.length} file(s) to pod-docs/known-issues/, and index.md with one line each.`,

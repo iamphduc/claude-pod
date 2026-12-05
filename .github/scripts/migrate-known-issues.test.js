@@ -77,6 +77,20 @@ test('stops when the git tree has changes', t => {
   assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
 })
 
+test('stops when git does not track the old file', t => {
+  const root = project(t, OLD, { '.gitignore': 'pod-docs/known-issues.md\n' })
+  assert.throws(() => migrate(root), /does not track/)
+  assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
+  assert.equal(existsSync(join(root, 'pod-docs/known-issues')), false)
+})
+
+test('the index starts with the scaffold index text', t => {
+  const root = project(t, OLD)
+  migrate(root)
+  const scaffold = readFileSync(join(__dirname, '../../skills/init/scaffold/pod-docs/known-issues/index.md'), 'utf8').trimEnd()
+  assert.ok(readFileSync(join(root, 'pod-docs/known-issues/index.md'), 'utf8').startsWith(scaffold))
+})
+
 test('two sections with one slug stop the run', t => {
   const root = project(t, '## Tests need Docker\n\na\n\n## Tests, need Docker!\n\nb\n')
   assert.throws(() => migrate(root), /same file name/)
