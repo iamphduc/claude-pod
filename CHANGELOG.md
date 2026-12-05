@@ -4,8 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.25.4 — 2026-12-02
 
-- **Known issues are one file each, named by slug.** The scout and `/pod:code` write `pod-docs/known-issues/<slug>.md` and add a line to `pod-docs/known-issues/index.md`, which `/pod:init` creates. A project with a single-file list at `pod-docs/known-issues.md` keeps working: pod reads that file too. Its entries can move into the folder entry by entry; `pod-docs/README.md` says how. Existing files keep their names, and nothing needs a version change. `/pod:code` tells the human once when that file exists, because a later release will stop reading it. To split the whole file at once, run `node <pod>/skills/init/migrate-known-issues.js` from the project root. It prints the plan and writes nothing; add `--apply` to write one file per `## ` section and delete the old file. It commits nothing.
-
+- **Known issues are one file each, named by slug.** The scout and `/pod:code` write `pod-docs/known-issues/<slug>.md` and add a line to `pod-docs/known-issues/index.md`, which `/pod:init` creates. A project with a single-file list at `pod-docs/known-issues.md` keeps working: pod reads that file too. Its entries can move into the folder entry by entry; `pod-docs/README.md` says how. Existing files keep their names, and nothing needs a version change. `/pod:code` tells the human once when that file exists, because a later release will stop reading it.
 ## pod 0.25.3 — 2026-12-02
 
 - **`/pod:code`'s fix pass is shorter.** The rule for step 3 no longer repeats the PR template, which step 1 already names. Its behavior is unchanged.
