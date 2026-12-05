@@ -41,7 +41,7 @@ const OLD = `# Known issues
 
 test('splits each section into a file and writes the index', t => {
   const root = project(t, OLD)
-  migrate(root, true)
+  migrate(root)
   assert.equal(readFileSync(join(root, 'pod-docs/known-issues/tests-need-docker.md'), 'utf8'),
     '# Tests need Docker\n\n**What:** the suite starts a database.\n\n**Applies to:** the api package\n')
   const index = readFileSync(join(root, 'pod-docs/known-issues/index.md'), 'utf8')
@@ -50,32 +50,22 @@ test('splits each section into a file and writes the index', t => {
   assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), false)
 })
 
-test('without apply, it prints the plan and writes nothing', t => {
-  const root = project(t, OLD)
-  const plan = migrate(root).join('\n')
-  assert.match(plan, /Dry run\. Nothing written/)
-  assert.match(plan, /Write pod-docs\/known-issues\/tests-need-docker\.md/)
-  assert.match(plan, /Delete pod-docs\/known-issues\.md/)
-  assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
-  assert.equal(existsSync(join(root, 'pod-docs/known-issues')), false)
-})
-
 test('stops and changes nothing when there are no sections', t => {
   const root = project(t, '# Known issues\n\nJust prose.\n')
-  assert.throws(() => migrate(root, true), /No "## " sections/)
+  assert.throws(() => migrate(root), /No "## " sections/)
   assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
   assert.equal(existsSync(join(root, 'pod-docs/known-issues')), false)
 })
 
 test('stops when text before the first section is more than a title', t => {
   const root = project(t, '# Known issues\n\nA long intro that is not a title.\n\n## One\n\nbody\n')
-  assert.throws(() => migrate(root, true), /Text before the first/)
+  assert.throws(() => migrate(root), /Text before the first/)
   assert.equal(existsSync(join(root, 'pod-docs/known-issues/index.md')), false)
 })
 
 test('stops when a file with the same name already exists', t => {
   const root = project(t, OLD, { 'pod-docs/known-issues/tests-need-docker.md': 'mine\n' })
-  assert.throws(() => migrate(root, true), /already exists/)
+  assert.throws(() => migrate(root), /already exists/)
   assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
   assert.equal(readFileSync(join(root, 'pod-docs/known-issues/tests-need-docker.md'), 'utf8'), 'mine\n')
 })
@@ -83,13 +73,13 @@ test('stops when a file with the same name already exists', t => {
 test('stops when the git tree has changes', t => {
   const root = project(t, OLD)
   writeFileSync(join(root, 'stray.txt'), 'x\n')
-  assert.throws(() => migrate(root, true), /git tree has changes/)
+  assert.throws(() => migrate(root), /git tree has changes/)
   assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
 })
 
 test('two sections with one slug stop the run', t => {
   const root = project(t, '## Tests need Docker\n\na\n\n## Tests, need Docker!\n\nb\n')
-  assert.throws(() => migrate(root, true), /same file name/)
+  assert.throws(() => migrate(root), /same file name/)
   assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
 })
 

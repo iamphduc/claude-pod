@@ -4,7 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.25.5 — 2026-12-04
 
-- **A one-time script splits a single known-issues file.** Run `node <pod>/skills/init/migrate-known-issues.js` from the project root. It prints the plan and writes nothing; add `--apply` to write one file per `## ` section and delete the old file. It commits nothing.
+- **A one-time script splits a single known-issues file.** Run `node <pod>/skills/init/migrate-known-issues.js` from the project root. It writes one file per `## ` section, writes `index.md`, and deletes the old file. It commits nothing.
 
 ## pod 0.25.4 — 2026-12-02
 

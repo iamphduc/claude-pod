@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Splits a project's single known-issues file (pod-docs/known-issues.md) into one file per issue in pod-docs/known-issues/.
 // Run it once, from the project root: node <pod>/skills/init/migrate-known-issues.js
-// Without --apply it only prints the plan. With --apply it writes the files, then deletes the old file.
 // CommonJS on purpose: with no package.json around it, every Node version reads a .js file this way.
 // Each "## " section becomes <slug>.md, with its text unchanged. It writes index.md, then deletes the old file.
 // It commits nothing, and it stops before it changes anything if it can't do the whole split.
@@ -56,10 +55,10 @@ function parse(text) {
 }
 
 /**
- * Splits the file. Without apply, it only returns the plan. With apply, it writes the files and deletes the old one.
+ * Splits the file: writes the files and index, then deletes the old one.
  * Throws, having changed nothing, when it can't do the whole split.
  */
-function migrate(root, apply = false) {
+function migrate(root) {
   if (!existsSync(join(root, OLD))) throw new Error('No pod-docs/known-issues.md: nothing to split.')
   if (git(root, 'status', '--porcelain').trim()) throw new Error('The git tree has changes. Commit or stash them first, so the split is easy to review.')
   if (existsSync(join(root, DIR, 'index.md'))) throw new Error('pod-docs/known-issues/index.md already exists. Merge the two by hand, then run this again.')
@@ -87,7 +86,6 @@ function migrate(root, apply = false) {
     ...entries.map(entry => `  - [${entry.slug}](${entry.slug}.md) — ${entry.title} · Applies to: ${entry.applies}`),
     'Delete pod-docs/known-issues.md',
   ]
-  if (!apply) return ['Dry run. Nothing written. Plan:', ...plan, 'Run again with --apply to do it.']
 
   mkdirSync(join(root, DIR), { recursive: true })
   for (const entry of entries) {
@@ -108,9 +106,8 @@ function migrate(root, apply = false) {
 module.exports = { parse, migrate, slugOf, appliesTo }
 
 if (require.main === module) {
-  const args = process.argv.slice(2)
   try {
-    console.log(migrate(args.find(arg => !arg.startsWith('--')) ?? process.cwd(), args.includes('--apply')).join('\n'))
+    console.log(migrate(process.argv[2] ?? process.cwd()).join('\n'))
   } catch (error) {
     console.error(`Nothing changed. ${error.message}`)
     process.exit(1)
