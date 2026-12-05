@@ -7,9 +7,14 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 - **New `/pod:feedback [focus]`.** It drafts feedback on a pod problem from the current session, removes private details, and gives a link that opens the new `feedback` form on GitHub with the fields filled in. You check the form and click Submit; the skill never posts. It saves the draft to `pod-docs/feedback/last-draft.md` and replaces it on the next run.
 - **The `bug` form's Command list includes `/pod:feedback`.**
 
+## pod 0.25.5 — 2026-12-04
+
+- **A one-time script splits a single known-issues file.** Run `node <pod>/skills/init/migrate-known-issues.js` from the project root. It writes one file per `## ` section, writes `index.md`, and deletes the old file. It commits nothing.
+
 ## pod 0.25.4 — 2026-12-02
 
 - **Known issues are one file each, named by slug.** The scout and `/pod:code` write `pod-docs/known-issues/<slug>.md` and add a line to `pod-docs/known-issues/index.md`, which `/pod:init` creates. A project with a single-file list at `pod-docs/known-issues.md` keeps working: pod reads that file too. Its entries can move into the folder entry by entry; `pod-docs/README.md` says how. Existing files keep their names, and nothing needs a version change. `/pod:code` tells the human once when that file exists, because a later release will stop reading it.
+
 ## pod 0.25.3 — 2026-12-02
 
 - **`/pod:code`'s fix pass is shorter.** The rule for step 3 no longer repeats the PR template, which step 1 already names. Its behavior is unchanged.
