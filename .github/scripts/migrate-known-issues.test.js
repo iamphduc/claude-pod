@@ -101,6 +101,12 @@ test('a ## line inside a ~~~ block stays in its issue', () => {
   assert.deepEqual(entries.map(e => e.title), ['One', 'Two'])
 })
 
+test('a ~~~ line inside a ``` block does not close the block', () => {
+  const entries = parse('## One\n\n```md\n~~~\n## not a heading\n~~~\n```\n\n## Two\n\nbody\n')
+  assert.deepEqual(entries.map(e => e.title), ['One', 'Two'])
+  assert.match(entries[0].body, /## not a heading/)
+})
+
 test('a section named Index stops the run before it overwrites index.md', t => {
   const root = project(t, '## Index\n\nbody\n\n## Two\n\nbody\n')
   assert.throws(() => migrate(root), /would overwrite index\.md/)

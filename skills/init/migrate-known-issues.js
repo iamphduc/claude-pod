@@ -32,14 +32,16 @@ function appliesTo(body) {
 function parse(text) {
   const lines = text.split(/\r?\n/)
   // A "## " line inside a fenced code block (``` or ~~~) is text, not a heading.
+  // Only the marker that opened a block closes it, so a ~~~ line inside a ``` block stays text.
   const isHeading = []
-  let fenced = false
+  let fence = null
   for (const line of lines) {
-    if (/^\s*(```|~~~)/.test(line)) {
-      fenced = !fenced
+    const marker = line.match(/^\s*(```|~~~)/)?.[1]
+    if (marker && (fence === null || marker === fence)) {
+      fence = fence === null ? marker : null
       isHeading.push(false)
     } else {
-      isHeading.push(!fenced && line.startsWith('## '))
+      isHeading.push(fence === null && line.startsWith('## '))
     }
   }
   const first = isHeading.indexOf(true)
