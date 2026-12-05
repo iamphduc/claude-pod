@@ -94,6 +94,10 @@ Explains how a codebase works and why it's built that way, so you understand it 
 
 You get an HTML page, `pod-docs/teach/<topic>.html` (`system.html` with no topic): a map of the parts, the main flow as a diagram with a worked example, where things live, the reasons, what to watch out for, and topics to learn next. It changes no code and works in any repo, even before `/pod:init`. Running it again keeps the old page as `<topic>-1.html`.
 
+### `/pod:feedback [focus]`: tell pod's maintainer what went wrong
+
+Run it in the session where pod did something wrong or missed your expectation, with the problem in your words, such as `/pod:feedback the reviewer skipped the smoke test`. pod fills pod's GitHub feedback form from the session: the versions, the problem, what you expected, and the evidence. It asks once for what you expected if you didn't say. It removes names, hosts, paths, and secrets, then gives you a link that opens the form already filled in. You check it and click Submit; pod never posts. The issue is public and shows your GitHub name. The draft is saved to `pod-docs/feedback/last-draft.md`, which the next run replaces.
+
 ## pod-flow
 
 *Optional, experimental.* pod-flow shows a run as a tree (plan, sprints, waves, engineers) beside the transcript. Install it inside Claude Code:

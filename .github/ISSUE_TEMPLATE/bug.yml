@@ -24,6 +24,7 @@ body:
       options:
         - /pod:autopilot
         - /pod:code
+        - /pod:feedback
         - /pod:idea
         - /pod:init
         - /pod:plan

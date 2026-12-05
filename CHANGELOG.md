@@ -2,9 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
-## pod 0.26.0 — 2026-12-03
+## pod 0.26.0 — 2026-12-04
 
-- **New `/pod:feedback`.** It drafts feedback on a pod problem from the current session, removes private details, and opens the new `feedback` form on GitHub with the fields filled in. The user checks the form and clicks Submit. The skill never posts.
+- **New `/pod:feedback [focus]`.** It drafts feedback on a pod problem from the current session, removes private details, and gives a link that opens the new `feedback` form on GitHub with the fields filled in. You check the form and click Submit; the skill never posts. It saves the draft to `pod-docs/feedback/last-draft.md` and replaces it on the next run.
+- **The `bug` form's Command list includes `/pod:feedback`.**
 
 ## pod 0.25.4 — 2026-12-02
 
