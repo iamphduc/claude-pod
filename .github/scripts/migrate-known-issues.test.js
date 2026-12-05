@@ -96,6 +96,24 @@ test('a ## line inside a code block stays in its issue', () => {
   assert.match(entries[0].body, /## not a heading/)
 })
 
+test('a ## line inside a ~~~ block stays in its issue', () => {
+  const entries = parse('## One\n\n~~~\n## not a heading\n~~~\n\n## Two\n\nbody\n')
+  assert.deepEqual(entries.map(e => e.title), ['One', 'Two'])
+})
+
+test('a section named Index stops the run before it overwrites index.md', t => {
+  const root = project(t, '## Index\n\nbody\n\n## Two\n\nbody\n')
+  assert.throws(() => migrate(root), /would overwrite index\.md/)
+  assert.equal(existsSync(join(root, 'pod-docs/known-issues.md')), true)
+  assert.equal(existsSync(join(root, 'pod-docs/known-issues')), false)
+})
+
+test('an issue with no body is written as its title only', t => {
+  const root = project(t, '## Title only\n\n## Two\n\nbody\n')
+  migrate(root)
+  assert.equal(readFileSync(join(root, 'pod-docs/known-issues/title-only.md'), 'utf8'), '# Title only\n')
+})
+
 test('Who it affects maps to the index line', () => {
   const entries = parse('## Browser hang\n\n**Who it affects:** anyone on Windows.\n')
   assert.equal(entries[0].applies, 'anyone on Windows.')

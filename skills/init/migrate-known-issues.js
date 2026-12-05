@@ -17,7 +17,7 @@ const isTracked = (root, path) => {
 }
 
 /** The slug for a section title: lowercase words joined by "-". */
-const slugOf = title => title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+const slugOf = title => title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
 /** The value of an **Applies to:** or **Who it affects:** line in a section, or the dash that marks none. */
 function appliesTo(body) {
@@ -31,11 +31,11 @@ function appliesTo(body) {
  */
 function parse(text) {
   const lines = text.split(/\r?\n/)
-  // A "## " line inside a fenced code block is text, not a heading.
+  // A "## " line inside a fenced code block (``` or ~~~) is text, not a heading.
   const isHeading = []
   let fenced = false
   for (const line of lines) {
-    if (line.startsWith('```')) {
+    if (/^\s*(```|~~~)/.test(line)) {
       fenced = !fenced
       isHeading.push(false)
     } else {
@@ -60,6 +60,7 @@ function parse(text) {
   return entries.map(entry => {
     const slug = slugOf(entry.title)
     if (!slug) throw new Error(`The section "${entry.title}" has no name to make a file from. Rename it, then run this again.`)
+    if (slug === 'index') throw new Error(`The section "${entry.title}" would overwrite index.md. Rename it, then run this again.`)
     const body = entry.body.join('\n').trim()
     return { slug, title: entry.title, body, applies: appliesTo(body) }
   })
@@ -91,16 +92,9 @@ function migrate(root) {
     '',
   ].join('\n')
 
-  const plan = [
-    ...entries.map(entry => `Write pod-docs/known-issues/${entry.slug}.md`),
-    'Write pod-docs/known-issues/index.md:',
-    ...entries.map(entry => `  - [${entry.slug}](${entry.slug}.md) — ${entry.title} · Applies to: ${entry.applies}`),
-    'Delete pod-docs/known-issues.md',
-  ]
-
   mkdirSync(join(root, DIR), { recursive: true })
   for (const entry of entries) {
-    writeFileSync(join(root, DIR, `${entry.slug}.md`), `# ${entry.title}\n\n${entry.body}\n`)
+    writeFileSync(join(root, DIR, `${entry.slug}.md`), entry.body ? `# ${entry.title}\n\n${entry.body}\n` : `# ${entry.title}\n`)
   }
   writeFileSync(join(root, DIR, 'index.md'), index)
 
