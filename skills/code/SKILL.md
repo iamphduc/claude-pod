@@ -86,7 +86,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **Known issues:** a tool or machine limit the next engineer will hit → into `pod-docs/known-issues/<slug>.md` before the next wave, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`). `<slug>.md` already exists → add to it or pick a new slug, never overwrite.
 - **Issue in the old file:** the issue is already in `pod-docs/known-issues.md` → move that entry into `pod-docs/known-issues/<slug>.md` and delete it from the old file, instead of writing a second copy.
 - **Old known-issues file:** `pod-docs/known-issues.md` exists → tell the human once: pod still reads it; a later release will stop. Its entries move into `pod-docs/known-issues/` (see `pod-docs/README.md`). When the last entry has moved, delete the file. An entry that can't be moved cleanly stays, and the run reports it.
-- **Known-issues index:** write its line to `pod-docs/known-issues/index.md`. Missing → create it first, with one line for each file already there. A file with no **Applies to** line gets `—`.
+- **Known-issues index:** write its line to `pod-docs/known-issues/index.md`. Missing → create it first, with one line for each file already there. A file in the folder with no line yet, such as one added by hand → add its line too. A file with no **Applies to** line gets `—`.
 - **Browser hang:** a reported browser hang → probe again and warn the engineers still to come.
 
 ### Sprint complete
