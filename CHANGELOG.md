@@ -5,7 +5,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 ## pod 0.26.3 — 2026-12-05
 
 - **`/pod:feedback` fills the Claude Code version.** It runs `claude --version`. Before, it left this required field empty.
-- **`/pod:feedback` hands back a short link.** It shows the link as text such as "Open the feedback form", then the text of each field. Before, it showed the full encoded URL.
+- **`/pod:feedback` opens the filled form in your browser.** The reply shows the text of each field. When the browser cannot open, the reply gives a short link with text such as "Open the feedback form". Before, the reply showed the full encoded URL.
 
 ## pod 0.26.2 — 2026-12-05
 
