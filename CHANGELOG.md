@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.1 — 2026-12-05
+
+- **`/pod:code` names the known-issues split script.** When a project still has `pod-docs/known-issues.md`, `/pod:code` now gives the command that splits it: `node <pod>/skills/init/migrate-known-issues.js`. Before, it pointed to a `pod-docs/README.md` section that older projects don't have.
+- **New projects' `pod-docs/README.md` names the script too,** in place of the steps to move each entry by hand.
+
 ## pod 0.26.0 — 2026-12-04
 
 - **New `/pod:feedback [focus]`.** It drafts feedback on a pod problem from the current session, removes private details, and gives a link that opens the new `feedback` form on GitHub with the fields filled in. You check the form and click Submit; the skill never posts, and it writes no file.
