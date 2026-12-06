@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.1 — 2026-12-05
+
+- **The known-issues index catches files added by hand.** When `/pod:code` writes a known issue, it also adds an index line for any file in `pod-docs/known-issues/` that the index is missing. Before, a file added by hand was never listed.
+
 ## pod 0.26.0 — 2026-12-04
 
 - **New `/pod:feedback [focus]`.** It drafts feedback on a pod problem from the current session, removes private details, and gives a link that opens the new `feedback` form on GitHub with the fields filled in. You check the form and click Submit; the skill never posts, and it writes no file.
