@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.3 — 2026-12-05
+
+- **`/pod:feedback` fills the Claude Code version.** It runs `claude --version`. Before, it left this required field empty.
+- **`/pod:feedback` hands back a short link.** It shows the link as text such as "Open the feedback form", then the text of each field. Before, it showed the full encoded URL.
+
 ## pod 0.26.2 — 2026-12-05
 
 - **`/pod:code` names the known-issues split script.** When a project still has `pod-docs/known-issues.md`, `/pod:code` now gives the command that splits it: `node <pod>/skills/init/migrate-known-issues.js`. Before, it pointed to a `pod-docs/README.md` section that older projects don't have.

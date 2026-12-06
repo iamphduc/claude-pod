@@ -18,7 +18,7 @@ Turn a pod problem from this session into a link that opens pod's GitHub feedbac
 
 ## Work
 
-1. **Draft:** fill each field of the form in `${CLAUDE_PLUGIN_ROOT}/.github/ISSUE_TEMPLATE/feedback.yml` from this session. A field you cannot fill stays empty, and you say so. Never guess.
+1. **Draft:** fill each field of the form in `${CLAUDE_PLUGIN_ROOT}/.github/ISSUE_TEMPLATE/feedback.yml` from this session. Run `claude --version` for the Claude Code version. A field you cannot fill stays empty, and you say so. Never guess.
 2. **Scrub:** remove names, hosts, URLs, paths, `owner/repo` strings, emails, token-like strings, and private code from the draft. Replace each with a general term such as "the project". A secret found → stop, and tell the user where, never the value.
 3. **Link:** build a new-issue link for `iamphduc/claude-pod` with `template=feedback.yml`, a title, and one query parameter per filled field, named by the field's `id` in the form. Encode each value.
 4. **Length:** if the link is too long to open, shorten the evidence, or give the text to paste.
@@ -28,6 +28,6 @@ Turn a pod problem from this session into a link that opens pod's GitHub feedbac
 
 ## Hand back
 
-- **Link:** the link, the fields it fills, and the required fields left empty. The user checks the text and clicks Submit. The form shows their GitHub name.
+- **Link:** a markdown link with short text, such as `[Open the feedback form](<link>)`, never the bare URL. Then the text of each filled field, and the required fields left empty. The user checks the text and clicks Submit. The form shows their GitHub name.
 - **Text:** when there is no link, the text for each field, to paste into the form.
 - **Stopped:** what stopped it, such as a secret found in the draft.
