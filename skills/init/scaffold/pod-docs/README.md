@@ -31,11 +31,4 @@ Read each sprint doc before `/pod:code` starts it. Keep the `pod docs:` line: po
 
 ## Moving known issues from one file to a folder
 
-pod reads one long known-issues file only at `pod-docs/known-issues.md`. If yours lives elsewhere, move it there once, with `git mv`. Then, when you next touch each entry:
-
-1. Create `known-issues/` if it is missing.
-2. Split the entry into `known-issues/<slug>.md`, in the scout's shape: **What**, **Applies to**, **Cause**, **Work with it**, **Source**.
-3. Add one line for the file to `known-issues/index.md`.
-4. Delete the entry from `known-issues.md` in the same commit, so no issue is in both places.
-
-You do not need to move them all at once.
+pod reads one long known-issues file only at `pod-docs/known-issues.md`. To split it into one file per issue, run `node <pod>/skills/init/migrate-known-issues.js` from the project root (`/pod:code` gives the command with pod's real folder), then review the split and commit it. If the script stops, it changes nothing, and `/pod:code` moves each entry when it next touches it.

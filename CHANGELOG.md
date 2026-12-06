@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.2 — 2026-12-05
+
+- **`/pod:code` names the known-issues split script.** When a project still has `pod-docs/known-issues.md`, `/pod:code` now gives the command that splits it: `node <pod>/skills/init/migrate-known-issues.js`. Before, it pointed to a `pod-docs/README.md` section that older projects don't have.
+- **New projects' `pod-docs/README.md` names the script too,** in place of the steps to move each entry by hand.
+
 ## pod 0.26.1 — 2026-12-05
 
 - **The known-issues index catches files added by hand.** When `/pod:code` writes a known issue, it also adds an index line for any file in `pod-docs/known-issues/` that the index is missing. Before, a file added by hand was never listed.
