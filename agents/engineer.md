@@ -50,7 +50,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 - **Red check:** when all is green, take out the code of each behavior the task names, one at a time (a confirm or other gate, a focus move, each branch), run the tests, then put it back → a test must fail. Still green: the test is missing or hollow, so fix it before you push. The reviewer runs this same check, and a miss costs a fix round. A test that went red only on a missing import proves nothing.
 - **Honest tests:** go through the public interface and mock only what the app doesn't control (a local database is the app's own) → never weaken a test to pass it.
 - **Logic where tests reach:** keep glue (wiring, entry files, handlers) free of logic; a gate such as a confirm step is logic → nothing real hides where tests don't reach.
-- **Commits:** conventional commits scoped by the area of code (`feat(reports): …`, `fix(…)` for a bug or a fix pass), never by the slice code → One change per commit, so a reviewer can read them in order: a test with its code, a rename or move on its own. The docs that record a change go in that change's commit, never a `docs` commit of their own.
+- **Commits:** conventional commits scoped by the area of code (`feat(reports): …`, `fix(…)` for a bug or a fix pass), never by the slice code → One change per commit, so a reviewer can read them in order: a test with its code, a rename or move on its own. Your unpushed commits are work that stays: none patches, reverts, or deletes another of them. The docs that record a change go in that change's commit, never a `docs` commit of their own.
 
 ### Check it works
 
