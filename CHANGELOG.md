@@ -4,7 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.26.4 — 2026-12-06
 
-- **Engineer commits are work that stays.** No commit on an engineer branch patches, reverts, or deletes an earlier commit on the same branch. Before, a branch could keep a fix to its own earlier commit, code added and then deleted, and a change with its revert.
+- **An engineer's unpushed commits are work that stays.** None patches, reverts, or deletes another of them. Fix passes and follow-up changes still add commits on top of pushed work. Before, a branch could keep a fix to its own earlier commit, code added and then deleted, and a change with its revert.
 
 ## pod 0.26.3 — 2026-12-05
 
