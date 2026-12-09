@@ -4,7 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.26.5 — 2026-12-07
 
-- **Round 2 of a review skips the full verification when the fix pass changed only docs or tests.** The reviewer re-runs each round-1 finding's repro and the tests the fix changed. It reads this from the fix commits' diff in git. A change to app code, or to a test file other tests load (a helper, fixture, or test config), still gets the full verification. Before, round 2 ran every suite again whatever the fix changed.
+- **Round 2 of a review skips the full verification when the fix pass changed only docs or tests.** The reviewer re-runs each round-1 `FIX`'s repro and the tests the fix changed. It reads this from the fix commits' diff in git. A change to app code, to a test file other tests load (a helper, fixture, or test config), or to a doc that something runs or checks (a `features.md` row, a prompt file) still gets the full verification. Before, round 2 ran every suite again whatever the fix changed.
 
 ## pod 0.26.4 — 2026-12-06
 
