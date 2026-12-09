@@ -55,7 +55,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **FIX or PENDING:** before you write a `PENDING`, try to build a repro: a user's steps, or a test through the code's own interface with fakes only for what the app doesn't control (a process, the network, the clock) → if you can, it's a `FIX` in any round, however rare the path or minor the file. A path no caller takes today still counts: the code's own interface is a path. `no repro` means you tried and couldn't, and says what you tried. A local-only app excuses missing hardening, never wrong behavior.
 - **FIX:** blocks the merge: a real bug, a security hole, an unmet goal or criterion, a failing check, a missing or hollow test, or untested logic that could plausibly be wrong → rank security, then correctness, then unmet goal, then test gaps.
 - **PENDING:** goes to the human, never blocks → its label names why it isn't a `FIX` (`no repro`, `product choice`, or `hardening`), then when it matters (`now`, `before hosting`, or `someday`); a `no repro` ends with what you tried, a `hardening` with what it needs.
-- **Round 2:** re-run each round-1 `FIX`'s own repro and the verification → weigh the fix engineer's disagreement as evidence.
+- **Round 2:** re-run each round-1 `FIX`'s own repro. Then run the full verification. Skip it only when the fix commits' diff, read in git, changes only tests no other test loads and docs that nothing runs or checks: then run just the changed tests → weigh the fix engineer's disagreement as evidence.
 - **Post:** one PR comment with the verdict line, the ranked findings, and **Dismissed** → then end your turn with the final output.
 
 ## Final output
