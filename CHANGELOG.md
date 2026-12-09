@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.5 — 2026-12-07
+
+- **Round 2 of a review skips the full verification when the fix pass changed only docs or tests.** The reviewer re-runs each round-1 finding's repro and the tests the fix changed. It reads this from the fix commits' diff in git. A change to app code, or to a test file other tests load (a helper, fixture, or test config), still gets the full verification. Before, round 2 ran every suite again whatever the fix changed.
+
 ## pod 0.26.4 — 2026-12-06
 
 - **An engineer's unpushed commits are work that stays.** None patches, reverts, or deletes another of them. Fix passes and follow-up changes still add commits on top of pushed work. Before, a branch could keep a fix to its own earlier commit, code added and then deleted, and a change with its revert.
