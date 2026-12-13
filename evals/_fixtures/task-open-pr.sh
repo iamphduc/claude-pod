@@ -1,5 +1,5 @@
 # A project set up for pod, with a /pod:task that has an open PR.
-# Used by: fix-dispatch-task review-dispatch-round2 review-dispatch-task task-more-changes-done task-more-changes-review.
+# Used by: fix-dispatch-task review-dispatch-round2 review-dispatch-task task-hand-back-merge-check task-more-changes-done task-more-changes-review task-port-claim task-sync-before-review.
 set -e
 . "$(dirname "${BASH_SOURCE[0]}")/pod-project.sh"
 git init -q -b main
