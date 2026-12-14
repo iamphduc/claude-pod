@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.9 — 2026-12-14
+
+- **A parked idea is called built only when every rule in it is covered.** Before an idea's status changes, or a queue entry about it is resolved, pod lists each rule that the idea's `## The idea` asks for as covered or not covered. All covered → `built — <PR>`. Any open → the new status `partly built — <PR>; open: <those rules>`, and one pending queue entry holds the open rules: the idea's existing entry stays open, or pod adds one. A restated open rule keeps the idea file's words and full scope, one short item per rule, never narrowed to what one task touched. Before, a task that built part of an idea could mark it built, or leave it `parked` and close its queue entry as fixed, so the open part was lost ([#184](https://github.com/iamphduc/claude-pod/issues/184)).
+- **`/pod:task` gives the idea file to the engineer and the reviewer** as a new optional **parked idea** field. The engineer reports **Idea rules** (each rule, covered or not), and never edits the idea's status or its queue entries: `/pod:task` sets both at the merge. The PR body's **Risks** names each rule not covered. The reviewer checks that list against the idea file itself, not the task's words, and a mismatch is a `FIX`.
+
 ## pod 0.26.8 — 2026-12-14
 
 - **The reporter never forces its worktree away.** A new guardrail bans `--force`, `-D`, and a recursive delete of a worktree or repo. When a plain `git worktree remove` refuses, the reporter checks why with `git status`, deletes only the stray files its run made (such as a lockfile its install wrote), and tries once more. Still refused → it leaves the worktree and names it under **Gaps**. Before, the no-force rule sat only in the cleanup step, and the reporter could force the remove and report it as a normal cleanup ([#177](https://github.com/iamphduc/claude-pod/issues/177)).
