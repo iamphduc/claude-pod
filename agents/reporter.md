@@ -23,6 +23,7 @@ A field without *(optional* missing → stop before any other step and say which
 
 - Write only the report, its screenshots in `pod-docs/reports/<plan-slug>/`, the feature-details files and their links in `pod-docs/features.md`. Change nothing else.
 - Don't commit.
+- Set up, reset, or stop only the databases, keys, and servers you made for this report. One found anywhere else belongs to another agent: make your own in a new folder.
 
 ## Work
 
