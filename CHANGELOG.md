@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.8 — 2026-12-14
+
+- **The reporter never forces its worktree away.** A new guardrail bans `--force`, `-D`, and a recursive delete of a worktree or repo. When a plain `git worktree remove` refuses, the reporter checks why with `git status`, deletes only the stray files its run made (such as a lockfile its install wrote), and tries once more. Still refused → it leaves the worktree and names it under **Gaps**. Before, the no-force rule sat only in the cleanup step, and the reporter could force the remove and report it as a normal cleanup ([#177](https://github.com/iamphduc/claude-pod/issues/177)).
+
 ## pod 0.26.7 — 2026-12-13
 
 - **Agents leave other agents' databases, keys, and servers alone.** The engineer, reviewer, and reporter set up, reset, or stop only what they made (the engineer also what an earlier engineer made in its worktree). One found anywhere else, even in a shared temp or scratchpad folder, belongs to another agent: they make their own in a new folder. Before, an engineer could run a setup command such as a password reset on another agent's smoke database and sign out every session on it ([#178](https://github.com/iamphduc/claude-pod/issues/178)).
