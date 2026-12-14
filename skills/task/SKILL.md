@@ -27,7 +27,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 
 - **Docs version:** a new task → check it per `${CLAUDE_PLUGIN_ROOT}/skills/init/SKILL.md` first.
 - **Browser:** the project has a UI → pick it as in `/pod:code`'s **Preflight** (`${CLAUDE_PLUGIN_ROOT}/skills/code/SKILL.md`); with `axi`, pass `browser: axi` to the engineer and reviewer.
-- **Ports:** claim a port base B as in **Preflight**, with `<parent-repo> task-<slug>` in the file → engineer B+10/B+11, reviewer B+20/B+21, your checks B/B+1. Delete the file after the merge.
+- **Ports:** claim a port base B as in `/pod:code`'s **Port claim**, with `<parent-repo> task-<slug>` in the file → engineer B+10/B+11, reviewer B+20/B+21, your checks B/B+1. Delete the file after the merge.
 - **Parked ideas:** the task touches one in `pod-docs/ideas/` → bring it back per **Bringing ideas back** in `${CLAUDE_PLUGIN_ROOT}/skills/idea/SKILL.md`.
 
 ### Build
@@ -40,6 +40,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 
 ### Review
 
+- **Sync:** before each reviewer dispatch and after each **Queue commit**, fetch and merge `origin/<merge-target>` into the task branch in its worktree (a merge commit, never a rebase), push, and check that `gh pr view <PR> --json mergeable` isn't `CONFLICTING` → the reviewer tests what will merge, and a conflict shows before the hand-back.
 - **Skip:** `--no-review` → no reviewer; hand back.
 - **Dispatch:** the full PR body is written, since the reviewer checks it → dispatch `pod:reviewer` (on `--model`, else no `model`) with `kind: task` and every field of its **Required dispatch context** (`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`), as field lines `- **<field>:** <value>`, one line per field, with a long item (the task, the Repro) in an indented block under its label.
 - **Incomplete:** `incomplete` → dispatch again with what it names; that isn't the fix pass.
@@ -51,7 +52,8 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 ### Hand back
 
 - **Hand back:** the PR URL and the branch it goes into; `Review: pass`, `Review still failing` with its `FIX` findings, `Review: skipped (--no-review)`, or `Review: not run on the changes since <commit>`; any `BLOCKED` the engineer reported; and that the worktree is kept, so the human can merge, fix by hand, or ask for more changes before replying `continue`.
-- **Queue commit:** just before each hand-back, write this task's queue entries in the task worktree → one `docs(queue): …` commit on the task branch; a later round adds one new commit, never one per entry.
+- **Queue commit:** just before each hand-back, write this task's queue entries in the task worktree → one `docs(queue): …` commit on the task branch, then **Sync**; a later round adds one new commit, never one per entry.
+- **Conflict:** a **Sync** merge stops on a conflict → only in `pod-docs/handoff-queue.md`, keep both sides' entries and commit the merge; in any other file, `git merge --abort` and hand back `Conflict with <merge-target> in <files>`, never a PR that is ready to merge.
 - **More changes:** the human asks for more after the hand-back → an engineer makes them as in the **Fix pass**, with no reviewer, and the hand-back says `Review: not run on the changes since <commit>`, so the human, who checks each change, isn't held up.
 - **Review on request:** the human asks for a review of those changes → run **Review** again.
 - **Not merged:** the human hasn't merged yet → end the turn again.

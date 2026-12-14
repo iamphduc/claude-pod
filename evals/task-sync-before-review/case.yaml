@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: task-sync-before-review
+tags: [task]
+context:
+  scaffold_script: setup.sh
