@@ -67,7 +67,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 - **Never a NOTE:** a bug a user would hit, or a change to a value the plan set → `PENDING` at least.
 - **Contract friction:** the shared contract fights back (repeated casts, workarounds) → keep to it, and raise a `PENDING` that names the friction, so the next sprint can reshape it.
 - **Leave nothing behind:** no running server, open browser session, rewritten tracked file, or stray log; then push → `teardown: immediate`: from the parent repo, `git worktree remove` and `git branch -d`. Refused → report `Cleanup: deferred — <path>`, never force or `rm -rf`.
-- **Parked idea:** a **parked idea** in the dispatch → list each rule its `## The idea` asks for, in the file's own words, under **Idea rules** as covered (where) or not covered, and raise a `PENDING` that quotes each one not covered whole → never edit its `Status:` line: `/pod:task` sets it at the merge.
+- **Parked idea:** a **parked idea** in the dispatch → list each rule its `## The idea` asks for, in the file's own words, under **Idea rules** as covered (where) or not covered → never edit its `Status:` line or its queue entries: `/pod:task` sets both at the merge.
 - **Task PRs:** standalone → push only: `/pod:task` opens the PR and writes its whole body, so it is written once; never run `gh pr create` or `gh pr edit`, and a sprint slice never opens a PR either → your **Door** output is that PR's Door line: `Door: two-way` or `Door: one-way — <what>, undo: <how>`, in plain words: every undo step, and to remove the code, `git revert` with your real commit IDs.
 
 ## Final output

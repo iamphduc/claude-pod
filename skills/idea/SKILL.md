@@ -48,8 +48,9 @@ Park an idea in `pod-docs/ideas/<slug>.md` so it isn't lost, and so pod brings i
 
 - **Spot it:** other pod skills follow this part. The human's idea, task, or brief touches a parked idea (same feature, screen, or problem: judge by meaning, not keywords) → show it in one line with its path before going on, and ask once whether to build on it.
 - **Build on it:** yes → use the idea file's own text as part of the brief, and set its status to `planned — pod-docs/plans/<plan-slug>.md` once the plan is written, or per **Rule check** once a task merges.
-- **Rule check:** before an idea becomes `built` or `partly built`, or a queue entry about it is resolved, list each rule that the idea file's `## The idea` asks for, in its own words, as covered (where) or not covered → all covered: `built — <PR>`. Any not covered: `partly built — <PR>; open: <those rules>`, and the entry stays open for them.
-- **Full scope:** a queue entry, PR body, or note that restates an open rule of an idea quotes it whole from the idea file → never narrowed to the part one task touched.
+- **Rule check:** before an idea becomes `built` or `partly built`, or a queue entry about it is resolved, list each rule that the idea file's `## The idea` asks for, in its own words, as covered (where) or not covered → all covered: `built — <PR>`. Any not covered: `partly built — <PR>; open: <those rules>`.
+- **Open rules:** a `partly built` idea → one pending queue entry holds its open rules: the entry about the idea stays open and lists what is still open, or a new one when none exists.
+- **Full scope:** a status line, queue entry, PR body, or note that restates an open rule names it in the idea file's words with its full scope, one short item per rule → never narrowed to the part one task touched.
 
 ## Hand back
 
