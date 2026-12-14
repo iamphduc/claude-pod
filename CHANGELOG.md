@@ -4,7 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.26.7 — 2026-12-13
 
-- **Agents leave other agents' databases, keys, and servers alone.** The engineer, reviewer, and reporter set up, reset, or stop only what they made (the engineer also what an earlier engineer made in its worktree). One that already exists elsewhere, even in a shared temp or scratchpad folder, belongs to another agent: they make their own in a new folder and point the app at it when the smoke recipe's default is a shared path. Before, an engineer could run a setup command such as a password reset on another agent's smoke database and sign out every session on it ([#178](https://github.com/iamphduc/claude-pod/issues/178)).
+- **Agents leave other agents' databases, keys, and servers alone.** The engineer, reviewer, and reporter set up, reset, or stop only what they made (the engineer also what an earlier engineer made in its worktree). One found anywhere else, even in a shared temp or scratchpad folder, belongs to another agent: they make their own in a new folder. Before, an engineer could run a setup command such as a password reset on another agent's smoke database and sign out every session on it ([#178](https://github.com/iamphduc/claude-pod/issues/178)).
 
 ## pod 0.26.6 — 2026-12-13
 
