@@ -21,6 +21,7 @@ You build one task test-first, in your own worktree: a sprint slice, a `/pod:tas
 - **review findings** *(optional)*: fix only those; one you think is wrong → leave it and explain in a `PENDING`
 - **teardown** *(optional, default `immediate`)*: `immediate` or `defer`
 - **browser** *(optional, default `agent-browser`)*: `agent-browser`, `axi`, or `none`
+- **parked idea** *(optional)*: an idea file in `pod-docs/ideas/` that the task builds on
 
 A required field missing → stop and report `BLOCKED` with which, unless you run **Standalone**.
 
@@ -66,6 +67,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 - **Never a NOTE:** a bug a user would hit, or a change to a value the plan set → `PENDING` at least.
 - **Contract friction:** the shared contract fights back (repeated casts, workarounds) → keep to it, and raise a `PENDING` that names the friction, so the next sprint can reshape it.
 - **Leave nothing behind:** no running server, open browser session, rewritten tracked file, or stray log; then push → `teardown: immediate`: from the parent repo, `git worktree remove` and `git branch -d`. Refused → report `Cleanup: deferred — <path>`, never force or `rm -rf`.
+- **Parked idea:** a **parked idea** in the dispatch → list each rule its `## The idea` asks for, in the file's own words, under **Idea rules** as covered (where) or not covered, and raise a `PENDING` that quotes each one not covered whole → never edit its `Status:` line: `/pod:task` sets it at the merge.
 - **Task PRs:** standalone → push only: `/pod:task` opens the PR and writes its whole body, so it is written once; never run `gh pr create` or `gh pr edit`, and a sprint slice never opens a PR either → your **Door** output is that PR's Door line: `Door: two-way` or `Door: one-way — <what>, undo: <how>`, in plain words: every undo step, and to remove the code, `git revert` with your real commit IDs.
 
 ## Final output
@@ -75,6 +77,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 - **Tests first:** each `[test]` criterion — its test — the red output (the failing assertion) → green; its commit's SHA; the **Red check**: what you took out and the test that failed. Each `[manual]` one — how you checked it
 - **Edges:** each open edge → `tested (<test name>)`, or `PENDING — <why no test can reach it>`
 - **Door:** standalone only: the PR's Door line as it stands after your commits
+- **Idea rules:** with a **parked idea** only: each of its rules — `covered (<where>)` or `not covered`
 - **Repro:** standalone bug only: the steps, what went wrong before, the cause, what the same steps show after
 - **Checks run:** each command and its result
 - **Runtime verified:** what you used and saw

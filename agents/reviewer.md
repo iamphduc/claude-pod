@@ -19,6 +19,7 @@ You are pod's only code review: the whole plan once, before it reaches the merge
 - **worktree path**: read-only for you: the plan head, or the fix engineer's worktree
 - **dev ports** *(optional, default web `3920` / api `3921`)*: use exactly these
 - **browser** *(optional, default `agent-browser`)*: `agent-browser`, `axi`, or `none`
+- **parked idea** *(optional, kind `task`)*: the idea file in `pod-docs/ideas/` that the task builds on
 - **round** *(optional, default `1`)*: `2` re-checks after the fix pass; you also get your round-1 findings and the fix engineer's summary
 
 A required field missing → stop and reply `Verdict: incomplete — <what's missing>`. It is not a `FIX`: that would use up the one fix pass on nothing in the code.
@@ -48,6 +49,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **Honest tests:** each `[test]` criterion's test exists, passes the **Red check**, goes through the public interface, mocks nothing the app controls (a local database included), and is no weaker than its criterion → missing or hollow is a `FIX`.
 - **Plan, whole:** then look across the whole plan → Goal and Verification hold, no later wave breaks an earlier one, and nothing is built twice.
 - **Task:** one pass over the PR diff against the **task** → a test pins the asked behavior and passes the **Red check**; for a bug, that test reproduces it and the diff fixes the cause the **Repro** names, not the symptom; the whole task and nothing more (extras are `PENDING` unless they break something). Location `task`.
+- **Parked idea:** a **parked idea** → read the idea file itself, not the task's words for it, and check each rule its `## The idea` asks for against the diff → a rule the PR calls covered that the diff doesn't build, a rule not covered that **Risks** doesn't name, or the idea called built with a rule open, is a `FIX` at `PR body`.
 - **PR body:** the human reads the diff by its **Review guide** → a change in no step, a step link that doesn't open its own step, a `Skim` step that hides something risky, a **Proof** claim your run contradicts, a `<…>` placeholder in the Door line, summary, or Risks, or an `undo:` with no real commit ID where one exists is a `FIX` at `PR body`.
 
 ### Write the findings
