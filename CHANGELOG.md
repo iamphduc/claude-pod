@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.10 — 2026-12-19
+
+- **Text-only `/pod:task` PRs get a shorter review.** Before, the reviewer ran every test suite in each round, even when a PR changed only a few sentences. Now it runs the typecheck, lint, and build, plus only the tests and `features.md` rows that the changed words can affect. Round 2 does the same when the fix changes only text. A PR that also changes logic, config, or a prompt still gets every test: the reviewer decides from the diff, not from what the PR says ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
+
 ## pod 0.26.9 — 2026-12-14
 
 - **A parked idea is called built only when every rule in it is covered.** Before an idea's status changes, or a queue entry about it is resolved, pod lists each rule that the idea's `## The idea` asks for as covered or not covered. All covered → `built — <PR>`. Any open → the new status `partly built — <PR>; open: <those rules>`, and one pending queue entry holds the open rules: the idea's existing entry stays open, or pod adds one. A restated open rule keeps the idea file's words and full scope, one short item per rule, never narrowed to what one task touched. Before, a task that built part of an idea could mark it built, or leave it `parked` and close its queue entry as fixed, so the open part was lost ([#184](https://github.com/iamphduc/claude-pod/issues/184)).
