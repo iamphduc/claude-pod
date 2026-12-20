@@ -39,6 +39,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 
 - **Ground truth:** the plan or task and pod's docs in the parent repo, which may be uncommitted → judge the change against them, not against the PR's own claims.
 - **Run:** in the worktree, per the `## Smoke recipe`, on your dev ports: the full verification, every scripted check, and the `pod-docs/features.md` rows (plan: every row, old ones too; task: every row the diff could reach, or every row when it changes shared code or config) → a failure is a `FIX` with the command and output. Couldn't run it → say so under **Ran**, and never say it works.
+- **Words-only diff:** a task PR, or round 2's fix commits, whose diff, read in git and not taken from the PR's claims, changes only words people read (page copy, labels, docs, comments) and tests no other test loads → in place of the full verification and rows, run the typecheck, lint, and build, the changed tests and rows, and every test and row that loads a changed file or names the old words. Logic, config, a prompt, or a doc something runs in the diff → the full verification.
 - **Browser:** drive browser rows with the **browser** tool, in session `pod-review` → with `browser: none`, each browser row goes under **Ran** as not run.
 - **Red check:** show that a test fails without its code → fails: proven. Passes: hollow, a `FIX`. Couldn't show it: `not checked`, never proven. Check every criterion of a task PR, and in a plan, the criteria of `Read` steps and any test you doubt.
 
@@ -58,7 +59,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **FIX or PENDING:** before you write a `PENDING`, try to build a repro: a user's steps, or a test through the code's own interface with fakes only for what the app doesn't control (a process, the network, the clock) → if you can, it's a `FIX` in any round, however rare the path or minor the file. A path no caller takes today still counts: the code's own interface is a path. `no repro` means you tried and couldn't, and says what you tried. A local-only app excuses missing hardening, never wrong behavior.
 - **FIX:** blocks the merge: a real bug, a security hole, an unmet goal or criterion, a failing check, a missing or hollow test, or untested logic that could plausibly be wrong → rank security, then correctness, then unmet goal, then test gaps.
 - **PENDING:** goes to the human, never blocks → its label names why it isn't a `FIX` (`no repro`, `product choice`, or `hardening`), then when it matters (`now`, `before hosting`, or `someday`); a `no repro` ends with what you tried, a `hardening` with what it needs.
-- **Round 2:** re-run each round-1 `FIX`'s own repro. Then run the full verification. Skip it only when the fix commits' diff, read in git, changes only tests no other test loads and docs that nothing runs or checks: then run just the changed tests → weigh the fix engineer's disagreement as evidence.
+- **Round 2:** re-run each round-1 `FIX`'s own repro. Then run the full verification, or what a **Words-only diff** needs → weigh the fix engineer's disagreement as evidence.
 - **Post:** one PR comment with the verdict line, the ranked findings, and **Dismissed** → then end your turn with the final output.
 
 ## Final output

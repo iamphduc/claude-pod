@@ -104,7 +104,7 @@ One review pass, one fix pass, then merge — no endless loops ([Tembo](https://
 1. The orchestrator cuts `<plan-slug>-fix` off the plan branch in its own worktree.
 2. One `pod:engineer` fixes **exactly** the `FIX` findings, runs its usual checks, and pushes. A finding it thinks is wrong, it leaves and explains.
 3. The orchestrator opens a PR from `<plan-slug>-fix` into the plan branch and merges it; the final PR updates in place.
-4. The reviewer re-checks **only those fixes** (round 2).
+4. The reviewer re-checks **only those fixes** (round 2): each finding's repro, then the full verification, or only the tests the words touch when the fix changes nothing but words.
 5. Pass → you merge the final PR. Still failing → it comes to you marked `review still failing` (autopilot stops there too). You decide: fix by hand, merge as is, or re-plan.
 
 ## Reviewing `/pod:task` PRs
@@ -112,6 +112,7 @@ One review pass, one fix pass, then merge — no endless loops ([Tembo](https://
 A `/pod:task` change skips the whole plan machinery — no sprint doc, no smoke test on a combined wave, no end-of-plan review — and lands straight on `main`. So it gets its own review, with the same reviewer and the same rules, in a lighter shape:
 
 - **One pass, no pieces.** A task is one small diff, so there's no per-wave or whole-plan pass. The reviewer checks it against the **task** as you gave it: done, not overdone, no bugs, no security holes, a test for the new or fixed behavior.
+- **Fewer tests for words, never no review.** When the diff changes only words people read, the reviewer runs just the tests those words reach. The diff decides this, not the PR's claim or its size ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
 - **Reproduce first, fix the cause.** For a bug, the engineer reproduces it on the path the user hit before touching code, names the cause, and re-runs the same steps after the fix; the reviewer checks the diff fixes that cause, not just the symptom. A fix for the symptom passes its test and the bug comes back by another path ([pstack's Bug fix playbook](https://flaviocopes.com/pstack) makes the same demand).
 - **Same fix pass.** Blocking findings go to an engineer on the build's model in the retained worktree and branch, so `--model=sonnet` keeps the whole task on Sonnet; the PR updates in place; the reviewer re-checks just those fixes once.
 - **Then it's yours.** The PR comes back with the verdict — `Review still failing` if the fix pass didn't clear it — and you merge.
