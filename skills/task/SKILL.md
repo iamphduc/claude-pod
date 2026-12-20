@@ -49,11 +49,19 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **Round 2:** the fix pass is done → write the PR body again from its report, with its **Door** line and the fix commits (a one-way `undo:` also names them); then the reviewer again with `round: 2`, its round-1 findings, and the engineer's summary. Hand back, whatever the verdict.
 - **Verdict:** the reviewer returns one → it stays in its PR comment, never in the body.
 
+### Settle the queue
+
+- **Recommend:** you add a `PENDING` to the queue → its body ends with your view, `Recommend: accept — <why>.`, `Recommend: keep open — <why>.`, or `Recommend: fix now — <why>.`, before `**Resolution:**`, so a later session can ask again.
+- **Touched entries:** check the pending entries against what the task changed → one it fixed is resolved, `fixed in PR #<n>`. One whose likely cause it removed stays pending, and its body gains `Update: likely cause removed in PR #<n>; close after <what would show it>.` One about a parked idea waits for **Rule check** at the merge.
+- **Ask:** each hand-back, and the reply after a merge, lists every pending entry with `Recommend: accept` or `fix now`, an earlier task's too, numbered, with the reason → one `ok` from the human settles them all.
+- **Answer:** only the human's words about the entries settle them → `accept` becomes `**Resolution:** <date> — accepted, <why>`, and this PR's `fix now` goes to **More changes**. An earlier task's, or one answered after the merge, gets its own `/pod:task` once this PR is merged. A merge or a bare `continue` is no answer: they stay pending, and you ask again.
+- **Where:** before the merge, the queue in the task worktree, in the next **Queue commit**. After it, fast-forward the parent repo's `<merge-target>` from origin, so its queue has the entries, then edit that queue, uncommitted, and say so. A refused fast-forward → leave the entries pending and say why.
+
 ### Hand back
 
 - **Hand back:** the PR URL and the branch it goes into; `Review: pass`, `Review still failing` with its `FIX` findings, `Review: skipped (--no-review)`, or `Review: not run on the changes since <commit>`; any `BLOCKED` the engineer reported; and that the worktree is kept, so the human can merge, fix by hand, or ask for more changes before replying `continue`.
-- **Queue commit:** just before each hand-back, write this task's queue entries in the task worktree → one `docs(queue): …` commit on the task branch, then **Sync**; a later round adds one new commit, never one per entry.
-- **Conflict:** a **Sync** merge stops on a conflict → only in `pod-docs/handoff-queue.md`, keep both sides' entries and commit the merge; in any other file, `git merge --abort` and hand back `Conflict with <merge-target> in <files>`, never a PR that is ready to merge.
+- **Queue commit:** just before each hand-back, write this task's queue entries in the task worktree and settle the others per **Settle the queue** → one `docs(queue): …` commit on the task branch, then **Sync**; a later round adds one new commit, never one per entry.
+- **Conflict:** a **Sync** merge stops on a conflict → only in `pod-docs/handoff-queue.md`, keep both sides' entries, an entry that one side settled only as settled, and commit the merge; in any other file, `git merge --abort` and hand back `Conflict with <merge-target> in <files>`, never a PR that is ready to merge.
 - **More changes:** the human asks for more after the hand-back → an engineer makes them as in the **Fix pass**, with no reviewer, and the hand-back says `Review: not run on the changes since <commit>`, so the human, who checks each change, isn't held up.
 - **Review on request:** the human asks for a review of those changes → run **Review** again.
 - **Not merged:** the human hasn't merged yet → end the turn again.

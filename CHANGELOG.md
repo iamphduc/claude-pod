@@ -2,6 +2,14 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.11 — 2026-12-19
+
+- **`/pod:task` closes the queue entries that its work settles.** Before, an entry could stay open in `pod-docs/handoff-queue.md` after a task fixed it, or after you merged without answering a question about it ([#188](https://github.com/iamphduc/claude-pod/issues/188)).
+  - Each new entry carries pod's recommendation: accept, keep open, or fix now. Each hand-back lists the ones that need your answer, and one `ok` settles them all.
+  - An entry you don't answer stays open, and pod asks again at the next hand-back, even in a new session. A merge or a bare `continue` never accepts one.
+  - An entry the task fixed is resolved with the PR number. When the task only removed the likely cause, the entry stays open with a note that says when to close it.
+  - If you answer after the merge, pod brings your local branch up to date, updates its queue, and leaves the change for you to commit. A fix you agree to for an earlier task gets its own `/pod:task`, never a place in an unrelated PR.
+
 ## pod 0.26.10 — 2026-12-19
 
 - **Text-only `/pod:task` PRs get a shorter review.** Before, the reviewer ran every test suite in each round, even when a PR changed only a few sentences. Now it runs the typecheck, lint, and build, plus only the tests and `features.md` rows that the changed words can affect. Round 2 does the same when the fix changes only text. A PR that also changes logic, config, or a prompt still gets every test: the reviewer decides from the diff, not from what the PR says ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
