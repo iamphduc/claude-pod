@@ -1,5 +1,5 @@
 # A pod project at the start of wave 2 of sprint one: A1 merged, A2 and one more slice pending.
-# Used by: queue-answers, queue-answer-resolved, queue-answer-still-blocked.
+# Used by: queue-answers, queue-answer-resolved, queue-answer-still-blocked code-port-claim-resume.
 # The case calls wave2_sprint for its second slice, appends its queue entries, then runs pod_commit.
 set -e
 . "$(dirname "${BASH_SOURCE[0]}")/pod-project.sh"

@@ -53,9 +53,10 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 
 ### Port claim
 
-- **Port base:** reuse the plan doc's `Port base:` line. None → claim a 100-port block B from `3000`, `3100`, … `9900` (never `3900`, the agents' defaults) that is free, claimed by no other run, and reserved by no entry in `pod-docs/known-issues/` or `pod-docs/known-issues.md` → write its **Claim file**, and add `Port base: <B>` under the plan doc's header.
+- **Port base:** reuse the plan doc's `Port base:` line, after **Still yours**. None → claim a 100-port block B from `3000`, `3100`, … `9900` (never `3900`, the agents' defaults) that is free, claimed by no other run, and reserved by no entry in `pod-docs/known-issues/` or `pod-docs/known-issues.md` → write its **Claim file**, and add `Port base: <B>` under the plan doc's header.
 - **Claim file:** the block's claim is `<temp>/pod-ports/<B>` (`<temp>` is the system temp folder) naming `<parent-repo> <plan-slug>`. A claim is free when its plan is archived and its plan branch is gone from origin, or its repo is gone: a plan is archived before its final PR merges, and its branch is pushed after the claim.
 - **Claim write:** create the claim file only when none exists, with `(set -C; echo '<parent-repo> <plan-slug>' > <file>)` in Bash, never a plain `>` or the Write tool → the create fails when another run holds the block, so try the next block. Delete a free claim before you create yours.
+- **Still yours:** on resume, and before a dispatch after a hand-back, read the claim file: the OS can clean temp while a run waits → missing: create it again per **Claim write**. Another run's: claim a new block, and replace the plan doc's `Port base:` line.
 
 ### Tidy the queue
 
