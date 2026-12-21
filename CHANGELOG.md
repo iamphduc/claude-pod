@@ -2,6 +2,9 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.12 — 2026-12-20
+
+- **A run checks its port claim when it resumes.** The OS can clean the temp folder while a plan or task waits for you, and delete the claim file that reserves its ports. Before, `/pod:code` reused the plan's `Port base:` line on resume without a check, so a run that had taken the block meanwhile could share its ports. Now a missing claim is created again, and a block that another run took means a new block for this run ([#182](https://github.com/iamphduc/claude-pod/issues/182)).
 ## pod 0.26.11 — 2026-12-19
 
 - **`/pod:task` closes the queue entries that its work settles.** Before, an entry could stay open in `pod-docs/handoff-queue.md` after a task fixed it, or after you merged without answering a question about it ([#188](https://github.com/iamphduc/claude-pod/issues/188)).
