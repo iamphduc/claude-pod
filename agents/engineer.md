@@ -58,6 +58,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 
 - **Gate:** all tests, typecheck, lint, and build pass, including ones you didn't break → otherwise `BLOCKED`.
 - **Use it:** run the app on your dev ports per the `## Smoke recipe` and use your change as a user would, where it lives (the real command, a real request, or the page), and drive each `pod-docs/features.md` row it touches → saved data counts only after a reload or restart. Make sure the server that answers is the one you started.
+- **Look checks:** a `[manual]` look criterion → see each distinct render once: a theme that renders like another (System that follows Light or Dark) or a screen that doesn't load what you changed adds no shots. A criterion wider than your change can reach → check what it reaches, and name the rest in its **Tests first** line with why it can't differ.
 - **Planned stops:** stopping a server you started must not show as a failure in the human's terminal → start it as a background command that ends in `; exit 0`, and read a crash from its log, never from the exit code.
 - **Browser:** use your own session, `pod-<slice-code>`, through the Bash tool, never PowerShell, and give every browser call a 2-minute limit → one that hangs: close the session, retry once, then work as `browser: none` and count it under **Time lost**. With `browser: none`, or no working browser, check routes with real requests and list page checks under **Not checked**.
 

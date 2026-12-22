@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.15 — 2026-12-22
+
+- **Look checks cover only what a slice can change.** Before, the sprint-planner could ask for every screen in Light, Dark, and System at two widths, and an engineer took each set of screenshots as asked. In one run, this cost about 100 minutes and 169 screenshot pairs, though System looks the same as Light or Dark and most screens didn't load the CSS the slice removed. Now a `[manual]` look check names only the screens that load or render what the slice changes, and every screen only for code that every screen loads. It counts System as a theme of its own only when the app styles it apart. The engineer takes each distinct screenshot once. When a check asks for more than the change can reach, the engineer checks what it reaches and names the rest in its report, with the reason.
+
 ## pod 0.26.13 — 2026-12-21
 
 - **Round 2 of a review runs only the end-to-end specs that the fix reaches.** Before, when a fix changed logic, the reviewer ran every end-to-end spec again in round 2, though round 1 had already run them on the same code. This cost 12–17 minutes per round 2 in one project. Now round 2 runs each round-1 finding's repro, the typecheck, lint, build, and the other suites in full, every `features.md` row that isn't a browser row, and only the end-to-end specs and browser rows that load, drive, or name what changed since round 1. That change includes the fix and any merge from `main` before round 2. Shared code or config in it, or a spec whose reach is unclear, still gets every spec. `/pod:task` and `/pod:code` pass the commit round 1 reviewed as the new **round-1 head** field, where that change starts. The reviewer decides from git, not from the fix engineer's summary, and its **Ran** lists each spec it skipped and why ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
