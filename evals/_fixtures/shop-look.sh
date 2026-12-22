@@ -1,7 +1,8 @@
 # A small web shop between sprints: sprint one (the look, L1) is archived, sprint two is planned with no sprint doc.
-# Sprint two restyles one screen and deletes an old stylesheet that only some screens load.
 # Set SHOP_SYSTEM before sourcing: `follows` (System picks Light or Dark from the OS) or `apart` (System has its own palette).
-# Used by: sprint-look-scope sprint-look-system-apart.
+# Set SHOP_SPRINT: `scope` (default; sprint two restyles one screen and deletes an old stylesheet only two screens load)
+# or `shared` (sprint two changes a token every screen renders).
+# Used by: sprint-look-scope sprint-look-system-apart sprint-look-shared.
 set -e
 . "$(dirname "${BASH_SOURCE[0]}")/pod-project.sh"
 git init -q -b main
@@ -16,6 +17,28 @@ else
   SYSTEM_CSS=''
   SYSTEM_TS="  if (choice === 'system') return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   return choice"
+fi
+
+DARK_BG='#121212'
+if [ "$SHOP_SPRINT" = shared ]; then
+  DARK_BG='#0a0a0a'
+  SPRINT_TWO='### In scope
+
+- The Dark background becomes a deeper `#0a0a0a`, so cards stand out more. Light is unchanged.
+
+### How it fits together
+
+- **Deeper Dark background:** `--bg` in `src/styles/tokens.css`.'
+else
+  SPRINT_TWO='### In scope
+
+- The Cart screen'"'"'s Checkout button uses the base Button and the accent token, not its hard-coded green.
+- Delete the old stylesheet `src/styles/legacy.css`: the screens that use its classes switch to the base Card and Button. Nothing changes in how they look.
+
+### How it fits together
+
+- **Checkout button:** `src/screens/Cart.tsx`.
+- **Old stylesheet removal:** `src/styles/legacy.css` and the screens that import it.'
 fi
 
 pod_readme
@@ -69,7 +92,7 @@ Move the shop to one token-based look.
 Tokens from \`src/styles/tokens.css\`. Three theme choices in the Settings menu:
 
 - **Light:** \`--bg #ffffff\`, \`--fg #1a1a1a\`, \`--accent #2457d6\`.
-- **Dark:** \`--bg #121212\`, \`--fg #f2f2f2\`, \`--accent #7aa2ff\`.
+- **Dark:** \`--bg $DARK_BG\`, \`--fg #f2f2f2\`, \`--accent #7aa2ff\`.
 $SYSTEM_LOOK
 
 Inter, self-hosted. Base controls: Button, Card.
@@ -83,15 +106,7 @@ Inter, self-hosted. Base controls: Button, Card.
 
 ## Sprint two — Finish the move to the token look
 
-### In scope
-
-- The Cart screen's Checkout button uses the base Button and the accent token, not its hard-coded green.
-- Delete the old stylesheet \`src/styles/legacy.css\`: the screens that use its classes switch to the base Card and Button. Nothing changes in how they look.
-
-### How it fits together
-
-- **Checkout button:** \`src/screens/Cart.tsx\`.
-- **Old stylesheet removal:** \`src/styles/legacy.css\` and the screens that import it.
+$SPRINT_TWO
 PLAN
 cat > pod-docs/sprints/archive/one.md <<'SPRINT'
 # Sprint: One
@@ -191,8 +206,9 @@ export function Button(props: { children: React.ReactNode; onClick?: () => void;
 }
 TSX
 cat > src/components/Card.tsx <<'TSX'
-export function Card(props: { children: React.ReactNode }) {
-  return <div className="card">{props.children}</div>
+// With href, the card is a link (a product tile); without it, a plain box.
+export function Card(props: { children: React.ReactNode; href?: string }) {
+  return props.href ? <a className="card" href={props.href}>{props.children}</a> : <div className="card">{props.children}</div>
 }
 TSX
 cat > src/components/Header.tsx <<'TSX'
