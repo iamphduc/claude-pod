@@ -19,7 +19,7 @@
 ## When the bar fails
 
 - A criterion fails, or the merge fails → `/pod:code`'s **Hand back for merge** for that PR, with the reason.
-- A safety bound is hit → end the turn and name the bound.
+- A safety bound is hit → end the turn and name the bound. The stop answers as `/pod:code`'s **Answer up front** says: the bound stands in for the merge verdict, and what's next is `/pod:autopilot <plan-slug>` to resume, with the count of pending queue entries.
 
 ## Safety bounds
 

@@ -5,7 +5,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 ## pod 0.26.14 — 2026-12-22
 
 - **`/pod:task` hand-backs answer your usual questions first.** Before, the usual reply to a hand-back was a question: is pod confident to merge, what does the PR do, and what comes next? Now each hand-back opens with all three, a line or two each: confident to merge, yes or no, with the checks, the review verdict, and any open doubt, such as `Review still failing`, `--no-review`, or commits that no reviewer saw; what the PR does in plain words, with one example of a user action and its result; and the next item, with how many queue entries are still open, or `none left`.
-- **`/pod:code` and `/pod:autopilot` answer the same questions first.** Each wave hand-back, the final plan hand-back, and each halt opens with whether pod is confident to merge and why (CI, the wave check, each slice's confidence, and the review verdict or why none ran yet), what the PR does with one example, and the next wave, sprint, or step, with how many queue entries are still open. A halt has no PR, so its reason takes the verdict's place.
+- **`/pod:code` and `/pod:autopilot` answer the same questions first.** Each wave hand-back, the final plan hand-back, each halt, and autopilot's stop at a safety bound opens with whether pod is confident to merge and why (CI, the wave check, each slice's confidence, and the review verdict or why none ran yet), what the PR does with one example, and the next wave, sprint, or step, with how many queue entries are still open. A halt has no PR, so its reason takes the verdict's place; at a safety bound, the bound does, and what's next is the command that resumes the run.
 
 ## pod 0.26.13 — 2026-12-21
 
