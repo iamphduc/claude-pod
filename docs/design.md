@@ -104,7 +104,7 @@ One review pass, one fix pass, then merge — no endless loops ([Tembo](https://
 1. The orchestrator cuts `<plan-slug>-fix` off the plan branch in its own worktree.
 2. One `pod:engineer` fixes **exactly** the `FIX` findings, runs its usual checks, and pushes. A finding it thinks is wrong, it leaves and explains.
 3. The orchestrator opens a PR from `<plan-slug>-fix` into the plan branch and merges it; the final PR updates in place.
-4. The reviewer re-checks **only those fixes** (round 2): each finding's repro, then the full verification, or only the tests the words touch when the fix changes nothing but words.
+4. The reviewer re-checks **only those fixes** (round 2): each finding's repro, then the fast checks and suites in full, and only the end-to-end specs that reach a file the fix changed. Round 1 already ran the rest on the same code, and end-to-end specs are the slow part. A fix in shared code or config, or a spec whose reach is unclear, still gets every spec; a fix that changes nothing but words gets only the tests the words touch ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
 5. Pass → you merge the final PR. Still failing → it comes to you marked `review still failing` (autopilot stops there too). You decide: fix by hand, merge as is, or re-plan.
 
 ## Reviewing `/pod:task` PRs

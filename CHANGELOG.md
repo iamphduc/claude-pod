@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.13 — 2026-12-21
+
+- **Round 2 of a review runs only the end-to-end specs that the fix reaches.** Before, when a fix changed logic, the reviewer ran every end-to-end spec again in round 2, though round 1 had already run them on the same code. This cost 12–17 minutes per round 2 in one project. Now round 2 runs each round-1 finding's repro, the typecheck, lint, build, and the other suites in full, and only the end-to-end specs and `features.md` rows that load, drive, or name what the fix changed. A fix in shared code or config, or a spec whose reach is unclear, still gets every spec. The reviewer decides from the fix commits in git, not from the fix engineer's summary, and its **Ran** lists each spec it skipped and why ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
+
 ## pod 0.26.12 — 2026-12-20
 
 - **A run checks its port claim when it resumes.** The OS can clean the temp folder while a plan or task waits for you, and delete the claim file that reserves its ports. Before, `/pod:code` reused the plan's `Port base:` line on resume without a check, so a run that had taken the block meanwhile could share its ports. Now a missing claim is created again, and a block that another run took means a new block for this run ([#182](https://github.com/iamphduc/claude-pod/issues/182)).
