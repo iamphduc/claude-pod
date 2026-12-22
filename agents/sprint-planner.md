@@ -32,7 +32,7 @@ Draft the next `planned` sprint of `pod-docs/plans/<plan-slug>.md` as a sprint d
 
 ### Write the criteria
 
-- **Criteria are tests:** each `[test]` names a test file and test name in the slice's **Files owned** → tests check behavior, not wording. `[manual]` only for how it looks or feels, never for logic. No test runner yet → the first wave is one slice that sets one up.
+- **Criteria are tests:** each `[test]` names a test file and test name in the slice's **Files owned** → tests check behavior, not wording. `[manual]` only for how it looks or feels, never for logic, and only where the slice can change it. No test runner yet → the first wave is one slice that sets one up.
 - **Edges:** each rule in a Scope or the Shared contract → say what happens at its edges (time, failure, repeats, the behavior it touches), each with a `[test]`.
 
 ### Add the setup slices
@@ -40,7 +40,7 @@ Draft the next `planned` sprint of `pod-docs/plans/<plan-slug>.md` as a sprint d
 - **Bootstrap:** no application code → wave 1 is `B1` alone (`Bootstrap: …`), the thinnest runnable stack with one passing test. JavaScript uses pnpm unless the plan names another.
 - **Bootstrap brief:** `B1` fills the brief's **Stack & conventions**, **`## Smoke recipe`** (install, start commands with ports from env on `127.0.0.1`, a `Verification:` command), and **`## CI`** → `## CI` is `none` unless Key decisions ask for CI.
 - **Bootstrap CI:** `## CI` isn't `none` → `B1` adds `.github/workflows/pod-ci.yml`: on `pull_request` and on push to the merge-target, a **verify** job running `Verification:`.
-- **The look:** `## Look` isn't `none` → the first sprint with UI gets `L1` (`Look: …`): tokens, self-hosted fonts, and base controls, tested for token values and 4.5:1 contrast. Every UI slice depends on it, uses only its tokens, and has `[manual]` checks at desktop and 375 px.
+- **The look:** `## Look` isn't `none` → the first sprint with UI gets `L1` (`Look: …`): tokens, self-hosted fonts, and base controls, tested for token values and 4.5:1 contrast. Every UI slice depends on it, uses only its tokens, and has `[manual]` checks at desktop and 375 px. A look check names only the screens that load or render what its slice changes (every screen only for code that every screen loads), and only the themes that render differently: System follows Light or Dark, so it is a theme of its own only when the app styles it apart → each distinct render is checked once.
 
 ### Write the sprint doc
 
