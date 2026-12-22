@@ -42,6 +42,13 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **For the human:** everything you write for the human (hand-backs, queue entries, halts) follows the PR template's **The human reads every slot**.
 - **Look check:** users see a change → check every touched page at desktop and 375 px against the plan's `## Look`, and report `Look check: <each width you actually reached> ✓ · close-ups: <what> · colors: <match, or the off-Look values> · <defects, or none>`, or why it was skipped.
 
+### Answer up front
+
+- **Why:** after a hand-back, the human most often asks whether to merge, what the PR does, and what's next → each hand-back (a wave PR, the final PR, a halt) answers all three first, a line or two each, as results in plain words, not a fixed format.
+- **Merge verdict:** confident to merge, yes or no, and why: the checks run (CI, the wave check, each slice's Confidence), the review verdict or why none ran, and each open doubt, a one-way door first → a review still failing is a no that names its findings. A halt has no PR to merge: its reason stands in.
+- **Plain summary:** what the PR does, with one concrete example, a user action and what happens now → never a file list.
+- **What's next:** the next wave, sprint, or step, and how many pending queue entries remain → `none left` when the queue is empty.
+
 ### Preflight
 
 - **Before the first wave:** the **docs version** is current (per `${CLAUDE_PLUGIN_ROOT}/skills/init/SKILL.md`), the merge-target is on `origin` (none → tell the human to push it, `git push origin origin/<default branch>:refs/heads/<merge-target>`, or to fix the flag or **Config**), and the `## Smoke recipe` is filled in. A lone `B1` in wave 1 writes it → check again before wave 2.
