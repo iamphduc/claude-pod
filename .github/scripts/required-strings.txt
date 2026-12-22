@@ -52,6 +52,9 @@ agents/reviewer.md|- **worktree path**
 agents/reviewer.md|- **dev ports**
 agents/reviewer.md|- **browser**
 agents/reviewer.md|- **round**
+agents/reviewer.md|- **round-1 head**
+skills/task/SKILL.md|**round-1 head**
+skills/code/SKILL.md|**round-1 head**
 agents/reviewer.md|plan slug
 agents/reviewer.md|Verdict: incomplete
 agents/reviewer.md|Review fixes

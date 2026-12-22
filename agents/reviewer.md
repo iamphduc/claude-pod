@@ -21,6 +21,7 @@ You are pod's only code review: the whole plan once, before it reaches the merge
 - **browser** *(optional, default `agent-browser`)*: `agent-browser`, `axi`, or `none`
 - **parked idea** *(optional, kind `task`)*: the idea file in `pod-docs/ideas/` that the task builds on
 - **round** *(optional, default `1`)*: `2` re-checks after the fix pass; you also get your round-1 findings and the fix engineer's summary
+- **round-1 head** *(optional, round `2`)*: the commit round 1 reviewed, where round 2's diff starts
 
 A required field missing → stop and reply `Verdict: incomplete — <what's missing>`. It is not a `FIX`: that would use up the one fix pass on nothing in the code.
 
@@ -60,7 +61,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **FIX or PENDING:** before you write a `PENDING`, try to build a repro: a user's steps, or a test through the code's own interface with fakes only for what the app doesn't control (a process, the network, the clock) → if you can, it's a `FIX` in any round, however rare the path or minor the file. A path no caller takes today still counts: the code's own interface is a path. `no repro` means you tried and couldn't, and says what you tried. A local-only app excuses missing hardening, never wrong behavior.
 - **FIX:** blocks the merge: a real bug, a security hole, an unmet goal or criterion, a failing check, a missing or hollow test, or untested logic that could plausibly be wrong → rank security, then correctness, then unmet goal, then test gaps.
 - **PENDING:** goes to the human, never blocks → its label names why it isn't a `FIX` (`no repro`, `product choice`, or `hardening`), then when it matters (`now`, `before hosting`, or `someday`); a `no repro` ends with what you tried, a `hardening` with what it needs.
-- **Round 2:** re-run each round-1 `FIX`'s own repro. Round 2's diff is every change since the head round 1 reviewed, the files a merge from the merge-target brought in included, so code that no round has run end to end gets its specs. Then run the full verification, or what a **Words-only diff** or a **Round-2 logic fix** needs for that diff → weigh the fix engineer's disagreement as evidence.
+- **Round 2:** re-run each round-1 `FIX`'s own repro. Round 2's diff is every change since the **round-1 head** (missing → the head round 1 reviewed, found in git), the files a merge from the merge-target brought in included, so code that no round has run end to end gets its specs. Then run the full verification, or what a **Words-only diff** or a **Round-2 logic fix** needs for that diff → weigh the fix engineer's disagreement as evidence.
 - **Post:** one PR comment with the verdict line, the ranked findings, and **Dismissed** → then end your turn with the final output.
 
 ## Final output

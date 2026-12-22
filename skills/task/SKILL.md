@@ -46,7 +46,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **Incomplete:** `incomplete` → dispatch again with what it names; that isn't the fix pass.
 - **Pending:** the reviewer reports `PENDING`s → they go to the queue (`from: reviewer`, `to: human`), each body opening with the reviewer's label as `<when> (<why>):`, such as `someday (no repro):`.
 - **Fix pass:** `fix` → one fix pass: an engineer on the build's model in the same worktree and branch (the build engineer if it can still take a message, else a new one), with the task, its **merge-target branch**, its ports and browser, the PR URL, and **review findings** = the `FIX` lines.
-- **Round 2:** the fix pass is done → write the PR body again from its report, with its **Door** line and the fix commits (a one-way `undo:` also names them); then the reviewer again with `round: 2`, its round-1 findings, and the engineer's summary. Hand back, whatever the verdict.
+- **Round 2:** the fix pass is done → write the PR body again from its report, with its **Door** line and the fix commits (a one-way `undo:` also names them); then the reviewer again with `round: 2`, **round-1 head** (the branch head that round 1 reviewed), its round-1 findings, and the engineer's summary. Hand back, whatever the verdict.
 - **Verdict:** the reviewer returns one → it stays in its PR comment, never in the body.
 
 ### Settle the queue
