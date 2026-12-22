@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.14 — 2026-12-22
+
+- **`/pod:task` hand-backs answer your usual questions first.** Before, the usual reply to a hand-back was a question: is pod confident to merge, what does the PR do, and what comes next? Now each hand-back opens with all three, a line or two each: confident to merge, yes or no, with the checks, the review verdict, and any open doubt, such as `Review still failing`, `--no-review`, or commits that no reviewer saw; what the PR does in plain words, with one example of a user action and its result; and the next item, with how many queue entries are still open, or `none left`.
+
 ## pod 0.26.13 — 2026-12-21
 
 - **Round 2 of a review runs only the end-to-end specs that the fix reaches.** Before, when a fix changed logic, the reviewer ran every end-to-end spec again in round 2, though round 1 had already run them on the same code. This cost 12–17 minutes per round 2 in one project. Now round 2 runs each round-1 finding's repro, the typecheck, lint, build, and the other suites in full, every `features.md` row that isn't a browser row, and only the end-to-end specs and browser rows that load, drive, or name what changed since round 1. That change includes the fix and any merge from `main` before round 2. Shared code or config in it, or a spec whose reach is unclear, still gets every spec. `/pod:task` and `/pod:code` pass the commit round 1 reviewed as the new **round-1 head** field, where that change starts. The reviewer decides from git, not from the fix engineer's summary, and its **Ran** lists each spec it skipped and why ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
