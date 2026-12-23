@@ -51,6 +51,8 @@ Writes `pod-docs/sprints/<slug>.md` with slices grouped into waves. **Read it be
 
 For each wave, pod starts one engineer per slice, combines their work into one PR, starts the app to check it, and checks the look at desktop and phone sizes. Then it **stops for you to merge**. Reply `continue` for the next wave. When the plan is done, it opens the final PR to `main`. The **reviewer** checks it and fixes any blocking issues once. The **reporter** then writes an HTML report (`pod-docs/reports/<slug>.html`) and opens it: where to look first, key features with screenshots, the proof for each criterion, risks and how to undo them, how the parts fit together as built, and the key decisions. It also writes `pod-docs/feature-details/<feature>.md` for each feature the plan added or changed: how it works, why it's built that way, and what to watch out for. Later agents read these before they change a feature. Any question you didn't answer along the way is saved in `pod-docs/decisions.md` as an *agent default*, so you can change it later.
 
+Each time pod stops for you, it first answers three questions: is it confident you can merge, and why; what the PR does, with one example; and what comes next, with the number of open queue entries.
+
 Each plan claims its own port range (3000, 3100, …) and records it in the plan doc, so two pod runs on one machine, such as two repos overnight, never fight over ports. In a new JavaScript project, engineers use pnpm, so each install reuses one shared store; an existing project keeps the package manager its lockfile names.
 
 **Options:**
@@ -77,7 +79,7 @@ Run one plan per session: after a plan completes, run `/clear` before the next `
 
 One engineer builds the change test-first, the reviewer checks it, and you merge the PR. Ask for more changes before you merge, and an engineer makes them on the same PR, with no new review unless you ask for one. It branches off `main`, never off a plan branch. pod runs on your own model, as set with `/model`, and never on a stronger one: small, contained fixes run on Sonnet when your model is above it, the rest on your model. On Fable, pod runs on Fable too, at about twice the cost of Opus: switch to Opus with `/model` before a long run to save.
 
-The hand-back lists the open queue entries that need your answer, each with pod's recommendation. Reply `ok` to settle them all, or answer them one by one. An entry you don't answer stays open, and pod asks again at the next task.
+The hand-back first answers three questions: is pod confident you can merge, and why; what the PR does, with one example; and what comes next. It then lists the open queue entries that need your answer, each with pod's recommendation. Reply `ok` to settle them all, or answer them one by one. An entry you don't answer stays open, and pod asks again at the next task.
 
 Every pod PR, this one included, opens with a review guide: the steps in the order they were built, each linked to its own diff and marked `Read` or `Skim`. The proof (tests, checks, browser rows) is folded below it. See [PR bodies](design.md#pr-bodies).
 

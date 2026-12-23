@@ -57,6 +57,13 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **Answer:** only the human's words about the entries settle them → `accept` becomes `**Resolution:** <date> — accepted, <why>`, and this PR's `fix now` goes to **More changes**. An earlier task's, or one answered after the merge, gets its own `/pod:task` once this PR is merged. A merge or a bare `continue` is no answer: they stay pending, and you ask again.
 - **Where:** before the merge, the queue in the task worktree, in the next **Queue commit**. After it, fast-forward the parent repo's `<merge-target>` from origin, so its queue has the entries, then edit that queue, uncommitted, and say so. A refused fast-forward → leave the entries pending and say why.
 
+### Answer up front
+
+- **Why:** after a hand-back, the human most often asks whether to merge, what the PR does, and what's next → each hand-back answers all three first, a line or two each, as results in plain words, not a fixed format.
+- **Merge verdict:** confident to merge, yes or no, and why: the checks run, the review verdict, and each open doubt → `Review still failing` is a no that names its findings; `--no-review` says no review backs it; commits made since the last review are a doubt, named by ID.
+- **Plain summary:** what the PR does, with one concrete example, a user action and what happens now → never a file list.
+- **What's next:** the next item, and how many pending queue entries remain → `none left` when the queue is empty.
+
 ### Hand back
 
 - **Hand back:** the PR URL and the branch it goes into; `Review: pass`, `Review still failing` with its `FIX` findings, `Review: skipped (--no-review)`, or `Review: not run on the changes since <commit>`; any `BLOCKED` the engineer reported; and that the worktree is kept, so the human can merge, fix by hand, or ask for more changes before replying `continue`.
