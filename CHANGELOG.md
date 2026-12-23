@@ -5,6 +5,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 ## pod 0.26.16 — 2026-12-22
 
 - **An engineer names every `[manual]` case it skips.** Before, only a skip of what the change can't reach had to be named in the report's **Tests first** line, yet any skipped case lowered confidence below high. So an engineer that skipped a case because it only follows another, such as System after Light and Dark, reported medium with no reason. Now each case a `[manual]` check names and the engineer doesn't check appears in **Tests first** with why, whatever the reason.
+- **Engineers and reviewers never force a worktree away.** In one task an engineer removed its own scratch worktree with `git worktree remove --force`; the reporter did the same earlier (0.26.8). The engineer's rule named only the parent repo, so it read as not covering scratch worktrees. Now the engineer and the reviewer never use `--force`, `-D`, or a recursive delete on any worktree or repo. A refused remove → they check why, delete only the stray files their own run made, and try a plain remove once more; still refused, they leave it and report it.
 
 ## pod 0.26.15 — 2026-12-22
 
