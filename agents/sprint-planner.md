@@ -33,7 +33,7 @@ Draft the next `planned` sprint of `pod-docs/plans/<plan-slug>.md` as a sprint d
 ### Write the criteria
 
 - **Criteria are tests:** each `[test]` names a test file and test name in the slice's **Files owned** → tests check behavior, not wording. `[manual]` only for how it looks or feels, never for logic. No test runner yet → the first wave is one slice that sets one up.
-- **Distinct cases:** a check covers each case that can behave differently, once → a case that must behave the same as one already covered (an option that only follows another, a target the change can't reach) adds nothing. A change to something shared is checked everywhere it is used.
+- **Distinct cases:** a check covers each case that can behave differently, once → a case that must behave the same as one already covered (an option that only follows another) adds nothing. A change to something shared is checked everywhere it is used.
 - **Edges:** each rule in a Scope or the Shared contract → say what happens at its edges (time, failure, repeats, the behavior it touches), each with a `[test]`.
 
 ### Add the setup slices
