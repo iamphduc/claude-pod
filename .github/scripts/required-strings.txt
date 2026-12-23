@@ -57,9 +57,12 @@ skills/task/SKILL.md|**round-1 head**
 skills/code/SKILL.md|**round-1 head**
 # one words-only definition: the engineer's gate and the reviewer's run share its wording, and /pod:task points at the reviewer's line
 agents/reviewer.md|**Words-only diff:**
+agents/engineer.md|**Words-only diff:**
 skills/task/SKILL.md|**Words-only diff**
 agents/reviewer.md|changes only words people read (page copy, labels, docs, comments) and tests no other test loads
+agents/engineer.md|changes only words people read (page copy, labels, docs, comments) and tests no other test loads
 agents/reviewer.md|Logic, config, a prompt, or a doc something runs in the diff
+agents/engineer.md|Logic, config, a prompt, or a doc something runs in the diff
 agents/reviewer.md|plan slug
 agents/reviewer.md|Verdict: incomplete
 agents/reviewer.md|Review fixes

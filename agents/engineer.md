@@ -50,6 +50,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 
 - **Edges first:** before the tests, list what each rule you build leaves open (its boundaries in time, failure, and repeats) → each edge gets a test, with data that reaches the limit (the longest text, an empty and a full list, every branch). An edge closes only with a test, or as a `PENDING` that says why no test can reach it; a manual check alone leaves it open. Where the spec is silent and users would notice, pick the safest behavior, test it, and raise a `PENDING`.
 - **Red, then green:** write each `[test]` criterion's test first and watch it fail on an assertion → only then write the code. A test that is green before the code tests nothing: fix it. Keep the red output for your report.
+- **Words-only diff:** your change, read in git against `origin/<merge-target branch>` and not taken from the task's words, changes only words people read (page copy, labels, docs, comments) and tests no other test loads → from your first green run to the **Gate**, never run the project's full verification or a whole end-to-end suite: run the typecheck, lint, and build, the changed tests, and every test that loads a changed file or names the old words, each picked by its file. The rest run code the change leaves alone, so skipping them is no gap in **Not checked** or **Confidence**. Logic, config, a prompt, or a doc something runs in the diff → the full **Gate**, with the full verification.
 - **Red check:** when all is green, take out the code of each behavior the task names, one at a time (a confirm or other gate, a focus move, each branch), run the tests, then put it back → a test must fail. Still green: the test is missing or hollow, so fix it before you push. The reviewer runs this same check, and a miss costs a fix round. A test that went red only on a missing import proves nothing.
 - **Honest tests:** go through the public interface and mock only what the app doesn't control (a local database is the app's own) → never weaken a test to pass it.
 - **Logic where tests reach:** keep glue (wiring, entry files, handlers) free of logic; a gate such as a confirm step is logic → nothing real hides where tests don't reach.
@@ -57,7 +58,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 
 ### Check it works
 
-- **Gate:** all tests, typecheck, lint, and build pass, including ones you didn't break → otherwise `BLOCKED`.
+- **Gate:** all tests, typecheck, lint, and build pass, including ones you didn't break, or for a **Words-only diff** its own set → otherwise `BLOCKED`.
 - **Use it:** run the app on your dev ports per the `## Smoke recipe` and use your change as a user would, where it lives (the real command, a real request, or the page), and drive each `pod-docs/features.md` row it touches → saved data counts only after a reload or restart. Make sure the server that answers is the one you started.
 - **Manual checks:** a `[manual]` criterion → check each case that can behave differently, once: a case that must behave the same as one already covered (an option that only follows another) adds nothing. A change to something shared is checked everywhere it is used. A criterion wider than your change can reach → check what it reaches. Every case it names that you don't check goes in its **Tests first** line with why, whatever the reason (it can't differ, it only follows another, it is out of reach); that skip rests on your judgment, so it keeps **Confidence** below high.
 - **Planned stops:** stopping a server you started must not show as a failure in the human's terminal → start it as a background command that ends in `; exit 0`, and read a crash from its log, never from the exit code.
@@ -81,7 +82,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 - **Door:** standalone only: the PR's Door line as it stands after your commits
 - **Idea rules:** with a **parked idea** only: each of its rules — `covered (<where>)` or `not covered`
 - **Repro:** standalone bug only: the steps, what went wrong before, the cause, what the same steps show after
-- **Checks run:** each command and its result
+- **Checks run:** which gate ran, full or words-only, then each command and its result
 - **Runtime verified:** what you used and saw
 - **Not checked:** what you changed but didn't verify, or `nothing`
 - **Cleanup:** `done` / `deferred — <worktree path>` / `skipped — blocked`
