@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.17 — 2026-12-23
+
+- **A cost that hits more than one agent gets an owner.** Before, when something outside an agent's own work cost it time, such as a test that times out only on a busy machine, each agent worked around it, and the next one paid again. In one run, three engineers reran the full suite for the same test, and the known issue only said to run it again. Now an engineer reports any such cost under **Time lost**, however short, with its cause, its minutes, and whether another agent can hit it. Before each dispatch, `/pod:code` and `/pod:autopilot` give each one an outcome: **Fix** (one engineer, as one more slice of the next wave, that changes only the cause), **Remove** (a change to the setup or the dispatch), or **Accept** (a question for you, with the cost per hit). A workaround is not an outcome, and a retry or a longer timeout is never the fix. A cost still open at plan end is listed under **Fix before the next run** ([#200](https://github.com/iamphduc/claude-pod/issues/200)).
+
 ## pod 0.26.16 — 2026-12-22
 
 - **An engineer names every `[manual]` case it skips.** Before, only a skip of what the change can't reach had to be named in the report's **Tests first** line, yet any skipped case lowered confidence below high. So an engineer that skipped a case because it only follows another, such as System after Light and Dark, reported medium with no reason. Now each case a `[manual]` check names and the engineer doesn't check appears in **Tests first** with why, whatever the reason.

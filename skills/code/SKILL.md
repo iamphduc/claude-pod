@@ -26,7 +26,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 
 ### Contracts
 
-- **Names:** worktrees at `<parent-repo>/.claude/worktrees/<branch>`; slice branches from the sprint doc; wave head `<sprint-slug>-w<N>`, wave fix `<sprint-slug>-w<N>-fix`, sync `<plan-slug>-sync`, review `<plan-slug>-review`, plan fix `<plan-slug>-fix`.
+- **Names:** worktrees at `<parent-repo>/.claude/worktrees/<branch>`; slice branches from the sprint doc; wave head `<sprint-slug>-w<N>`, wave fix `<sprint-slug>-w<N>-fix`, shared-cost fix `<sprint-slug>-cost<N>`, sync `<plan-slug>-sync`, review `<plan-slug>-review`, plan fix `<plan-slug>-fix`.
 - **Ports:** yours `3000`/`3001`; slice *i* (its status-board row) `3000 + 10i`/`3001 + 10i`; a fix engineer `3010`/`3011`; the reviewer `3020`/`3021`; the reporter `3040`/`3041`. These are for port base `3000`: with another base (see **Port claim**), add the difference.
 - **Dispatch:** all of a wave's `pod:engineer` calls in one message, no `isolation`, each with the engineer's **Required dispatch context**: merge-target `<plan-slug>`, `teardown: defer`, its dev ports, any `NOTE for <slice-code>:` from earlier slices, and the **Browser field**.
 - **Browser field:** `axi` → every engineer, reviewer, and reporter dispatch gets `browser: axi`.
@@ -94,9 +94,20 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **Status board:** slice `pending` → `pushed` → `done` when the wave PR merges (`blocked` waits for the human); PR `—` → the wave PR URL, `blocked`, or `merged`; Confidence from the engineer; Doc Status `archived` when the doc moves to `pod-docs/sprints/archive/`.
 - **Watch for stalls:** every 15 minutes, check each unfinished agent's transcript (`~/.claude/projects/<project>/<session>/subagents/agent-<agentId>.jsonl`, not the `Agent` result's `output_file`) → no recent activity → stop it and dispatch again once; a second stall → halt `BLOCKED`. Give your own long commands a time limit.
 
+### Shared costs
+
+- **Shared cost:** a cause no slice owns that cost an agent a wait, a retry, or a workaround, and can hit another agent → before each dispatch, read every report's **Time lost** and give each such cause one outcome: **Fix**, **Remove**, or **Accept**.
+- **No workaround:** "run it again" is not an outcome → the next agent pays again.
+- **Fix:** one engineer as one more slice of the next wave: branch `<sprint-slug>-cost<N>`, its own status-board row, **scope** = the cause and its hits, files owned = where the cause lives → at most one per wave; files that overlap a wave slice's → wait a wave, or Remove or Accept.
+- **Fix the cause:** a retry or a longer timeout hides a real race → never the fix.
+- **Only the cause:** the fix changes no behavior a user sees → a product change it suggests is a `PENDING`, not part of the fix.
+- **Remove:** change the setup or the dispatch so no agent meets the cause (a lock, a port, a shared script) → name it in each later dispatch.
+- **Accept:** a `PENDING` for the human with the cost per hit → an accepted cause that hits again → Fix or Remove it before the next dispatch.
+- **Still open at Plan complete:** step 4 sorts it into its own group, **Fix before the next run**, never **Someday** → the hand-back lists it after **Needs your decision**, with its cost and a ready `/pod:task` line.
+
 ### Known issues
 
-- **Known issues:** a tool or machine limit the next engineer will hit → into `pod-docs/known-issues/<slug>.md` before the next wave, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`). `<slug>.md` already exists → add to it or pick a new slug, never overwrite.
+- **Known issues:** a tool or machine limit the next engineer will hit → into `pod-docs/known-issues/<slug>.md` before the next wave, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`). A shared cost's entry names its outcome and links the fix. `<slug>.md` already exists → add to it or pick a new slug, never overwrite.
 - **Issue in the old file:** the issue is already in `pod-docs/known-issues.md` → move that entry into `pod-docs/known-issues/<slug>.md` and delete it from the old file, instead of writing a second copy.
 - **Old known-issues file:** `pod-docs/known-issues.md` exists → tell the human once: pod still reads it; a later release will stop. To split it now: `node ${CLAUDE_PLUGIN_ROOT}/skills/init/migrate-known-issues.js` from the project root, with the real path, then review and commit. When the last entry has moved, delete the file. An entry that can't be moved cleanly stays, and the run reports it.
 - **Known-issues index:** write its line to `pod-docs/known-issues/index.md`. Missing → create it first, with one line for each issue file already there. An issue file with no line yet, such as one added by hand → add its line too. Issue files are the folder's `.md` files other than `index.md`. A file with no **Applies to** line gets `—`.

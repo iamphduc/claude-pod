@@ -85,5 +85,5 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 - **Runtime verified:** what you used and saw
 - **Not checked:** what you changed but didn't verify, or `nothing`
 - **Cleanup:** `done` / `deferred — <worktree path>` / `skipped — blocked`
-- **Time lost:** steps over 5 minutes or that hung, or `none`
+- **Time lost:** each step over 5 minutes or that hung, and, however short, anything you didn't cause that made you wait, retry, or work around it (a check that fails only on a busy machine, a process another run left, a tool the project lacks) → each with its cause, the minutes, and whether another agent can hit it; or `none`
 - **Confidence:** **high** only if every test went red then green, you ran every change on the real path (a fake page or faked call doesn't count), **Not checked** is `nothing`, no manual check skipped a case it names, and no concern says your own work is wrong; **low** if you wouldn't merge it; else **medium**
