@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.16 — 2026-12-22
+
+- **An engineer names every `[manual]` case it skips.** Before, only a skip of what the change can't reach had to be named in the report's **Tests first** line, yet any skipped case lowered confidence below high. So an engineer that skipped a case because it only follows another, such as System after Light and Dark, reported medium with no reason. Now each case a `[manual]` check names and the engineer doesn't check appears in **Tests first** with why, whatever the reason.
+
 ## pod 0.26.15 — 2026-12-22
 
 - **A check covers each case that can behave differently, once.** Before, the sprint-planner could ask for every screen in Light, Dark, and System at two widths, and an engineer took each set of screenshots as asked. In one run, this cost about 100 minutes and 169 screenshot pairs, though System looks the same as Light or Dark and most screens didn't load the CSS the slice removed. Now the sprint-planner and the engineer apply one general rule to any check, front end or back end: a case that must behave the same as one already covered, such as an option that only follows another, adds nothing. A change to something shared is still checked everywhere it is used. When a `[manual]` check asks for more than the change can reach, the engineer checks what it reaches and names the rest in its report, with the reason. Such a skip rests on the engineer's judgment, so the slice can't report high confidence, and you see the doubt.
