@@ -77,7 +77,7 @@ Run one plan per session: after a plan completes, run `/clear` before the next `
 
 ### `/pod:task <task>`: one change, outside any plan
 
-One engineer builds the change test-first, the reviewer checks it, and you merge the PR. Ask for more changes before you merge, and an engineer makes them on the same PR, with no new review unless you ask for one. It branches off `main`, never off a plan branch. pod runs on your own model, as set with `/model`, and never on a stronger one: small, contained fixes run on Sonnet when your model is above it, the rest on your model. On Fable, pod runs on Fable too, at about twice the cost of Opus: switch to Opus with `/model` before a long run to save.
+One engineer builds the change test-first, the reviewer checks it, and you merge the PR. Ask for more changes before you merge, and an engineer makes them on the same PR, with no new review unless you ask for one. It branches off `main`, never off a plan branch. pod runs on your own model, as set with `/model`, and never on a stronger one: small, contained fixes run on Sonnet when your model is above it, and so does the review of a PR that changes only words people read; the rest run on your model. On Fable, pod runs on Fable too, at about twice the cost of Opus: switch to Opus with `/model` before a long run to save.
 
 The hand-back first answers three questions: is pod confident you can merge, and why; what the PR does, with one example; and what comes next. It then lists the open queue entries that need your answer, each with pod's recommendation. Reply `ok` to settle them all, or answer them one by one. An entry you don't answer stays open, and pod asks again at the next task.
 

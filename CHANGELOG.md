@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.17 — 2026-12-23
+
+- **`/pod:task` reviews a words-only PR on Sonnet.** When the PR's diff, read in git, changes only words people read (page copy, labels, docs, comments) and the tests of those words, the reviewer runs on Sonnet when your model is above it. Since 0.26.10 such a review runs only the typecheck, lint, build, and the tests those words can reach, so it has no logic to judge. A diff with logic, config, a prompt, or a doc that something runs still gets a review on your model, and `--model` still wins. The test for words-only is the reviewer's **Words-only diff** line, which the skill points at, so the two can't drift apart. Evals: `review-dispatch-task-words` (fails on 0.26.16, passes now) and `review-dispatch-task-code` (a logic PR names no model) ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
+
 ## pod 0.26.16 — 2026-12-22
 
 - **An engineer names every `[manual]` case it skips.** Before, only a skip of what the change can't reach had to be named in the report's **Tests first** line, yet any skipped case lowered confidence below high. So an engineer that skipped a case because it only follows another, such as System after Light and Dark, reported medium with no reason. Now each case a `[manual]` check names and the engineer doesn't check appears in **Tests first** with why, whatever the reason.

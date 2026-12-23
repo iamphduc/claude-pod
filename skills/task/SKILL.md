@@ -37,12 +37,13 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **Edges:** write the brief → it names the edges the human would check, as they apply: the longest text, an empty and a full list, both themes, each branch.
 - **Concerns:** the engineer reports `Concerns` → they go to `pod-docs/handoff-queue.md` (`from: engineer`, no `sprint:`).
 - **PR:** the engineer pushes its branch, never the PR → open the PR yourself, once, with the whole body per `${CLAUDE_PLUGIN_ROOT}/skills/code/pr-template.md`, from its report and commits, starting with its **Door** line.
+- **Review model:** `--model` → the reviewer runs on it. Else the PR's diff, read in git and not taken from the task's words, is a **Words-only diff** by that line in `${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` → `sonnet` when your model is above Sonnet, since only words changed; otherwise no `model`, so it runs on your model.
 
 ### Review
 
 - **Sync:** before each reviewer dispatch and after each **Queue commit**, fetch and merge `origin/<merge-target>` into the task branch (a merge commit, never a rebase), push, note the head before round 1 as round 2's **round-1 head**, and check that `gh pr view <PR> --json mergeable` isn't `CONFLICTING` → the reviewer tests what will merge, and a conflict shows before the hand-back.
 - **Skip:** `--no-review` → no reviewer; hand back.
-- **Dispatch:** the full PR body is written, since the reviewer checks it → dispatch `pod:reviewer` (on `--model`, else no `model`) with `kind: task` and every field of its **Required dispatch context** (`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`), as field lines `- **<field>:** <value>`, one line per field, with a long item (the task, the Repro) in an indented block under its label.
+- **Dispatch:** the full PR body is written, since the reviewer checks it → dispatch `pod:reviewer` on the **Review model** with `kind: task` and every field of its **Required dispatch context** (`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`), as field lines `- **<field>:** <value>`, one line per field, with a long item (the task, the Repro) in an indented block under its label.
 - **Incomplete:** `incomplete` → dispatch again with what it names; that isn't the fix pass.
 - **Pending:** the reviewer reports `PENDING`s → they go to the queue (`from: reviewer`, `to: human`), each body opening with the reviewer's label as `<when> (<why>):`, such as `someday (no repro):`.
 - **Fix pass:** `fix` → one fix pass: an engineer on the build's model in the same worktree and branch (the build engineer if it can still take a message, else a new one), with the task, its **merge-target branch**, its ports and browser, the PR URL, and **review findings** = the `FIX` lines.
