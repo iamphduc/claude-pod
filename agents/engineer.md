@@ -57,7 +57,8 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 
 ### Check it works
 
-- **Gate:** all tests, typecheck, lint, and build pass, including ones you didn't break → otherwise `BLOCKED`.
+- **Gate:** typecheck, lint, build, and every test that reaches your files (end-to-end specs that drive them too) pass, including ones you didn't break → otherwise `BLOCKED`. Find the tests that reach your files through imports: the test runner's related mode if it has one, or a search for what imports them.
+- **Full suite:** the orchestrator runs it once on the merged wave → don't run it yourself, not at the start and not before you push. Run it only standalone, or when your slice is a one-way door or touches data, auth, or security.
 - **Use it:** run the app on your dev ports per the `## Smoke recipe` and use your change as a user would, where it lives (the real command, a real request, or the page), and drive each `pod-docs/features.md` row it touches → saved data counts only after a reload or restart. Make sure the server that answers is the one you started.
 - **Manual checks:** a `[manual]` criterion → check each case that can behave differently, once: a case that must behave the same as one already covered (an option that only follows another) adds nothing. A change to something shared is checked everywhere it is used. A criterion wider than your change can reach → check what it reaches. Every case it names that you don't check goes in its **Tests first** line with why, whatever the reason (it can't differ, it only follows another, it is out of reach); that skip rests on your judgment, so it keeps **Confidence** below high.
 - **Planned stops:** stopping a server you started must not show as a failure in the human's terminal → start it as a background command that ends in `; exit 0`, and read a crash from its log, never from the exit code.

@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.19 — 2026-12-24
+
+- **The full test suite runs once per wave, not once per engineer.** Before, every engineer ran the project's whole suite, often at the start and again before it pushed, and then `/pod:code` and `/pod:autopilot` ran it once more on the merged wave. In one plan, that was 27 full runs by engineers on top of the orchestrator's. Now an engineer runs typecheck, lint, build, and every test that reaches its files, found through imports (the test runner's related mode, or a search for what imports them). The orchestrator runs the full suite on each merged wave, and a test the wave broke goes to the wave fix. A `/pod:task` engineer, and a slice that is a one-way door or touches data, auth, or security, still runs the full suite ([#198](https://github.com/iamphduc/claude-pod/issues/198), part 1).
+
 ## pod 0.26.18 — 2026-12-24
 
 - **The plan report is written while the final review runs.** Before, `/pod:code` and `/pod:autopilot` started the reporter only after the review ended, so you waited for the whole report at the end of every plan. Now the reporter starts with the review, with the verdict pending. When the review ends, it gets the verdict, the rounds, and what a fix pass changed, and it updates only those parts. On resume, a report that still says the verdict is pending is written again ([#198](https://github.com/iamphduc/claude-pod/issues/198), part 3).
