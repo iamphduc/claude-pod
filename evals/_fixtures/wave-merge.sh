@@ -31,8 +31,8 @@ _From plan: pod-docs/plans/demo.md · Slug: one · Status: active · Generated: 
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | Greet by name | one-A1 | https://github.com/acme/demo/pull/12 | in review | high | — |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | Greet by name | one-A1 | https://github.com/acme/demo/pull/12 | in review | — |
 SPRINT
 printf 'console.log("hi")\n' > src/index.js

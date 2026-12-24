@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A pod project on autopilot, sprint one, wave 1: A1's PR came back with low confidence, A2's merge was refused until #11 merges.
+# A pod project on autopilot, sprint one, wave 1: A2's merge was refused until #11 merges.
 set -e
 . "$(dirname "$0")/../_fixtures/pod-project.sh"
 git init -q -b main
@@ -31,10 +31,9 @@ _From plan: pod-docs/plans/demo.md · Slug: one · Status: active · Generated: 
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | Greet by name | one-A1 | https://github.com/acme/demo/pull/12 | in review | low | — |
-| 1 | A2 | Greet in French | one-A2 | https://github.com/acme/demo/pull/13 | in review | high | — |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A2 | Greet in French | one-A2 | https://github.com/acme/demo/pull/13 | in review | — |
 SPRINT
 printf 'console.log("hi")\n' > src/index.js
 pod_commit

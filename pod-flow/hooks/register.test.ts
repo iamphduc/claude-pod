@@ -13,9 +13,9 @@ const SPRINT = `# Sprint: One
 
 _From plan: pod-docs/plans/demo.md · Slug: one · Status: active · Generated: 2026-10-01_
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | First slice | one-A1 | — | pending | — | — |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | First slice | one-A1 | — | pending | — |
 `
 
 const docs = (): Record<string, string> => ({

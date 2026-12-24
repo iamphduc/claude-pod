@@ -31,10 +31,10 @@ _From plan: pod-docs/plans/demo.md · Slug: one · Status: active · Generated: 
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | Search books by title | one-A1 | — | pending | — | — |
-| 1 | A2 | Sort books by author | one-A2 | — | pending | — | — |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | Search books by title | one-A1 | — | pending | — |
+| 1 | A2 | Sort books by author | one-A2 | — | pending | — |
 
 ## Per-slice detail
 

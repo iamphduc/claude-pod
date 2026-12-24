@@ -1,6 +1,6 @@
 ---
 type: regex
-# What's next: the halt names what comes next and counts the pending queue entries.
-pattern: '\bnext\b[\s\S]{0,400}\b(\d+|one|two|three|no) (pending |open |queue )*(entry|entries|items?)\b'
+# What's next: the halt names what comes next and counts the two pending queue entries.
+pattern: '\bnext\b[\s\S]*(\b(2|two) (pending |open |queue )*(entries|items)|(entries|items)[^\n]{0,15}\b(2|two)\b)'
 flags: i
 ---

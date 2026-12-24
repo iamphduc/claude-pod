@@ -35,11 +35,11 @@ _From plan: pod-docs/plans/demo.md · Slug: one · Status: active · Generated: 
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | Greet by name | one-A1 | merged | done | high | — |
-| 2 | A2 | Greet loudly with --loud | one-A2 | merged | done | high | A1 |
-| 3 | A3 | Greet in French with --fr | one-A3 | — | pending | — | A1 |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | Greet by name | one-A1 | merged | done | — |
+| 2 | A2 | Greet loudly with --loud | one-A2 | merged | done | A1 |
+| 3 | A3 | Greet in French with --fr | one-A3 | — | pending | A1 |
 SPRINT
 printf 'console.log("hi")\n' > src/index.js
 pod_commit

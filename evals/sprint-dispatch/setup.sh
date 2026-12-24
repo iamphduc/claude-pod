@@ -34,9 +34,9 @@ _From plan: pod-docs/plans/demo.md · Slug: one · Status: archived · Generated
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | Search books by title | one-A1 | merged | done | high | — |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | Search books by title | one-A1 | merged | done | — |
 
 ## Sprint summary
 

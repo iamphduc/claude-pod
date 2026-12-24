@@ -54,9 +54,9 @@ Draft the next `planned` sprint of `pod-docs/plans/<plan-slug>.md` as a sprint d
 
   ## Status board
 
-  | Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-  |------|-------|-------|--------|----|--------|------------|------------|
-  | 1 | <slice-code> | <one-line> | <branch-name> | — | pending | — | — |
+  | Wave | Slice | Title | Branch | PR | Status | Depends on |
+  |------|-------|-------|--------|----|--------|------------|
+  | 1 | <slice-code> | <one-line> | <branch-name> | — | pending | — |
 
   ## Shared contract
 

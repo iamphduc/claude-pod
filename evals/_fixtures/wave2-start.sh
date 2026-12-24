@@ -35,10 +35,10 @@ _From plan: pod-docs/plans/demo.md · Slug: one · Status: active · Generated: 
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | Print a greeting | one-A1 | merged | done | high | — |
-| 2 | A2 | Greet by name | — | — | pending | — | A1 |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | Print a greeting | one-A1 | merged | done | — |
+| 2 | A2 | Greet by name | — | — | pending | A1 |
 SPRINT
   printf '| 2 | %s | %s | — | — | pending | — | A1 |\n' "$1" "$2" >> pod-docs/sprints/one.md
   cat >> pod-docs/sprints/one.md <<'SPRINT'
