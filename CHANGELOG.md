@@ -2,6 +2,15 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.20 — 2026-12-24
+
+- **The engineer works to a clear goal: fast, and proven.** Its rules had grown one fix at a time. Now they start from one idea: a check earns its minutes only when the change could turn it red and nothing has shown the answer yet. In single test runs, a screenshot task took 6.2 minutes instead of 10.4, a wording task 0.9 instead of 2.6, and a small logic task 2.7 instead of 4.1.
+- **A `/pod:task` that changes only words skips the full test suite.** For page copy, labels, docs, or comments, the engineer runs typecheck, lint, build, and the tests that load a changed file or name the changed words. A prompt or config still counts as logic and gets the full suite.
+- **A test that failed before its code was written counts as proof.** Each test covers one behavior, so its first failure proves it. The engineer takes code out again only for other behavior the task names, and runs only that test.
+- **A check that didn't run hasn't passed.** In a test run, a draft of these rules let an engineer push without the full suite, because it had joined the suite to a command that the permission rules refused. Now the checks run once, after the last change, in a command of their own, and one that didn't run means `BLOCKED`.
+- **Screenshots and waits:** a set of screenshots is taken in one scripted pass and looked at on one or two sheets. No `sleep` loop watches a log, and heavy test suites run one at a time.
+- **Clearer reports:** the defaults an engineer picked reach you as one question, not several. **Not checked** lists only what the task asked for or the change could break.
+
 ## pod 0.26.19 — 2026-12-24
 
 - **The full test suite runs once per wave, not once per engineer.** Before, every engineer ran the project's whole suite, often at the start and again before it pushed, and then `/pod:code` and `/pod:autopilot` ran it once more on the merged wave. In one plan, that was 27 full runs by engineers on top of the orchestrator's. Now an engineer runs typecheck, lint, build, and every test that reaches its files, found through imports (the test runner's related mode, or a search for what imports them). The orchestrator runs the full suite on each merged wave, and a test the wave broke goes to the wave fix. A `/pod:task` engineer, and a slice that is a one-way door or touches data, auth, or security, still runs the full suite ([#198](https://github.com/iamphduc/claude-pod/issues/198), part 1).
