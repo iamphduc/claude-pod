@@ -9,7 +9,6 @@ export type Row = {
   branch: string
   pr: string
   status: string
-  confidence: string
 }
 
 export type SprintDoc = { slug: string; plan: string; isArchived: boolean; rows: Row[] }
@@ -90,7 +89,6 @@ function boardRows(md: string): Row[] {
     branch: cellBy(headers, row, 'branch'),
     pr: cellBy(headers, row, 'pr', '—'),
     status: statusWord(cellBy(headers, row, 'status', 'pending')),
-    confidence: cellBy(headers, row, 'confidence', '—'),
   }))
 }
 
@@ -691,7 +689,7 @@ export function buildTree({ plan, sprints, spawns, live, halt, haltType, now, la
           kind: 'slice',
           text: `${row.slice} ${row.title}`,
           status: isLive ? 'running' : (SLICE_STATUS[row.status] ?? row.status),
-          note: isLive ? ageOf(agentOfSlice.get(sliceKey(sprint.slug, row.slice))) : row.confidence === '—' ? undefined : row.confidence,
+          note: isLive ? ageOf(agentOfSlice.get(sliceKey(sprint.slug, row.slice))) : undefined,
           sprint: sprint.slug,
         })
         for (const entry of concernsFor(queue, sprint.slug, row)) {

@@ -44,6 +44,13 @@ test('parsePlan reads the title, status and sprint rows', () => {
   expect(plan.sprints.map(s => `${s.slug}:${s.status}`)).toEqual(['core:done', 'ui:active', 'polish:planned'])
 })
 
+test('a board from pod 0.26.20 or older shows no Confidence rating', () => {
+  const lines = buildTree({ plan: parsePlan(PLAN, 'long-runs'), sprints: [parseSprint(SPRINT, false)!], spawns: {}, live: [] })
+  const slices = lines.filter(l => l.kind === 'slice')
+  expect(slices.length).toBeGreaterThan(0)
+  expect(slices.every(l => l.note === undefined)).toBe(true)
+})
+
 test('parseSprint reads the slug, plan and board', () => {
   const sprint = parseSprint(SPRINT, false)
   expect(sprint?.slug).toBe('ui')
@@ -55,7 +62,6 @@ test('parseSprint reads the slug, plan and board', () => {
     branch: 'ui-B1',
     pr: '—',
     status: 'pending',
-    confidence: '—',
   })
 })
 
@@ -307,7 +313,7 @@ test('the plan shows done once every sprint is done and no agent runs', () => {
   expect(busy[0]?.status).toBe('running')
 })
 
-// A board as chess-web writes it: extra Difficulty and Agent columns, no Confidence, "#3 merged" in PR.
+// A board as chess-web writes it: extra Difficulty and Agent columns, "#3 merged" in PR.
 const CHESS_BOARD = `# Sprint: Engine Foundation
 
 _From plan: docs/plans/pure-engine-refactor.md · Slug: engine-foundation · Status: archived · Generated: 2026-06-04_
@@ -339,7 +345,6 @@ test('parseSprint reads a board by its header names, whatever the column order',
     branch: 'engine-foundation-harness',
     pr: '#3 merged',
     status: 'done',
-    confidence: '—',
   })
 })
 
@@ -782,8 +787,8 @@ test('long goals and titles are kept whole, and cut only by the pane width', () 
   const lines = buildTree({ plan: parsePlan(PLAN, 'long-runs'), sprints: [doc], spawns: {}, live: [] })
   const slice = lines.find(l => l.text.startsWith('A1'))!
   expect(slice.text).toBe(`A1 ${title}`)
-  expect(fit(slice.text, slice.note, 120)).toBe(`A1 ${title}  high`)
-  expect(fit(slice.text, slice.note, 40)).toMatch(/…  high$/)
+  expect(fit(slice.text, '5m', 120)).toBe(`A1 ${title}  5m`)
+  expect(fit(slice.text, '5m', 40)).toMatch(/…  5m$/)
 })
 
 test('a final PR URL reads as its number, with a merge line of its own', () => {
