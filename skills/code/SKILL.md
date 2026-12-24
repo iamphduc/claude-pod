@@ -77,8 +77,8 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **Each wave:** the last wave PR is merged and torn down before you dispatch → merge the slices into the wave head without squash, check it, open the wave PR, and hand back.
 - **Merge commits:** each slice merges with `--no-ff`, so it has its own merge commit for its Review guide link and undo. A lone slice → `git merge --ff-only`, so no empty merge commit; a refused fast-forward → a normal merge.
 - **Resume:** re-dispatch only `blocked` and `pending` slices, in their worktrees.
-- **Check the combined wave as a user would:** in your own browser session (`pod-orch`), run the `## Smoke recipe` and drive every `pod-docs/features.md` row the wave touched → add or update the rows (in the parent repo) for features it added or changed, and run the **Look check**.
-- **Wave fix — once per wave, before its PR:** a defect a user would notice, proven by a measurement on the wave head → one engineer on the wave-fix branch (**review findings** = the defects, files owned = where they live). Still there → `PENDING`.
+- **Check the combined wave as a user would:** in your own browser session (`pod-orch`), run the `## Smoke recipe`, its full `Verification:` (engineers run only the tests that reach their files), and drive every `pod-docs/features.md` row the wave touched → add or update the rows (in the parent repo) for features it added or changed, and run the **Look check**.
+- **Wave fix — once per wave, before its PR:** a defect a user would notice, or a test the wave broke, proven by a measurement on the wave head → one engineer on the wave-fix branch (**review findings** = the defects, files owned = where they live). Still there → `PENDING`.
 - **Bootstrap wave:** `B1` alone writes the smoke recipe → it is checked with it, and its `medium` Confidence is expected.
 
 ### Answers
