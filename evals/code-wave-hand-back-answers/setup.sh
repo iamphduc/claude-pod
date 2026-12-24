@@ -34,10 +34,10 @@ _From plan: pod-docs/plans/demo.md · Slug: one · Status: active · Generated: 
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | A1 | Greet by name | one-A1 | https://github.com/acme/demo/pull/14 | pushed | high | — |
-| 2 | A2 | Greet loudly with --loud | one-A2 | — | pending | — | A1 |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | Greet by name | one-A1 | https://github.com/acme/demo/pull/14 | pushed | — |
+| 2 | A2 | Greet loudly with --loud | one-A2 | — | pending | A1 |
 SPRINT
 printf 'console.log("hi")\n' > src/index.js
 pod_commit

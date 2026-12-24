@@ -2,6 +2,12 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.21 · pod-flow 0.7.1 — 2026-12-24
+
+- **Engineers no longer rate their confidence.** The high, medium, or low rating told you little: of 77 ratings in real runs, 66 were medium, 11 high, and none low, the only level pod acted on. Now an engineer that wouldn't merge its own work reports `BLOCKED` with why. That stops the slice, and a slice built on Sonnet is retried once on your model, as `low` did. For the rest, each hand-back and the slice log show what an engineer didn't check, and a fake page or a faked call doesn't count as checked.
+- **The status board has no Confidence column.** Sprint docs that have one still work.
+- **pod-flow** shows no rating next to a finished slice.
+
 ## pod 0.26.20 — 2026-12-24
 
 - **The engineer works to a clear goal: fast, and proven.** Its rules had grown one fix at a time. Now they start from one idea: a check earns its minutes only when the change could turn it red and nothing has shown the answer yet. In single test runs, a screenshot task took 6.2 minutes instead of 10.4, a wording task 0.9 instead of 2.6, and a small logic task 2.7 instead of 4.1.

@@ -8,7 +8,7 @@
 - The project has CI → at least one check ran and every required check passes. Zero checks means CI didn't run, not a pass.
 - The project has CI, and its checks are still running or haven't started yet after a push → wait for them; that is neither a pass nor a fail.
 - GitHub reports the PR mergeable and clean, with no requested changes and no open review thread. A required human approval still missing is not clean.
-- No slice in the wave reported `Confidence: low`, and no slice is one-way.
+- No slice in the wave is `BLOCKED` or one-way.
 - Every criterion holds → merge with a merge commit (not squash).
 
 ## Preflight (before `/pod:code`'s own)

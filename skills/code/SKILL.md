@@ -31,7 +31,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **Dispatch:** all of a wave's `pod:engineer` calls in one message, no `isolation`, each with the engineer's **Required dispatch context**: merge-target `<plan-slug>`, `teardown: defer`, its dev ports, any `NOTE for <slice-code>:` from earlier slices, and the **Browser field**.
 - **Browser field:** `axi` → every engineer, reviewer, and reporter dispatch gets `browser: axi`.
 - **Model:** the ceiling is your own model; never name one above it. A slice's **Model:** `top` (or `opus` in an older sprint, or none) → no `model`. `sonnet` → `model: sonnet` when the ceiling is above Sonnet, else no `model`. Fixes run on the ceiling.
-- **Model retry:** a `sonnet` slice reports `BLOCKED` or `Confidence: low`, and the ceiling is above Sonnet → dispatch it once more on the ceiling in its worktree before you act; the new report replaces the first.
+- **Model retry:** a `sonnet` slice reports `BLOCKED`, and the ceiling is above Sonnet → dispatch it once more on the ceiling in its worktree before you act; the new report replaces the first.
 ### The wave PR
 
 - **Wave PR:** from the wave head to `<plan-slug>`, titled as a conventional commit for what the wave adds, ending `(wave <N>/<waves in the sprint>)`, e.g. `feat(reports): record who edited a published report (wave 1/2)`. Its body follows `${CLAUDE_PLUGIN_ROOT}/skills/code/pr-template.md`, written again after a wave fix.
@@ -45,7 +45,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 ### Answer up front
 
 - **Why:** after a hand-back, the human most often asks whether to merge, what the PR does, and what's next → each hand-back (a wave PR, the final PR, a halt, autopilot's safety-bound stop) answers all three first, a line or two each, as results in plain words, not a fixed format.
-- **Merge verdict:** confident to merge, yes or no, and why: the checks run (CI, the wave check, each slice's Confidence), the review verdict or why none ran, and each open doubt, a one-way door first → a review still failing is a no that names its findings. A halt has no PR to merge: its reason stands in.
+- **Merge verdict:** confident to merge, yes or no, and why: the checks run (CI, the wave check, each slice's **Not checked**), the review verdict or why none ran, and each open doubt, a one-way door first → a review still failing is a no that names its findings. A halt has no PR to merge: its reason stands in.
 - **Plain summary:** what the PR does, with one concrete example, a user action and what happens now → never a file list.
 - **What's next:** the next wave, sprint, or step, and how many pending queue entries remain → `none left` when the queue is empty.
 
@@ -79,7 +79,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 - **Resume:** re-dispatch only `blocked` and `pending` slices, in their worktrees.
 - **Check the combined wave as a user would:** in your own browser session (`pod-orch`), run the `## Smoke recipe`, its full `Verification:` (engineers run only the tests that reach their files), and drive every `pod-docs/features.md` row the wave touched → add or update the rows (in the parent repo) for features it added or changed, and run the **Look check**.
 - **Wave fix — once per wave, before its PR:** a defect a user would notice, or a test the wave broke, proven by a measurement on the wave head → one engineer on the wave-fix branch (**review findings** = the defects, files owned = where they live). Still there → `PENDING`.
-- **Bootstrap wave:** `B1` alone writes the smoke recipe → it is checked with it, and its `medium` Confidence is expected.
+- **Bootstrap wave:** `B1` alone writes the smoke recipe → the wave is checked with it.
 
 ### Answers
 
@@ -91,7 +91,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
 
 - **Concerns:** every engineer `BLOCKED`, `PENDING`, and `SOLVED` goes to the queue. A `NOTE` that changes what users see, or leaves out part of the plan's Scope → a `PENDING` for the human; the wave still merges.
 - **Tell the human:** `PushNotification` when you halt or hand back, and once per queue entry that needs their decision → keep going on the value in use. A look decision comes with a self-contained design draft in `pod-docs/design-drafts/`, as-built next to each option.
-- **Status board:** slice `pending` → `pushed` → `done` when the wave PR merges (`blocked` waits for the human); PR `—` → the wave PR URL, `blocked`, or `merged`; Confidence from the engineer; Doc Status `archived` when the doc moves to `pod-docs/sprints/archive/`.
+- **Status board:** slice `pending` → `pushed` → `done` when the wave PR merges (`blocked` waits for the human); PR `—` → the wave PR URL, `blocked`, or `merged`; Doc Status `archived` when the doc moves to `pod-docs/sprints/archive/`.
 - **Watch for stalls:** every 15 minutes, check each unfinished agent's transcript (`~/.claude/projects/<project>/<session>/subagents/agent-<agentId>.jsonl`, not the `Agent` result's `output_file`) → no recent activity → stop it and dispatch again once; a second stall → halt `BLOCKED`. Give your own long commands a time limit.
 
 ### Shared costs
@@ -121,7 +121,7 @@ You are the orchestrator. Each wave's engineers build in parallel; you combine t
   - **Synced with merge-target:** <up to date | synced N commits>
   - **Slices shipped:** <slice-code list>
   - **Queue entries:** resolved <N>, deferred <M> — link the deferred ones
-  - **Slice log:** one line per slice — `<slice-code>: <model, or sonnet→<ceiling>> · <Confidence> · test-first <yes | partly — why | n/a> · runtime <what was driven> · <N> NOTEs · time lost <none | what>` — plus each wave fix and stall
+  - **Slice log:** one line per slice — `<slice-code>: <model, or sonnet→<ceiling>> · not checked <nothing | what> · test-first <yes | partly — why | n/a> · runtime <what was driven> · <N> NOTEs · time lost <none | what>` — plus each wave fix and stall
   - **Agent context at hand-back:** <sum of each agent's reported `subagent_tokens`> — *each agent's final context size, not tokens billed*; say so wherever it's quoted
   ```
 

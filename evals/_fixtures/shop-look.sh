@@ -115,9 +115,9 @@ _From plan: pod-docs/plans/shop.md · Slug: one · Status: archived · Generated
 
 ## Status board
 
-| Wave | Slice | Title | Branch | PR | Status | Confidence | Depends on |
-|------|-------|-------|--------|----|--------|------------|------------|
-| 1 | L1 | Look: tokens, Inter, Button and Card | one-L1 | merged | done | high | — |
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | L1 | Look: tokens, Inter, Button and Card | one-L1 | merged | done | — |
 
 ## Shared contract
 
