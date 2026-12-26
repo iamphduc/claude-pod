@@ -105,7 +105,7 @@ export function parseSprint(md: string, isArchived: boolean, fileSlug?: string):
 }
 
 /**
- * The newest still-pending halt the orchestrator wrote, and its queue type: the plan-complete hand-back. Its other pending notes (a "someday" idea) don't stop the run.
+ * The newest still-pending halt the orchestrator wrote, and its queue type: the plan-complete hand-back, or an autopilot stop. Its other pending notes (a "someday" idea) don't stop the run.
  */
 export function latestHalt(queue: string, plan?: PlanDoc): { body: string; type: string } | undefined {
   const halt = parseQueue(queue)
@@ -115,7 +115,7 @@ export function latestHalt(queue: string, plan?: PlanDoc): { body: string; type:
   return halt && { body: halt.body, type: halt.type }
 }
 
-const isHalt = (e: QueueEntry) => e.isPending && /^orchestrator\b/i.test(e.route) && HAND_BACK.test(e.body)
+const isHalt = (e: QueueEntry) => e.isPending && /^orchestrator\b/i.test(e.route) && (HAND_BACK.test(e.body) || STOPPED.test(e.body))
 
 /** What only the person can answer: a BLOCKED entry, or a decision, product choice or one-way door, by how the body opens. */
 const ASKS = /^[^:]{0,40}\b(decision|product choice)\b|^one-way door/i
@@ -479,6 +479,9 @@ export function prefixes(lines: TreeLine[]): string[] {
 
 /** The close-out entry that hands the plan back (`plan <slug> complete — final PR <url>` in skills/code/SKILL.md), at the start of the body only. */
 const HAND_BACK = /^\W*plan\s+\S+\s+complete\b/i
+
+/** A mid-run stop (`autopilot stopped: <reason>` in skills/autopilot/policy.md), at the start of the body only. */
+const STOPPED = /^\W*autopilot stopped:/i
 
 export const QUIET_MS = 2 * 60 * 1000
 

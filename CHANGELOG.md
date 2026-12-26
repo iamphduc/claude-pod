@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.24 · pod-flow 0.7.2 — 2026-12-26
+
+- **A stopped autopilot run says so in the queue.** When autopilot hits a limit you set, or hands a wave PR back to you, it adds an entry to `pod-docs/handoff-queue.md` with the reason, the PR, and the command that resumes the run. Before, only the chat and a notification said it, so an app that reads pod's files showed nothing to do. Resuming the run resolves the entry ([#212](https://github.com/iamphduc/claude-pod/issues/212)).
+- **pod-flow** shows such a stop as `halted`, with the reason and how to resume.
+
 ## pod 0.26.23 — 2026-12-26
 
 - **An outdated test no longer stops the run.** When a slice's own change makes an older test out of date, and no slice in the same wave owns that test file, the engineer updates the lines that expect the old behavior and names them in its report. Before, it reported `BLOCKED` and autopilot waited for you, once for one line in each of two tests. A test that fails for any other reason still stops the run.

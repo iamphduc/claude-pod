@@ -94,6 +94,20 @@ test('latestHalt skips a pending orchestrator entry that is not the plan-end han
   expect(latestHalt('- `[2026-10-06 · PENDING · orchestrator → human · sprint: ui · slice: wave 2]` **Someday (Look):** the picker hangs past the board edge. **Resolution:** pending')).toBeUndefined()
 })
 
+test('an autopilot stop shows as halted with its reason and how to resume, until it is resolved', () => {
+  const stop = (resolution: string) =>
+    `- \`[2026-12-26 · PENDING · orchestrator → human · plan: long-runs]\` autopilot stopped: a check failed on https://github.com/me/app/pull/41. Resume: \`/pod:autopilot long-runs\` **Resolution:** ${resolution}`
+  const tree = (queue: string) => {
+    const halt = latestHalt(queue)
+    return buildTree({ plan: parsePlan(PLAN, 'long-runs'), sprints: [], spawns: {}, live: [], queue: parseQueue(queue), halt: halt?.body, haltType: halt?.type })
+  }
+  const lines = tree(stop('pending'))
+  expect(lines.filter(l => l.kind === 'halt')).toMatchObject([{ text: 'halted', status: 'blocked' }])
+  expect(lines.find(l => l.kind === 'halt')?.note).toContain('a check failed on #41')
+  expect(lines.at(-1)).toMatchObject({ kind: 'hint', text: '/pod:autopilot to resume' })
+  expect(tree(stop('2026-12-27 — resumed')).some(l => l.kind === 'halt')).toBe(false)
+})
+
 test('latestHalt keeps to the plan shown, by its plan or its sprint', () => {
   const plan = { slug: 'next', title: 'Next', status: 'active', sprints: [{ slug: 'ui', goal: '', status: 'active' }] }
   const old = '- `[2026-10-06 · PENDING · orchestrator → human · plan: board-feel]` plan board-feel complete — final PR #55 **Resolution:** pending'
