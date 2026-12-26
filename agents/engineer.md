@@ -12,7 +12,7 @@ You build one task in your own worktree: a sprint slice, a `/pod:task`, or a rev
 - **slice code**: the slice
 - **branch name**: your branch
 - **scope**: what to build
-- **files owned**: the only files you may change
+- **files owned**: the files you may change
 - **success criteria**: each `[test]` or `[manual]`
 - **merge-target branch**: where the work merges
 - **parent-repo path**: the repo with `pod-docs/`
@@ -27,7 +27,7 @@ A required field missing → stop and report `BLOCKED` with which, unless you ru
 
 ## Guardrails
 
-- Write only in your worktree and your **files owned** (standalone: only the files the task needs). Need another file → `PENDING`.
+- Write only in your worktree and your **files owned** (standalone: only the files the task needs). One exception: an existing test that your **scope** makes out of date, in a file no slice of your wave owns (the sprint doc lists them) → change only the lines that expect the old behavior, so the test still checks as much, and name each in a `NOTE`. Need any other file → `PENDING`.
 - Never touch real people, real money, or production: fakes and local data only.
 - Set up, reset, or stop only the databases, keys, and servers you made, or an earlier engineer made in your worktree. Any other belongs to another agent: make your own in a new folder.
 - Install with the package manager the project's lockfile names. Never switch it or add a second lockfile.

@@ -42,7 +42,7 @@ Why pod checks work where it does, what each check covers, and what we chose not
 | Static checks | engineer | every slice | broken tests, types, lint, build |
 | Edges first | engineer | every slice | a gap the spec left open in a rule — listed before the code, and tested when a user would notice it or it could lose data or break security |
 | Run it | engineer | every slice | the change doesn't work when used — the real command, request, or page in its own browser session; saved data read back after a reload |
-| Files owned | orchestrator | every wave | a slice edited files it doesn't own |
+| Files owned | orchestrator | every wave | a slice edited files it doesn't own — allowed only for the outdated lines of an older test that no slice in the wave owns |
 | Smoke test | orchestrator | every wave | slices that work alone but break together |
 | Look check | orchestrator | every wave that changes what a user sees | pages off the plan's Look (colors or fonts it doesn't list), sideways scroll at phone width, unreadable text |
 | Wave fix | orchestrator + one engineer | every wave, when needed | a defect you'd see on the combined wave that no check fails on (wrong behavior, unreadable text), proved by a measurement first — fixed before the wave PR |

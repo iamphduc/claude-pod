@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.23 — 2026-12-26
+
+- **An outdated test no longer stops the run.** When a slice's own change makes an older test out of date, and no slice in the same wave owns that test file, the engineer updates the lines that expect the old behavior and names them in its report. Before, it reported `BLOCKED` and autopilot waited for you, once for one line in each of two tests. A test that fails for any other reason still stops the run.
+
 ## pod 0.26.22 — 2026-12-25
 
 - **Tests no longer grow with every edge case.** An edge gets a test only when a user would notice it go wrong, or it could lose data or break security, and it extends an existing test when one fits. What goes wrong decides, not how often: a page that shows something false, or an action that runs twice, always gets one. The engineer and the reviewer share this rule, so the review doesn't ask for the skipped tests back ([#206](https://github.com/iamphduc/claude-pod/issues/206)).
