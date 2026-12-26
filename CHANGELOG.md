@@ -2,6 +2,12 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.25 — 2026-12-26
+
+- **A `/pod:task` PR brings the files its docs link to.** When a doc it writes, such as a decision, links to a research report or a design draft that isn't in git yet, the engineer commits that file in the same PR. Before, the merged link could open nothing. Drafts that nothing links to stay out ([#195](https://github.com/iamphduc/claude-pod/issues/195)).
+- **The reviewer blocks a dead link:** a changed doc that links to a `pod-docs/` file missing from the PR.
+- **Your local branch updates after the merge.** Git refuses to pull a file you still have as an untracked copy. `/pod:task` now deletes a copy that is the same as the merged file, and never one that differs: it leaves that and tells you.
+
 ## pod 0.26.24 · pod-flow 0.7.2 — 2026-12-26
 
 - **A stopped autopilot run says so in the queue.** When autopilot hits a limit you set, or hands a wave PR back to you, it adds an entry to `pod-docs/handoff-queue.md` with the reason, the PR, and the command that resumes the run. Before, only the chat and a notification said it, so an app that reads pod's files showed nothing to do. Resuming the run resolves the entry ([#212](https://github.com/iamphduc/claude-pod/issues/212)).

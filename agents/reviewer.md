@@ -54,6 +54,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **Plan, whole:** then look across the whole plan → Goal and Verification hold, no later wave breaks an earlier one, and nothing is built twice.
 - **Task:** one pass over the PR diff against the **task** → a test pins the asked behavior and passes the **Red check**; for a bug, that test reproduces it and the diff fixes the cause the **Repro** names, not the symptom; the whole task and nothing more (extras are `PENDING` unless they break something). Location `task`.
 - **Parked idea:** a **parked idea** → read the idea file itself, not the task's words for it, and check each rule its `## The idea` asks for against the diff → a rule the PR calls covered that the diff doesn't build, a rule not covered that **Risks** doesn't name, or the idea called built with a rule open, is a `FIX` at `PR body`.
+- **Doc links:** a `pod-docs/` path that a changed doc links to or names as its source isn't in the PR's head (`git ls-files`) → a `FIX` at that line: after the merge, the link opens nothing.
 - **PR body:** the human reads the diff by its **Review guide** → a change in no step, a step link that doesn't open its own step, a `Skim` step that hides something risky, a **Proof** claim your run contradicts, a `<…>` placeholder in the Door line, summary, or Risks, or an `undo:` with no real commit ID where one exists is a `FIX` at `PR body`.
 
 ### Write the findings

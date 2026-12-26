@@ -72,4 +72,5 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **More changes:** the human asks for more after the hand-back → an engineer makes them as in the **Fix pass**, with no reviewer, and the hand-back says `Review: not run on the changes since <commit>`, so the human, who checks each change, isn't held up.
 - **Review on request:** the human asks for a review of those changes → run **Review** again.
 - **Not merged:** the human hasn't merged yet → end the turn again.
+- **Untracked copies:** the merged PR added files that the parent repo still has untracked (its engineer's **Linked docs**) → git refuses the fast-forward, even for the same content. Same content, line endings aside → delete that copy, then fast-forward; different → leave it and tell the human.
 - **Merged:** from the parent repo, remove the worktree and delete the branch with `git branch -d` → on failure, leave it and tell the human.
