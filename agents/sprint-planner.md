@@ -32,9 +32,9 @@ Draft the next `planned` sprint of `pod-docs/plans/<plan-slug>.md` as a sprint d
 
 ### Write the criteria
 
-- **Criteria are tests:** each `[test]` names a test file and test name in the slice's **Files owned** → tests check behavior, not wording. `[manual]` only for how it looks or feels, never for logic. No test runner yet → the first wave is one slice that sets one up.
+- **Criteria are tests:** each `[test]` names a test file and test name in the slice's **Files owned** → tests check behavior, not wording, and criteria about the same behavior share one test name. `[manual]` only for how it looks or feels, never for logic. No test runner yet → the first wave is one slice that sets one up.
 - **Distinct cases:** a check covers each case that can behave differently, once → a case that must behave the same as one already covered (an option that only follows another) adds nothing. A change to something shared is checked everywhere it is used.
-- **Edges:** each rule in a Scope or the Shared contract → say what happens at its edges (time, failure, repeats, the behavior it touches), each with a `[test]`.
+- **Edges:** each rule in a Scope or the Shared contract → say once, in that rule, what happens at its edges: time (an answer that arrives late or out of order), failure, repeats (a second press while the first runs), and the behavior it touches. An edge gets no `[test]` line of its own: it joins the rule's line, or the engineer tests it from the rule.
 
 ### Add the setup slices
 

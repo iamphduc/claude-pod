@@ -2,6 +2,13 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.22 — 2026-12-25
+
+- **Tests no longer grow with every edge case.** An edge gets a test only when a user would notice it go wrong, or it could lose data or break security, and it extends an existing test when one fits. What goes wrong decides, not how often: a page that shows something false, or an action that runs twice, always gets one. The engineer and the reviewer share this rule, so the review doesn't ask for the skipped tests back ([#206](https://github.com/iamphduc/claude-pod/issues/206)).
+- **The sprint doc says what happens at each edge, not a test for each.** Such as a late answer or a second press while the first runs: the planner writes it once, in the rule, and the engineer tests it from there.
+- **Engineers report how many tests they added, changed, and removed,** and name each edge they left without a test, with why.
+- **The reviewer points out tests that only repeat another one,** in a single note that never blocks.
+
 ## pod 0.26.21 · pod-flow 0.7.1 — 2026-12-24
 
 - **Engineers no longer rate their confidence.** The high, medium, or low rating told you little: of 77 ratings in real runs, 66 were medium, 11 high, and none low, the only level pod acted on. Now an engineer that wouldn't merge its own work reports `BLOCKED` with why. That stops the slice, and a slice built on Sonnet is retried once on your model, as `low` did. For the rest, each hand-back and the slice log show what an engineer didn't check, and a fake page or a faked call doesn't count as checked.

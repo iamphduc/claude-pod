@@ -40,7 +40,7 @@ Why pod checks work where it does, what each check covers, and what we chose not
 |---|---|---|---|
 | Test first | engineer | every slice | a success criterion not actually met — each has a test written before the code |
 | Static checks | engineer | every slice | broken tests, types, lint, build |
-| Edges first | engineer | every slice | a gap the spec left open in a rule — listed and tested before the code |
+| Edges first | engineer | every slice | a gap the spec left open in a rule — listed before the code, and tested when a user would notice it or it could lose data or break security |
 | Run it | engineer | every slice | the change doesn't work when used — the real command, request, or page in its own browser session; saved data read back after a reload |
 | Files owned | orchestrator | every wave | a slice edited files it doesn't own |
 | Smoke test | orchestrator | every wave | slices that work alone but break together |
@@ -94,7 +94,7 @@ A plan's final PR is easily thousands of lines. The fix, used by GitHub itself, 
 
 Findings are either:
 
-- **`FIX`** (blocking) — a real bug, a security hole, an unmet plan goal or success criterion, a failing check, or new behavior with no test. Wrong logic is always blocking, even in an app that only runs locally; "local only" excuses missing hardening like rate limits, not bugs.
+- **`FIX`** (blocking) — a real bug, a security hole, an unmet plan goal or success criterion, a failing check, or new behavior a user would notice (or that could lose data or break security) with no test. Wrong logic is always blocking, even in an app that only runs locally; "local only" excuses missing hardening like rate limits, not bugs.
 - **`PENDING`** (non-blocking) — duplication, simpler shapes, risks it couldn't confirm. Its label says first why it isn't a `FIX` — `no repro`, `product choice`, or `hardening` — then when it matters: `now` / `before hosting` / `someday`, as in `[PENDING · no repro · someday]`. A `no repro` ends with what it tried, a `hardening` with what it needs. These go to the handoff queue and are listed for you at hand-back; the next plan can pick them up.
 
 ## The fix pass
@@ -231,7 +231,7 @@ The third run built a room booking app — a UI plus server rules — from an em
 
 - **Planning stopped before anything was written.** The interview ended on "Is this right?"; the human then ran `/pod:autopilot` with no plan on disk, and the plan was later written with its Look left open, so autopilot halted before the first UI sprint. Now the summary and the look pick share one turn, the plan is written in the turn that answers it, the design draft opens itself, and the human picks the look.
 - **Two engineers shared one browser.** They switched each other's tabs, and both apps used the same `session` cookie, so their logins kicked each other out — about 5 minutes lost each. Now each engineer drives its own named browser session.
-- **The one blocking bug was an untested edge.** The contract said changing the day resets the pick; the code reset it only when the query changed, so after midnight the old pick carried onto the new day. The reviewer found two more edges nobody tested. Now engineers list what each rule leaves open before writing tests, and the hand-back says how each edge was handled.
+- **The one blocking bug was an untested edge.** The contract said changing the day resets the pick; the code reset it only when the query changed, so after midnight the old pick carried onto the new day. The reviewer found two more edges nobody tested. Now engineers list what each rule leaves open before writing tests, and the hand-back says how each edge was handled. A test for every edge made the suite only ever grow, so an edge now extends the rule's own test, and one whose result is harmless gets none ([#206](https://github.com/iamphduc/claude-pod/issues/206)).
 - **Concerns stayed in chat.** Engineer `PENDING`s from three slices never reached the queue — one sat in the orchestrator's own list, one was turned into a `NOTE`. Now every `PENDING` is queued, and a `NOTE` describing a bug a user would hit becomes a `PENDING`.
 - **Non-blocking review findings gave no reason.** None of the reviewer's 8 `PENDING`s said why it wasn't a `FIX`, and two were bugs a user could hit. It also copied old code over a tracked file to watch a test fail. Now each `PENDING` ends with its reason, a bug it can write repro steps for is a `FIX`, and old code is checked out in a separate worktree.
 - **A wave fix fixed nothing.** The orchestrator misread a screenshot and sent an engineer after an overlap that couldn't happen — 78k tokens, no code changed. Meanwhile a Look check passed a theme with two colors the Look doesn't list. Now a wave fix needs a measurement proving the defect first, and the Look check compares the colors the page actually uses with the Look.
