@@ -110,7 +110,7 @@ Run it in the session where pod did something wrong or missed your expectation, 
 /plugin install pod-flow@pod
 ```
 
-The tree opens beside the transcript when you start `/pod:autopilot` or `/pod:ship`. Its first group, **needs you**, lists the queue entries waiting on your answer: a `BLOCKED`, a decision, a product choice, or a one-way door. At the plan's hand-back, when the final PR waits for you to merge, the tree ends with that wait. To open it again, run `/pod-flow`. Other commands:
+The tree opens beside the transcript when you start `/pod:autopilot` or `/pod:ship`. Its first group, **needs you**, lists the queue entries waiting on your answer: a `BLOCKED`, a decision, a product choice, or a one-way door. At the plan's hand-back, when the final PR waits for you to merge, the tree ends with that wait. When autopilot stops mid-run, it ends with the reason and how to resume. To open it again, run `/pod-flow`. Other commands:
 
 - `/pod-flow preview`: open the tree on this project's docs without a run.
 - `/pod-flow text`: print the tree as a few lines, for a narrow terminal.

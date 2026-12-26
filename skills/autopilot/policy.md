@@ -19,7 +19,8 @@
 ## When the bar fails
 
 - A criterion fails, or the merge fails → `/pod:code`'s **Hand back for merge** for that PR, with the reason.
-- A safety bound is hit → end the turn and name the bound. The stop answers as `/pod:code`'s **Answer up front** says: the bound stands in for the merge verdict, and what's next is `/pod:autopilot <plan-slug>` to resume, with the count of pending queue entries.
+- A safety bound is hit → end the turn and name the bound. The stop answers as `/pod:code`'s **Answer up front** says: the bound stands in for the merge verdict, and what's next is `/pod:autopilot <plan-slug>` to resume, with the count of pending queue entries, this stop's own left out.
+- Either stop, before the turn ends → one queue entry `PENDING · orchestrator → human` whose body is `autopilot stopped: <reason, with the PR's URL if there is one>. Resume: /pod:autopilot <plan-slug>`, so an app or pod-flow can show that the run waits for the human. A pending `BLOCKED` or `/pod:code`'s **Door entry** already says why → no second entry. The run resumes → resolve it first: `**Resolution:** <date> — resumed`.
 
 ## Safety bounds
 
