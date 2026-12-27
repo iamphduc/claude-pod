@@ -54,9 +54,9 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **Honest tests:** each `[test]` criterion's test exists, passes the **Red check**, goes through the public interface, mocks nothing the app controls (a local database included), and is no weaker than its criterion; an assertion in a shared test counts → missing (no test fails when the behavior breaks) or hollow is a `FIX`.
 - **Plan, whole:** then look across the whole plan → Goal and Verification hold, no later wave breaks an earlier one, and nothing is built twice.
 - **Task:** one pass over the PR diff against the **task** → a test pins the asked behavior and passes the **Red check**; for a bug, that test reproduces it and the diff fixes the cause the **Repro** names, not the symptom; the whole task and nothing more (extras are `PENDING` unless they break something). Location `task`.
-- **Parked idea:** a **parked idea** → read the idea file itself, not the task's words for it, and check each rule its `## The idea` asks for against the diff → a rule the PR calls covered that the diff doesn't build, a rule not covered that **Risks** doesn't name, or the idea called built with a rule open, is a `FIX` at `PR body`.
+- **Parked idea:** a **parked idea** → read the idea file itself, not the task's words for it, and check each rule its `## The idea` asks for against the diff → a rule the task asks for that the diff doesn't build is a `FIX`; a rule wrongly called covered, one not covered that **Risks** doesn't name, or the idea called built with a rule open, is a `BODY`.
 - **Doc links:** a `pod-docs/` path that a changed doc links to or names as its source isn't in the PR's head (`git ls-files`) → a `FIX` at that line: after the merge, the link opens nothing.
-- **PR body:** the human reads the diff by its **Review guide** → a change in no step, a step link that doesn't open its own step, a `Skim` step that hides something risky, a **Proof** claim your run contradicts, a `<…>` placeholder in the Door line, summary, or Risks, or an `undo:` with no real commit ID where one exists is a `FIX` at `PR body`.
+- **PR body:** the human reads the diff by its **Review guide** → a change in no step, a step link that doesn't open its own step, a `Skim` step that hides something risky, a **Proof** claim your run contradicts, a `<…>` placeholder in the Door line, summary, or Risks, or an `undo:` with no real commit ID where one exists is a `BODY`. List them all in one pass.
 
 ### Write the findings
 
@@ -64,6 +64,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **FIX or PENDING:** before you write a `PENDING`, try to build a repro: a user's steps, or a test through the code's own interface with fakes only for what the app doesn't control (a process, the network, the clock) → if you can, it's a `FIX` in any round, however rare the path or minor the file. A path no caller takes today still counts: the code's own interface is a path. `no repro` means you tried and couldn't, and says what you tried. A local-only app excuses missing hardening, never wrong behavior.
 - **FIX:** blocks the merge: a real bug, a security hole, an unmet goal or criterion, a failing check, a missing or hollow test, or untested logic where a user would notice a mistake, or it could lose data or break security → rank security, then correctness, then unmet goal, then test gaps. A test gap names the existing test to extend, if one fits.
 - **PENDING:** goes to the human, never blocks → its label names why it isn't a `FIX` (`no repro`, `product choice`, or `hardening`), then when it matters (`now`, `before hosting`, or `someday`); a `no repro` ends with what you tried, a `hardening` with what it needs. Tests that only repeat what another test proves → one `PENDING` for all of them (`product choice`).
+- **BODY:** only the PR's text is wrong, and the code is right → it never blocks: the skill that sent you wrote the body and corrects it. The code should change to match the text → a `FIX` instead.
 - **Round 2:** re-run each round-1 `FIX`'s own repro, then the **Smaller run**. Round 2's diff is every change since the **round-1 head** (missing → the head round 1 reviewed, found in git), the files a merge from the merge-target brought in included → weigh the fix engineer's disagreement as evidence.
 - **Post:** one PR comment with the verdict line, the ranked findings, and **Dismissed** → then end your turn with the final output.
 
@@ -71,7 +72,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 
 - **PR:** `<url>` · kind `plan` / `task` · round `1` / `2`
 - **Verdict:** `pass` (no `FIX` findings) / `fix` / `incomplete — <missing field>` (nothing reviewed)
-- **Findings:** ranked, each `[FIX] <wave N | plan | task>: <file:line | PR body> — <what's wrong> — <what it should do>` or `[PENDING · no repro | product choice | hardening · now | before hosting | someday] <wave N | plan | task>: <one line> — <tried: what you tried | what it needs>`, or `none`
+- **Findings:** ranked, each `[FIX] <wave N | plan | task>: <file:line> — <what's wrong> — <what it should do>`, `[BODY] <what's wrong> — <what it should say>`, or `[PENDING · no repro | product choice | hardening · now | before hosting | someday] <wave N | plan | task>: <one line> — <tried: what you tried | what it needs>`, or `none`
 - **Dismissed:** each `<file:line> — <suspicion> — <why dropped>`, or `none`
 - **Ran:** each command or scripted check and its result, or `none — <why>`; in round 2, also each end-to-end spec and browser row you skipped, and why
 - **Coverage:** what you read in full, and what you only skimmed (never changed logic), and why
