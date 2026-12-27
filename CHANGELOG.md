@@ -2,6 +2,12 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.26.26 — 2026-12-26
+
+- **Wrong PR text no longer costs a fix pass.** When only the PR's description is wrong, such as a false test count or a commit missing from the review guide, the reviewer reports it as `BODY` and can still pass the PR. `/pod:task` and `/pod:code` correct the text themselves. Before, it blocked the merge and started an engineer and a second review: in 42 real reviews that ended in `fix`, about 8 had nothing else to fix. Nobody re-checks the corrected text.
+- **The reviewer works to a fast, proven goal, like the engineer.** It doesn't repeat a check that already gave the answer, reads the diff while a long command runs, and says what it skipped.
+- **One rule decides how much a review runs.** A words-only task, or a second review, runs only the tests the change could turn red. Shared code or config, or an unclear reach, still gets the full run.
+
 ## pod 0.26.25 — 2026-12-26
 
 - **A `/pod:task` PR brings the files its docs link to.** When a doc it writes, such as a decision, links to a research report or a design draft that isn't in git yet, the engineer commits that file in the same PR. Before, the merged link could open nothing. Drafts that nothing links to stay out ([#195](https://github.com/iamphduc/claude-pod/issues/195)).

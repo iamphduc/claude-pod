@@ -62,6 +62,9 @@ agents/reviewer.md|Sync <merge-target> into <plan-slug>
 agents/reviewer.md|before hosting
 agents/reviewer.md|someday
 agents/reviewer.md|product choice
+agents/reviewer.md|[BODY]
+skills/task/SKILL.md|`BODY`
+skills/code/SKILL.md|`BODY`
 agents/reviewer.md|- **PR:**
 agents/reviewer.md|- **Verdict:**
 agents/reviewer.md|- **Findings:**
