@@ -5,8 +5,8 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 ## pod 0.27.0 — 2026-12-28
 
 - **`/pod:code` is redesigned from its purpose, and a third shorter.** Its rules had grown one fix at a time. Now one rule covers every resume (do the first step that isn't done), one covers every problem (fix it, ask you, or write it down for the next agent), and one covers every stop (whether to merge, what it does, what's next). It works to a fast, proven goal, like the engineer and the reviewer.
-- **A plan's end resumes where it stopped.** Before, a run that stopped after the final review only pointed at the PR.
-- **A script claims the ports,** `skills/code/ports.js`, for `/pod:code` and `/pod:task`. It has tests, and it never takes a block when it can't tell whether another run still uses it.
+- **A plan's end resumes where it stopped.** Before, a run that stopped between the final review and the hand-back could skip the steps that were left.
+- **A script claims the ports,** `skills/code/ports.js`, for `/pod:code` and `/pod:task`. It has tests, and two runs that start together never get the same block.
 - **The known-issues index has one line format,** the same one that pod's split script writes.
 - **Shared costs have fewer rules.** pod still removes or fixes a cause that costs several agents time. It no longer limits this to one fix per wave, and one still open at plan end is listed with the other work to do next.
 - **pod no longer reminds you about an old `pod-docs/known-issues.md`,** or moves its entries one at a time. It still reads the file, and the command that splits it is in `pod-docs/README.md` of new projects: `node <pod>/skills/init/migrate-known-issues.js`.

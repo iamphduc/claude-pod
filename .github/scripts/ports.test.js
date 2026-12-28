@@ -6,7 +6,7 @@ const { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, 
 const { createServer } = require('node:net')
 const { tmpdir } = require('node:os')
 const { join } = require('node:path')
-const { claim, release } = require('../../skills/code/ports.js')
+const { claim, isBusy, release } = require('../../skills/code/ports.js')
 
 const git = (root, ...args) =>
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], { cwd: root, encoding: 'utf8', stdio: 'pipe' })
@@ -84,7 +84,7 @@ test('an old claim with no branch left, or no repo left, is dead', async t => {
 
 test('a new claim is live before its branch exists', async t => {
   const { options, hold } = setup(t)
-  hold(3000, 'just-started', 0)
+  hold(3000, 'just-started', 12)
   assert.equal(await claim('shop', options), 3100)
 })
 
@@ -104,15 +104,47 @@ test('release deletes only the owner\'s claim', async t => {
   assert.equal(existsSync(join(dir, '3100')), true)
 })
 
-test('a listening port makes its block busy', async t => {
-  const { options } = setup(t)
-  const server = createServer()
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
-  t.after(() => server.close())
-  const { port } = server.address()
-  const { isBusy } = require('../../skills/code/ports.js')
-  assert.equal(await isBusy(port - (port % 100)), true)
-  assert.ok(options)
+for (const host of ['127.0.0.1', '0.0.0.0']) {
+  test(`a server on ${host} makes its block busy`, async t => {
+    const server = createServer()
+    await new Promise(resolve => server.listen(0, host, resolve))
+    const { port } = server.address()
+    const base = port - (port % 100)
+    assert.equal(await isBusy(base), true)
+    await new Promise(resolve => server.close(resolve))
+  })
+}
+
+test('runs that claim at the same time never share a block, even a dead one', async t => {
+  const { options, hold } = setup(t)
+  hold(3000, 'done-plan', 48)
+  const slow = { ...options, isBusy: () => new Promise(resolve => setTimeout(resolve, 20, false)) }
+  const bases = await Promise.all(['a', 'b', 'c', 'd'].map(owner => claim(owner, slow)))
+  assert.deepEqual(bases.sort(), [3000, 3100, 3200, 3300])
+})
+
+test('a claim file still being written is live', async t => {
+  const { dir, options } = setup(t)
+  writeFileSync(join(dir, '3000'), '')
+  assert.equal(await claim('shop', options), 3100)
+})
+
+test('a worktree claims and releases for its parent repo', async t => {
+  const { root, options } = setup(t)
+  assert.equal(await claim('shop', options), 3000)
+  const tree = join(root, '.claude', 'worktrees', 'w1')
+  git(root, 'worktree', 'add', '-q', '-b', 'w1', tree)
+  assert.equal(await claim('shop', { ...options, root: tree }), 3000)
+  assert.deepEqual(release('shop', { ...options, root: tree }), [3000])
+})
+
+test('a lock left by a crashed run is cleared', async t => {
+  const { dir, options } = setup(t)
+  mkdirSync(join(dir, '.lock'))
+  const old = Date.now() / 1000 - 3600
+  utimesSync(join(dir, '.lock'), old, old)
+  assert.equal(await claim('shop', options), 3000)
+  assert.equal(existsSync(join(dir, '.lock')), false)
 })
 
 test('the command prints only the base', t => {
