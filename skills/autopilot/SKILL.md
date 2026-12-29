@@ -27,4 +27,4 @@ Run the whole plan without the human: the `/pod:code` wave loop (`${CLAUDE_PLUGI
 
 ### Plan complete
 
-- **The plan ends as in `/pod:code`:** run its **Plan complete** as written, steps 1–7, whatever the verdict or the CI status. Its close-out entry and step 7 hand-back are the end of the run; never merge the final PR.
+- **The plan ends as in `/pod:code`:** run its **Plan complete** as written, steps 1–7, whatever the verdict or the CI status, and end the turn with step 7's hand-back; never merge the final PR. The human merged it and the run resumes → step 8.

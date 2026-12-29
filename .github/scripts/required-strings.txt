@@ -107,14 +107,15 @@ skills/code/SKILL.md|review <pass | still failing>
 # pod-flow finds the final PR from the link in the close-out entry
 skills/code/SKILL.md|plan <plan-slug> complete — final PR <url>
 skills/code/SKILL.md|(wave <N>/<waves in the sprint>)
-skills/code/SKILL.md|Door: two-way
 skills/code/SKILL.md|<sprint-slug>-w<N>
 skills/code/SKILL.md|<plan-slug>-fix
 skills/code/SKILL.md|.claude/worktrees/
 skills/code/SKILL.md|## <date> — browser: <choice>
 skills/init/scaffold/pod-docs/config.md|merge-target:
 skills/code/SKILL.md|Port base:
-skills/code/SKILL.md|pod-ports
+skills/code/SKILL.md|skills/code/ports.js claim
+skills/task/SKILL.md|skills/code/ports.js claim
+skills/code/sprint-summary-template.md|## Sprint summary
 skills/code/SKILL.md|## Queue log
 skills/code/SKILL.md|final PR merged
 skills/code/SKILL.md|**Needs your decision**
