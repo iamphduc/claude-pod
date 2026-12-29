@@ -9,7 +9,7 @@ Every PR pod opens uses this body: `/pod:code` writes the wave, `Review fixes`, 
 <Links: the task · or plan `<plan-slug>` · sprint `<sprint-slug>` · wave <N>/<M> · or the plan's report>
 
 ## What changed
-- **<Area>:** <the behavior a user gets now, and why if it isn't plain>
+- **<Area>:** <what was wrong or missing, then what happens now>
 - …
 
 ## Risks
@@ -32,7 +32,7 @@ Every PR pod opens uses this body: `/pod:code` writes the wave, `Review fixes`, 
 
 **The human reads every slot.** Fill each slot in plain words. The filled text has no `<…>` placeholder: name the thing (`a tag named after each commit`) or give its real value. A placeholder reads as a template left unfilled. To make a body plainer, rewrite inside the same sections; never drop a section or a Proof part.
 
-**What changed:** one bullet per change a person notices, named by its area and told as behavior, never as a file list. A PR with one change has one bullet.
+**What changed:** answer "what does this PR do?" as you would in chat, to someone who hasn't seen the code or the plan. One bullet per change that person would notice: what was wrong or missing, then what happens now. Never a file list. Smaller details go in the **Review guide**.
 
 **Door line:** `Door: two-way` alone, with no undo or commit IDs, or one `Door: one-way — <what>, undo: <how>` per one-way change. `undo:` gives every step that undoes the change. Steps outside git, such as restoring a backup, stay in plain words. The step that removes the code names this PR's real commit IDs, with the check that shows they are the right ones: a slice merged with a merge commit → `git revert -m 1 <its merge commit ID>` (check: `git show <ID> --stat`); a fast-forwarded slice or a task → `git revert <its commit IDs>`. Say whether the revert applies clean on this PR's head. When the PR gets new commits, update the IDs. A part that can't exist yet (such as tags a later deploy creates) says so and names the command that lists it then.
 
