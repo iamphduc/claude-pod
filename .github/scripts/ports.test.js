@@ -13,7 +13,7 @@ const git = (root, ...args) =>
 
 /** A claims folder, and a repo with a local origin. No port counts as busy unless a test says so. */
 function setup(t) {
-  const top = realpathSync(mkdtempSync(join(tmpdir(), 'pod-ports-test-')))
+  const top = realpathSync.native(mkdtempSync(join(tmpdir(), 'pod-ports-test-')))
   t.after(() => rmSync(top, { recursive: true, force: true }))
   const root = join(top, 'my app')
   mkdirSync(root)
