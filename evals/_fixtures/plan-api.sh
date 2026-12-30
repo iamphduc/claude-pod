@@ -1,5 +1,5 @@
 # A small pod project with no UI, ready for a plan: a JSON API in Node.
-# Used by: plan-interview-rounds plan-overview.
+# Used by: idea-rule-asks idea-rule-recorded plan-follows-rule plan-interview-rounds plan-overview.
 set -e
 . "$(dirname "${BASH_SOURCE[0]}")/pod-project.sh"
 git init -q -b main
