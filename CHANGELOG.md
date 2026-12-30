@@ -4,7 +4,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.27.1 — 2026-12-29
 
-- **A PR's What changed list reads like a chat answer.** Each bullet says what was wrong or missing, then what happens now, for someone who hasn't seen the code or the plan. Smaller details go in the Review guide. Before, the bullets listed every detail and seldom said what was wrong, so you had to know the project to follow them ([#175](https://github.com/iamphduc/claude-pod/issues/175)).
+- **A PR's What changed list reads like a chat answer.** Each bullet says what was wrong or missing, then what happens now, for someone who hasn't seen the code or the plan. Changes that person wouldn't see, such as a test, and finer details go only in the Review guide. Before, the bullets listed every detail and seldom said what was wrong, so you had to know the project to follow them ([#175](https://github.com/iamphduc/claude-pod/issues/175)).
 
 ## pod 0.27.0 — 2026-12-29
 
