@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.27.1 — 2026-12-29
+
+- **A PR's What changed section is a Before and After table.** Each row is one change, with what was wrong or missing and what happens now, in plain words for someone who hasn't seen the code or the plan. Changes that person wouldn't see, such as a test, and finer details go only in the Review guide. Before, the bullets listed every detail and seldom said what was wrong, so you had to know the project to follow them ([#175](https://github.com/iamphduc/claude-pod/issues/175)).
+
 ## pod 0.27.0 — 2026-12-29
 
 - **`/pod:code` is redesigned from its purpose, and a third shorter.** Its rules had grown one fix at a time. Now one rule covers every resume (do the first step that isn't done), one covers every problem (fix it, ask you, or write it down for the next agent), and one covers every stop (whether to merge, what it does, what's next). It works to a fast, proven goal, like the engineer and the reviewer.
