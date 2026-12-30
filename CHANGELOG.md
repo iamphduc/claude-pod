@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.27.2 — 2026-12-30
+
+- **A rule inside a parked idea can apply to new work now.** When an idea holds a rule for all work of a kind, such as "every page has its own loading placeholder", `/pod:idea` asks whether new work must follow it from now on. Yes → the rule goes to `pod-docs/decisions.md`, which plans and sprints already follow, and the idea keeps only the work on what already exists. Before, the rule waited with the idea, so a plan about something else could add pages that broke it. Rules in ideas you already parked don't move by themselves ([#186](https://github.com/iamphduc/claude-pod/issues/186)).
+
 ## pod 0.27.1 — 2026-12-29
 
 - **A PR's What changed section is a Before and After table.** Each row is one change, with what was wrong or missing and what happens now, in plain words for someone who hasn't seen the code or the plan. Changes that person wouldn't see, such as a test, and finer details go only in the Review guide. Before, the bullets listed every detail and seldom said what was wrong, so you had to know the project to follow them ([#175](https://github.com/iamphduc/claude-pod/issues/175)).

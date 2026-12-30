@@ -92,6 +92,8 @@ Every pod PR, this one included, opens with a review guide: the steps in the ord
 
 Saves the idea to `pod-docs/ideas/<slug>.md`, with why it waits and what would make it worth building. Run it with no idea to list what's saved and open `pod-docs/ideas/index.html`, a board of every idea by status (parked, planned, built, dropped). pod updates the board whenever an idea changes. When you later start `/pod:research`, `/pod:plan`, `/pod:ship`, or `/pod:task` on something a saved idea touches, pod shows it and asks whether to build on it. At the end of `/pod:plan`, pod also offers to save what you left out of scope.
 
+An idea waits, but a rule for all new work, such as "every page has its own loading placeholder", can apply now. When an idea holds one, pod asks whether new work must follow it from now on. If you say yes, pod saves the rule in `pod-docs/decisions.md`, which plans and sprints follow.
+
 ### `/pod:teach [topic]`: learn a codebase
 
 Explains how a codebase works and why it's built that way, so you understand it before you change it. With no topic, it covers the whole system; with one, such as `/pod:teach billing`, it covers only that feature and where it touches the rest. pod reads the code (splitting a big area across a few read-only agents) and looks for the reasons in git history, PRs, and the docs. Every reason is labeled **known** (with its source), **inferred**, or **unknown**.

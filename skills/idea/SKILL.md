@@ -25,6 +25,8 @@ Park an idea in `pod-docs/ideas/<slug>.md` so it isn't lost, and so pod brings i
 - **No idea given:** `/pod:idea` alone → list the parked ideas (title, status, and trigger, one line each), open the **Ideas page** (write it first if it's missing), and stop.
 - **One idea, one file:** read every `pod-docs/ideas/*.md` first → one covers the same idea → show it and ask: add to it, or park a new one.
 - **Note it, don't interview:** write from what the human said and the conversation → ask once, in one message, only for what's missing and can't be guessed, usually why it waits and what would make it worth building. No answer → `not given`.
+- **Rules don't wait:** the idea, or an addition to one, holds a rule for all work of a kind (such as "every page has its own loading placeholder") → in that same message, ask whether new work must follow it from now on. No, or no answer → it stays in the idea only.
+- **Record the rule:** yes → add it to `pod-docs/decisions.md` (create it if missing), in the human's words with its full scope. The idea keeps the work to bring what already exists up to the rule, and links the entry.
 - **File:** `<slug>` is short kebab-case → the file has this shape.
 
   ```
@@ -54,4 +56,4 @@ Park an idea in `pod-docs/ideas/<slug>.md` so it isn't lost, and so pod brings i
 
 ## Hand back
 
-- **Parked:** the file's path, and one line on when pod brings it up again.
+- **Parked:** the file's path, one line on when pod brings it up again, and any rule that new work now follows.
