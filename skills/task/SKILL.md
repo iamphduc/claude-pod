@@ -35,7 +35,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **Model:** `--model` → the engineer runs on it. Else small work with a clear cause → `sonnet` when your model is above Sonnet; otherwise, or when unsure → no `model`, so it runs on your model.
 - **Engineer:** dispatch `pod:engineer` with the task and the **merge-target branch**, always → it sets itself up per its **Standalone** rules and keeps its worktree until the merge.
 - **Edges:** write the brief → it names the edges the human would check, as they apply: the longest text, an empty and a full list, both themes, each branch.
-- **Concerns:** the engineer reports `Concerns` → they go to `pod-docs/handoff-queue.md` (`from: engineer`, no `sprint:`).
+- **Concerns:** the engineer reports `Concerns` → they go to `pod-docs/handoff-queue.md` (`from: engineer`, no `sprint:`). A small and safe `PENDING` (a known cause, a fix of a few lines, nothing a user sees or can lose) isn't queued: the engineer fixes it in this PR, in its own commit, before the review.
 - **PR:** the engineer pushes its branch, never the PR → open the PR yourself, once, with the whole body per `${CLAUDE_PLUGIN_ROOT}/skills/code/pr-template.md`, from its report and commits, starting with its **Door** line.
 
 ### Review
