@@ -2,9 +2,13 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
-## pod 0.29.0 — 2026-12-30
+## pod 0.29.0 — 2026-12-31
 
 - **Agents fix small, safe problems themselves.** When an engineer runs into a problem with a known cause and a fix of a few lines that changes nothing a user sees or can lose, such as a flaky test with a missing wait, it fixes it in the same PR, in its own commit. The reviewer sends one it finds in its first review back to an engineer. Risky, big, or unclear problems still come to you. Before, pod asked you about each one, and you had to start another run for a fix of a few lines. The cost: a PR whose only finding is a small one now gets a fix pass and a re-check ([#223](https://github.com/iamphduc/claude-pod/issues/223)).
+
+## pod 0.28.1 — 2026-12-31
+
+- **`/pod:task` checks CI before it says that you can merge.** The merge verdict now counts the PR's CI on its last commit, so a failing or unfinished check shows in the answer. Before, nothing told pod to look: in a test with a failing Windows check, it answered "Confident to merge? Yes" ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
 
 ## pod 0.28.0 — 2026-12-30
 
