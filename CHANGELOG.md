@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.28.1 — 2026-12-31
+
+- **`/pod:task` checks CI before it says that you can merge.** The merge verdict now counts the PR's CI on its last commit, so a failing or unfinished check shows in the answer. Before, nothing told pod to look: in a test with a failing Windows check, it answered "Confident to merge? Yes" ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
+
 ## pod 0.28.0 — 2026-12-30
 
 - **A failing review gets a second fix pass.** In test runs, the reviewer often found, after the first fix pass, a small new bug that the fix itself had added, and the PR came back to you as `Review still failing`. Now `/pod:code`, `/pod:autopilot`, and `/pod:task` fix it once more and check again. After the second pass the PR comes back to you whatever the verdict, so it can't loop. A review that passes sooner costs no extra time.
