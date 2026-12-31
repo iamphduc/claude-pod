@@ -40,14 +40,15 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 
 ### Review
 
-- **Sync:** before each reviewer dispatch and after each **Queue commit**, fetch and merge `origin/<merge-target>` into the task branch (a merge commit, never a rebase), push, note the head before round 1 as round 2's **round-1 head**, and check that `gh pr view <PR> --json mergeable` isn't `CONFLICTING` → the reviewer tests what will merge, and a conflict shows before the hand-back.
+- **Sync:** before each reviewer dispatch and after each **Queue commit**, fetch and merge `origin/<merge-target>` into the task branch (a merge commit, never a rebase), push, note the head before round 1 as the re-checks' **round-1 head**, and check that `gh pr view <PR> --json mergeable` isn't `CONFLICTING` → the reviewer tests what will merge, and a conflict shows before the hand-back.
 - **Skip:** `--no-review` → no reviewer; hand back.
 - **Dispatch:** the full PR body is written, since the reviewer checks it → dispatch `pod:reviewer` (on `--model`, else no `model`) with `kind: task` and every field of its **Required dispatch context** (`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`), as field lines `- **<field>:** <value>`, one line per field, with a long item (the task, the Repro) in an indented block under its label.
-- **Incomplete:** `incomplete` → dispatch again with what it names; that isn't the fix pass.
+- **Incomplete:** `incomplete` → dispatch again with what it names; that isn't a fix pass.
 - **Pending:** the reviewer reports `PENDING`s → they go to the queue (`from: reviewer`, `to: human`), each body opening with the reviewer's label as `<when> (<why>):`, such as `someday (no repro):`.
-- **PR text:** the reviewer reports `BODY` findings, on a `pass` too → correct the PR body yourself, from the diff and the commits, before the hand-back. They never go to the engineer and never start a fix pass or a round 2. The verdict stays in the reviewer's PR comment, never in the body.
-- **Fix pass:** `fix` → one fix pass: an engineer on the build's model in the same worktree and branch (the build engineer if it can still take a message, else a new one), with the task, its **merge-target branch**, its ports and browser, the PR URL, and **review findings** = the `FIX` lines.
-- **Round 2:** the fix pass is done → write the PR body again from its report, with its **Door** line and the fix commits (a one-way `undo:` also names them); then the reviewer again with `round: 2`, **round-1 head** (the branch head that round 1 reviewed), its round-1 findings, and the engineer's summary. Hand back, whatever the verdict.
+- **PR text:** the reviewer reports `BODY` findings, on a `pass` too → correct the PR body yourself, from the diff and the commits, before the hand-back. They never go to the engineer and never start a fix pass or a re-check. The verdict stays in the reviewer's PR comment, never in the body.
+- **Fix pass:** `fix` → a fix pass, at most two in all: an engineer on the build's model in the same worktree and branch (the build engineer if it can still take a message, else a new one), with the task, its **merge-target branch**, its ports and browser, the PR URL, and **review findings** = the `FIX` lines.
+- **Body after a fix:** a fix pass is done → write the PR body again from its report, with its **Door** line and the fix commits (a one-way `undo:` also names them), then run a **Re-check**.
+- **Re-check:** the reviewer again, with `round: 2`, or `3` after the second fix pass, **round-1 head** (the branch head that round 1 reviewed), its findings so far, and each engineer's summary. `fix` → the second fix pass. After the second re-check, hand back, whatever the verdict.
 
 ### Settle the queue
 
