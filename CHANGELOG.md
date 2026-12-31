@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.27.3 — 2026-12-31
+
+- **`/pod:task` checks CI before it says that you can merge.** The merge verdict now counts the PR's CI on its last commit, so a failing or unfinished check shows in the answer. Before, nothing told pod to look: in a test with a failing Windows check, it answered "Confident to merge? Yes" ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
+
 ## pod 0.27.2 — 2026-12-30
 
 - **A rule inside a parked idea can apply to new work now.** When an idea holds a rule for all work of a kind, such as "every page has its own loading placeholder", `/pod:idea` asks whether new work must follow it from now on. Yes → the rule goes to `pod-docs/decisions.md`, which plans and sprints already follow, and the idea keeps only the work on what already exists. Before, the rule waited with the idea, so a plan about something else could add pages that broke it. Rules in ideas you already parked don't move by themselves ([#186](https://github.com/iamphduc/claude-pod/issues/186)).
