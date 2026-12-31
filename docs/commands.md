@@ -49,7 +49,7 @@ Writes `pod-docs/sprints/<slug>.md` with slices grouped into waves. **Read it be
 
 ### `/pod:code [slug]`: build, one wave at a time
 
-For each wave, pod starts one engineer per slice, combines their work into one PR, starts the app to check it, and checks the look at desktop and phone sizes. Then it **stops for you to merge**. Reply `continue` for the next wave. When the plan is done, it opens the final PR to `main`. The **reviewer** checks it and fixes any blocking issues once. The **reporter** then writes an HTML report (`pod-docs/reports/<slug>.html`) and opens it: where to look first, key features with screenshots, the proof for each criterion, risks and how to undo them, how the parts fit together as built, and the key decisions. It also writes `pod-docs/feature-details/<feature>.md` for each feature the plan added or changed: how it works, why it's built that way, and what to watch out for. Later agents read these before they change a feature. Any question you didn't answer along the way is saved in `pod-docs/decisions.md` as an *agent default*, so you can change it later.
+For each wave, pod starts one engineer per slice, combines their work into one PR, starts the app to check it, and checks the look at desktop and phone sizes. Then it **stops for you to merge**. Reply `continue` for the next wave. When the plan is done, it opens the final PR to `main`. The **reviewer** checks it and fixes any blocking issues once. The **reporter** then writes an HTML report (`pod-docs/reports/<slug>.html`) and opens it: what shipped, each change with its before and after screenshots, the key decisions, what's left, and what happened step by step. Under the title are the PR, the review result, and the time and tokens it took. **What's left** lists the problems and choices in plain words, each with pod's recommendation: reply `ok` to follow them all. It takes about three minutes to read; the proof and the full risks are in the PR. It also writes `pod-docs/feature-details/<feature>.md` for each feature the plan added or changed: how it works, why it's built that way, and what to watch out for. Later agents read these before they change a feature. Any question you didn't answer along the way is saved in `pod-docs/decisions.md` as an *agent default*, so you can change it later.
 
 Each time pod stops for you, it first answers three questions: is it confident you can merge, and why; what the PR does, with one example; and what comes next, with the number of open queue entries.
 
@@ -80,6 +80,8 @@ Run one plan per session: after a plan completes, run `/clear` before the next `
 One engineer builds the change test-first, the reviewer checks it, and you merge the PR. A small, safe problem that they run into, such as a flaky test with a known cause, is fixed in the same PR, in its own commit. Ask for more changes before you merge, and an engineer makes them on the same PR, with no new review unless you ask for one. It branches off `main`, never off a plan branch. pod runs on your own model, as set with `/model`, and never on a stronger one: small, contained fixes run on Sonnet when your model is above it, the rest on your model. On Fable, pod runs on Fable too, at about twice the cost of Opus: switch to Opus with `/model` before a long run to save.
 
 The hand-back first answers three questions: is pod confident you can merge, and why, the PR's CI included; what the PR does, with one example; and what comes next. It then lists the open queue entries that need your answer, each with pod's recommendation. Reply `ok` to settle them all, or answer them one by one. An entry you don't answer stays open, and pod asks again at the next task.
+
+After you merge a task that went back and forth (you asked for changes, or the review needed a second fix pass), pod offers a report. Say yes, and the **reporter** writes `pod-docs/reports/task-<slug>.html` in the background, in the same short form as a plan's: before and after screenshots, each review round, what you asked for and picked, and what no reviewer checked. For any other task, ask for one. Keep the session open until it's done, or resume the session later and ask then.
 
 Every pod PR, this one included, opens with a review guide: the steps in the order they were built, each linked to its own diff and marked `Read` or `Skim`. The proof (tests, checks, browser rows) is folded below it. See [PR bodies](design.md#pr-bodies).
 
@@ -142,7 +144,7 @@ When it's missing or doesn't respond, pod offers to install it or to use [chrome
 | **sprint-planner** | Splits the next part of the plan into slices and waves |
 | **engineer** | Builds one slice in its own copy of the repo, test-first, then checks it in the browser |
 | **reviewer** | Reviews the final plan PR and every `/pod:task` PR. Never edits code |
-| **reporter** | Writes the HTML report of a finished plan, and the feature details of what it built |
+| **reporter** | Writes the HTML report of a finished plan and the feature details of what it built, or the report of a merged task when you want one |
 
 ## What pod keeps in your repo
 
@@ -154,7 +156,7 @@ pod-docs/
 ├── ideas/                  ideas saved for later (/pod:idea); open index.html
 ├── research/               web research reports; open each .html
 ├── design-drafts/          look options and plan overviews to check
-├── reports/                plan reports
+├── reports/                plan and task reports
 ├── teach/                  explanations of your code (/pod:teach)
 │
 │  Shared: you and the agents both read and write these

@@ -2,6 +2,12 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.30.0 — 2026-12-31
+
+- **A merged task can get a report.** After you merge a `/pod:task` that you asked to change, or that needed a second fix pass, pod offers one. Say yes, and the reporter writes `pod-docs/reports/task-<slug>.html` in the background, with before and after screenshots, each review round, what you asked for and picked, and the commits no reviewer checked. You can ask for one on any task. Before, that story was spread over the PR, its comments, and the chat, and the screenshots were lost with the session. A task without a report takes no longer than before ([#180](https://github.com/iamphduc/claude-pod/issues/180)).
+- **Every report is much shorter, a plan's too.** The page now has the goal and four parts: **What shipped**, each change with its before and after screenshots, **Key decisions**, **What's left**, and **What happened**. Under the title are the PR, the review result, the date, the wall time, and the agents' tokens (their context size, not billed tokens). Gone are the number tiles, the features, proof, and risks tables, the code diagram, and the table of contents. The PR has the proof and risks, and the feature details how the code works. This applies to `/pod:code`, `/pod:autopilot`, and `/pod:task`.
+- **The report tells you what to decide, not what code to read.** **What's left** takes in **Look here first**. It lists at most five problems and choices in plain words, with no file names or commits, each with what pod recommends: fix now, later, accept, or let pod check it. Reply `ok` in the chat to follow them all, or name the ones you want. When nothing is left, it says so.
+
 ## pod 0.29.0 — 2026-12-31
 
 - **Agents fix small, safe problems themselves.** When an engineer runs into a problem with a known cause and a fix of a few lines that changes nothing a user sees or can lose, such as a flaky test with a missing wait, it fixes it in the same PR, in its own commit. The reviewer sends one it finds in its first review back to an engineer. Risky, big, or unclear problems still come to you. Before, pod asked you about each one, and you had to start another run for a fix of a few lines. The cost: a PR whose only finding is a small one now gets a fix pass and a re-check ([#223](https://github.com/iamphduc/claude-pod/issues/223)).

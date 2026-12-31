@@ -75,3 +75,9 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **Not merged:** the human hasn't merged yet → end the turn again.
 - **Untracked copies:** the merged PR added files that the parent repo still has untracked (its engineer's **Linked docs**) → git refuses the fast-forward, even for the same content. Same content, line endings aside → delete that copy, then fast-forward; different → leave it and tell the human.
 - **Merged:** from the parent repo, remove the worktree and delete the branch with `git branch -d` → on failure, leave it and tell the human.
+
+### Report
+
+- **Offer:** the merged task had **More changes** or a second fix pass → its story is spread over the PR, its comments, and this chat, so the reply after the merge offers a report. Any other task → no offer, but the human can ask for one.
+- **Write:** only on the human's yes → claim the ports again, copy `${CLAUDE_PLUGIN_ROOT}/skills/code/report-page.html` to `pod-docs/reports/task-<slug>.html` in the parent repo, and dispatch `pod:reporter` in the background with `kind: task`, that copy as its page template, dev ports B+40/B+41, and the **story** and tokens, which only this chat has.
+- **Done:** the report is written → release the ports, give its path, say that it isn't committed, and list its **What's left** items with their numbers. The human's `ok` settles each as recommended, a fix or a check as in **Answer**.
