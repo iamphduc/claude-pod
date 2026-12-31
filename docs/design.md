@@ -7,7 +7,7 @@ Why pod checks work where it does, what each check covers, and what we chose not
 - **Each wave: automated gates, no reviewer.** Engineers test their own slice and check it in the browser; the orchestrator checks file ownership and runs the smoke test on the combined wave before opening its PR. Anything wrong it can see there gets fixed there, by one wave-fix engineer, not deferred. Then it merges (you, or autopilot).
 - **Nothing hangs quietly.** The orchestrator checks on its background agents every 15 minutes and restarts one that has stopped making progress.
 - **End of plan: one reviewer, reading in pieces and running the checks.** Before the final plan PR goes to `main`, `pod:reviewer` runs the tests and the smoke recipe's scripted checks, reviews each wave's diff on its own, then the plan as a whole, keeps only findings it can pin to a line, and posts them on the PR.
-- **One fix pass, then merge.** An engineer fixes the blocking findings on one branch; the reviewer checks those fixes once; the PR comes back to you. No loops.
+- **At most two fix passes, then merge.** An engineer fixes the blocking findings; the reviewer checks the fixes. Still failing → one more pass and check, then the PR comes back to you either way. No loops.
 - **Keep plans small.** A few sprints each, so the end-of-plan review stays readable and late fixes stay cheap.
 - **The plan branch keeps up with `main`.** At the start of each sprint, anything new on `main` is merged into the plan branch and smoke-tested, so conflicts show up small and early.
 - **CI is optional, and a real gate when it's there.** With CI, autopilot needs every check to pass and won't treat "no checks" as a pass; `/pod:init` adds a minimal workflow when you ask for it, and pod never asks you to add one.
@@ -30,7 +30,7 @@ Why pod checks work where it does, what each check covers, and what we chose not
           ┌───────── end of plan ─────────────────────────────────────┐
           │ final PR: plan branch → main                               │
           │ pod:reviewer: per-wave pass → whole-plan pass → filter     │
-          │   pass → merge          fix → one fix pass → re-check      │
+          │   pass → merge          fix → fix pass → re-check, max 2×  │
           └────────────────────────────────────────────────────────────┘
 ```
 
@@ -100,13 +100,14 @@ Findings are one of:
 
 ## The fix pass
 
-One review pass, one fix pass, then merge — no endless loops ([Tembo](https://www.tembo.io/blog/claude-code-multi-agent-orchestration)).
+One review, at most two fix passes, then merge — no endless loops ([Tembo](https://www.tembo.io/blog/claude-code-multi-agent-orchestration)). It was one pass until 0.28. But in five test runs of a plan's end, every re-check still failed, and in four of them the fix itself had added a bug. Those bugs were real, so letting them through was no answer, and each would have cost the human a `/pod:task`. The second pass is for them. No run has shown yet how often it is enough.
 
 1. The orchestrator cuts `<plan-slug>-fix` off the plan branch in its own worktree.
 2. One `pod:engineer` fixes **exactly** the `FIX` findings, runs its usual checks, and pushes. A finding it thinks is wrong, it leaves and explains.
 3. The orchestrator opens a PR from `<plan-slug>-fix` into the plan branch and merges it; the final PR updates in place.
-4. The reviewer re-checks **only those fixes** (round 2), from the head round 1 reviewed, which the orchestrator passes as **round-1 head**: each finding's repro, then the fast checks and suites in full, and only the end-to-end specs that reach a file changed since round 1, by the fix or by a merge from the merge-target. Round 1 already ran the rest on the same code, and end-to-end specs are the slow part. A fix in shared code or config, or a spec whose reach is unclear, still gets every spec; a fix that changes nothing but words gets only the tests the words touch ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
-5. Pass → you merge the final PR. Still failing → it comes to you marked `review still failing` (autopilot stops there too). You decide: fix by hand, merge as is, or re-plan.
+4. The reviewer re-checks **only those fixes** (round 2, or 3 after a second pass), from the head round 1 reviewed, which the orchestrator passes as **round-1 head**: each finding's repro, then the fast checks and suites in full, and only the end-to-end specs that reach a file changed since round 1, by the fix or by a merge from the merge-target. Round 1 already ran the rest on the same code, and end-to-end specs are the slow part. A fix in shared code or config, or a spec whose reach is unclear, still gets every spec; a fix that changes nothing but words gets only the tests the words touch ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
+5. Still failing after the first pass → steps 1–4 once more, with the new findings.
+6. Pass → you merge the final PR. Still failing → it comes to you marked `review still failing` (autopilot stops there too). You decide: fix by hand, merge as is, or re-plan.
 
 ## Reviewing `/pod:task` PRs
 
@@ -115,8 +116,8 @@ A `/pod:task` change skips the whole plan machinery — no sprint doc, no smoke 
 - **One pass, no pieces.** A task is one small diff, so there's no per-wave or whole-plan pass. The reviewer checks it against the **task** as you gave it: done, not overdone, no bugs, no security holes, a test for the new or fixed behavior.
 - **Fewer tests for words, never no review.** When the diff changes only words people read, the reviewer runs just the tests those words reach. The diff decides this, not the PR's claim or its size ([#189](https://github.com/iamphduc/claude-pod/issues/189)).
 - **Reproduce first, fix the cause.** For a bug, the engineer reproduces it on the path the user hit before touching code, names the cause, and re-runs the same steps after the fix; the reviewer checks the diff fixes that cause, not just the symptom. A fix for the symptom passes its test and the bug comes back by another path ([pstack's Bug fix playbook](https://flaviocopes.com/pstack) makes the same demand).
-- **Same fix pass.** Blocking findings go to an engineer on the build's model in the retained worktree and branch, so `--model=sonnet` keeps the whole task on Sonnet; the PR updates in place; the reviewer re-checks just those fixes once.
-- **Then it's yours.** The PR comes back with the verdict — `Review still failing` if the fix pass didn't clear it — and you merge.
+- **Same fix passes.** Blocking findings go to an engineer on the build's model in the retained worktree and branch, so `--model=sonnet` keeps the whole task on Sonnet; the PR updates in place; the reviewer re-checks just those fixes. At most two passes, as for a plan.
+- **Then it's yours.** The PR comes back with the verdict — `Review still failing` if two fix passes didn't clear it — and you merge.
 - **Entries get settled as you go.** A project that works mostly through tasks never reaches a plan's queue tidy-up, so its queue only grew. Each task settles the entries it touched and recommends what to do with new ones. The recommendation sits in the entry itself, because a question asked only in chat was lost at the next merge ([#188](https://github.com/iamphduc/claude-pod/issues/188)).
 - **Your later changes aren't reviewed again.** Changes you ask for after the hand-back go to an engineer, with no new review unless you ask for one: you are checking each change yourself ([#120](https://github.com/iamphduc/claude-pod/issues/120)).
 - **Skip it on purpose: `/pod:task --no-review <task>`.** For a typo or a one-line config value, a review costs more than it's worth, and you look at every task PR before merging anyway. The skip is a flag you choose, never automatic by diff size: small isn't the same as safe — a one-line auth change is tiny and dangerous.

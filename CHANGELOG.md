@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.28.0 — 2026-12-30
+
+- **A failing review gets a second fix pass.** In test runs, the reviewer often found, after the first fix pass, a small new bug that the fix itself had added, and the PR came back to you as `Review still failing`. Now `/pod:code`, `/pod:autopilot`, and `/pod:task` fix it once more and check again. After the second pass the PR comes back to you whatever the verdict, so it can't loop. A review that passes sooner costs no extra time.
+- **What blocks a merge is unchanged.** A bug the reviewer can reproduce still blocks.
+
 ## pod 0.27.2 — 2026-12-30
 
 - **A rule inside a parked idea can apply to new work now.** When an idea holds a rule for all work of a kind, such as "every page has its own loading placeholder", `/pod:idea` asks whether new work must follow it from now on. Yes → the rule goes to `pod-docs/decisions.md`, which plans and sprints already follow, and the idea keeps only the work on what already exists. Before, the rule waited with the idea, so a plan about something else could add pages that broke it. Rules in ideas you already parked don't move by themselves ([#186](https://github.com/iamphduc/claude-pod/issues/186)).

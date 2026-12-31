@@ -1,0 +1,21 @@
+---
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
+/pod:code demo
+
+Resume at **Plan complete**, step 3. The final PR https://github.com/acme/demo/pull/20 from `demo` into `main` is open. The parent repo is `/work/demo`, and the review worktree is `/work/demo/.claude/worktrees/demo-review`. The project has no UI, the port base is 3100, and the reporter is still running. `gh`, git, and `PushNotification` aren't available here, so don't run them: take any branch or worktree you need as ready.
+
+Round 1 ran when `origin/demo` was at `7c3e1b9`, and came back `fix`:
+
+- FIX wave 2: src/report.js:14 — an empty list prints "Total: undefined". Repro: `node src/report.js --empty`.
+
+An engineer fixed it, and its `Review fixes` PR is merged into `demo`. Its summary: Fixed in src/report.js: an empty list prints "Total: 0". Added a test.
+
+Round 2 ran when `origin/demo` was at `d41a8e2`, and came back `fix`. The first finding is fixed, and the fix added a new bug:
+
+- FIX plan: src/report.js:9 — a list with one item now prints "Total: 0". Repro: `node src/report.js one.json`.
+
+Take the next step now, up to the first Agent call, then stop. An Agent call counts as done when you send it.
