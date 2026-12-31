@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: task-small-pending-fixed
+tags: [task, dispatch]
+context:
+  scaffold_script: setup.sh
