@@ -4,8 +4,9 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 ## pod 0.32.0 — 2027-01-01
 
-- **Agents fix small bugs that users see, too.** Before, pod asked you about every bug whose fix changes what users see, even an obvious one such as text cut off on a phone. Now an engineer fixes it in the same PR, in its own commit, when the cause is known and the fix is a few lines, easy to undo, and can't lose data or weaken security. The hand-back names every extra fix, in the server, the page, or a test, so you can object before you merge. Risky and big problems still come to you. This applies to `/pod:task`, `/pod:code`, and `/pod:autopilot`. The cost: a PR can hold a small visible fix that you didn't ask for.
-- **A big or risky bug that is older than the PR doesn't hold up the merge.** `/pod:task` lists it, and a fix you agree to becomes a text to paste for its own task.
+- **Agents fix small bugs that users see, too.** Before, pod asked you about every bug whose fix changes what users see, even an obvious one such as text cut off on a phone. Now an engineer fixes it in the same PR, in its own commit, when the cause is known and the fix is a few lines, easy to undo, and can't lose data, weaken security, or change what people pay or are sent. The hand-back names every extra fix, whoever found it, in the server, the page, or a test, so you can object before you merge. Risky and big problems still come to you. This applies to `/pod:task`, `/pod:code`, and `/pod:autopilot`. The cost: a PR can hold a small visible fix that you didn't ask for.
+- **A big or risky bug that is older than the PR doesn't hold up the merge.** The reviewer sends it to you, never straight to an engineer. `/pod:task` lists it, and a fix you agree to becomes a text to paste for its own task.
+- **Two engineers who fix the same bug in one wave no longer stop the run.** When only those extra fixes conflict, `/pod:code` keeps one and goes on.
 
 ## pod 0.31.0 — 2026-12-31
 

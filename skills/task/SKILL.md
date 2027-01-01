@@ -35,7 +35,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **Model:** `--model` → the engineer runs on it. Else small work with a clear cause → `sonnet` when your model is above Sonnet; otherwise, or when unsure → no `model`, so it runs on your model.
 - **Engineer:** dispatch `pod:engineer` with the task and the **merge-target branch**, always → it sets itself up per its **Standalone** rules and keeps its worktree until the merge.
 - **Edges:** write the brief → it names the edges the human would check, as they apply: the longest text, an empty and a full list, both themes, each branch.
-- **Concerns:** the engineer reports `Concerns` → they go to `pod-docs/handoff-queue.md` (`from: engineer`, no `sprint:`). A small and safe `PENDING` (a known cause, and a fix of a few lines, easy to undo, that can't lose data or weaken security, seen by users or not) isn't queued: the engineer fixes it in this PR, in its own commit, before the review.
+- **Concerns:** the engineer reports `Concerns` → they go to `pod-docs/handoff-queue.md` (`from: engineer`, no `sprint:`). A small and safe `PENDING` (a known cause, and a fix of a few lines, easy to undo, that can't lose data, weaken security, or change what people pay or are sent, seen by users or not) isn't queued: the engineer fixes it in this PR, in its own commit, before the review.
 - **PR:** the engineer pushes its branch, never the PR → open the PR yourself, once, with the whole body per `${CLAUDE_PLUGIN_ROOT}/skills/code/pr-template.md`, from its report and commits, starting with its **Door** line.
 
 ### Review
@@ -62,7 +62,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 
 - **Why:** after a hand-back, the human most often asks whether to merge, what the PR does, and what's next → each hand-back answers all three first, a line or two each, as results in plain words, not a fixed format.
 - **Merge verdict:** confident to merge, yes or no, and why: the checks run, the PR's CI on its last commit, the review verdict, and each open doubt → `Review still failing` is a no that names its findings; `--no-review` says no review backs it; commits made since the last review are a doubt, named by ID.
-- **Plain summary:** what the PR does, with one concrete example, a user action and what happens now → never a file list. Then one line for each `Extra fix:`, in the server, the page, or a test, so the human can object before the merge.
+- **Plain summary:** what the PR does, with one concrete example, a user action and what happens now → never a file list. Then one line for each fix outside the task, whoever found it (an `Extra fix:`, a concern, or a review finding), in the server, the page, or a test, so the human can object before the merge.
 - **What's next:** the next item, and how many pending queue entries remain → `none left` when the queue is empty.
 
 ### Hand back
