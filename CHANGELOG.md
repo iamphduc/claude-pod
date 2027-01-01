@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.32.0 — 2027-01-01
+
+- **Agents fix small bugs that users see, too.** Before, pod asked you about every bug whose fix changes what users see, even an obvious one such as text cut off on a phone. Now an engineer fixes it in the same PR, in its own commit, when the cause is known and the fix is a few lines, easy to undo, and can't lose data or weaken security. The hand-back names every extra fix, in the server, the page, or a test, so you can object before you merge. Risky and big problems still come to you. This applies to `/pod:task`, `/pod:code`, and `/pod:autopilot`. The cost: a PR can hold a small visible fix that you didn't ask for.
+- **A big or risky bug that is older than the PR doesn't hold up the merge.** `/pod:task` lists it, and a fix you agree to becomes a text to paste for its own task.
+
 ## pod 0.31.0 — 2026-12-31
 
 - **`/pod:task` settles everything before you merge.** After a merge, pod asked you to accept choices that were in the PR you had just merged, and your answer became an uncommitted edit in your repo. Now your merge accepts the PR's small choices: the hand-back names each one next to the merge verdict, and the PR already records it. A risky or big choice is asked before the merge, and the PR isn't ready until you answer. An earlier task's entry still needs your words: a merge never accepts it ([#225](https://github.com/iamphduc/claude-pod/issues/225)).

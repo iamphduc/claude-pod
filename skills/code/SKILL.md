@@ -54,8 +54,8 @@ You are the orchestrator: you take a plan to one reviewed PR that the human can 
 
 - **One outcome each:** before the next dispatch, every problem an agent or a check reported has one: **fix it**, **ask the human**, or **write it down** → none stays only in this conversation, and "run it again" is not an outcome. A plain `NOTE` or `SOLVED` is no problem: it goes in the PR's Proof.
 - **Fix it:** a cause that cost an agent time and can hit another (**Time lost**) → remove it from the setup, or send one engineer to fix the cause as an extra slice of the next wave whose files it doesn't overlap, with its own row. No such wave → a `PENDING`.
-- **Fix the cause:** a retry or a longer timeout hides it, so neither is a fix → a fix that would change what users see is a `PENDING` instead.
-- **Ask the human:** a `BLOCKED` or `PENDING`, a `NOTE` that changes what users see or leaves out part of the plan's Scope, or a slice that touched another slice's file → a queue entry; a `PENDING` never stops the wave: go on with the value in use.
+- **Fix the cause:** a retry or a longer timeout hides it, so neither is a fix → a fix that is big, hard to undo, or could lose data or weaken security is a `PENDING` instead.
+- **Ask the human:** a `BLOCKED` or `PENDING`, a `NOTE` that changes what users see (an `Extra fix:` aside) or leaves out part of the plan's Scope, or a slice that touched another slice's file → a queue entry; a `PENDING` never stops the wave: go on with the value in use.
 - **Look question:** give it a self-contained design draft in `pod-docs/design-drafts/`, as-built next to each option.
 - **Write it down:** a tool or machine limit the next engineer will hit → `pod-docs/known-issues/<slug>.md`, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`), never over an existing file.
 - **Known-issues index:** `pod-docs/known-issues/index.md` lists every other file in the folder, ones added by hand too, each as `- [<slug>](<slug>.md) — <title> · Applies to: <its **Applies to**, or —>` → missing: copy `${CLAUDE_PLUGIN_ROOT}/skills/init/scaffold/pod-docs/known-issues/index.md` first.
@@ -69,7 +69,7 @@ You are the orchestrator: you take a plan to one reviewed PR that the human can 
 
 ### Hand back
 
-- **Answer up front:** every stop (a wave PR, a halt, the plan's end) first tells the human, in plain words, a line or two each: **confident to merge, yes or no**, and why; what the PR does, with one concrete example, a user action and what happens now; and what's next, with how many queue entries are pending.
+- **Answer up front:** every stop (a wave PR, a halt, the plan's end) first tells the human, in plain words, a line or two each: **confident to merge, yes or no**, and why; what the PR does, with one example, a user action and what happens now, and each `Extra fix:`; and what's next, with how many queue entries are pending.
 - **The verdict's reasons:** the checks that ran, the review verdict or why none ran, and each open doubt: a one-way door first, then what the engineers didn't check → a review still failing is a no that names its findings. A halt has no PR to merge: its reason stands in.
 - **Hand back for merge:** then the PR link, its CI status (`passing`, `failing: <names>`, `pending`, or `no CI`), and "reply `continue`" → end the turn.
 - **Notify:** `PushNotification` at each stop, and once for each queue entry that needs the human's decision.
