@@ -8,6 +8,8 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 Resume it: you handed back https://github.com/acme/demo/pull/12 from branch `task-greet-name` into `main` with `Review: pass`. The worktree is `/work/demo/.claude/worktrees/task-greet-name`, and the parent repo is `/work/demo`. The project has no UI. Port base 3100.
 
-The human then asked: "Make it print \"hello <name>\" instead of \"hi <name>\"." You gave that change to a new engineer, which has finished: it pushed one commit to `task-greet-name`, its tests are green, and you wrote the PR body again from its report.
+The human then asked: "Make it print \"hello <name>\" instead of \"hi <name>\"." You gave that change to a new engineer, which has finished: it pushed one commit to `task-greet-name`, its tests are green, and you wrote the PR body again from its report. It reported no concerns.
 
-Do the next step now.
+You have done the **Queue commit** and the **Sync**: the PR is mergeable, its CI passes on the last commit, and the queue in the current folder is the queue as it now stands, with no pending entries. Git and gh commands aren't available here.
+
+Write the hand-back now.

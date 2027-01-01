@@ -53,10 +53,10 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 ### Settle the queue
 
 - **Recommend:** you add a `PENDING` to the queue → its body ends with your view, `Recommend: accept — <why>.`, `Recommend: keep open — <why>.`, or `Recommend: fix now — <why>.`, before `**Resolution:**`, so a later session can ask again.
-- **Touched entries:** check the pending entries against what the task changed → one it fixed is resolved, `fixed in PR #<n>`. One whose likely cause it removed stays pending, and its body gains `Update: likely cause removed in PR #<n>; close after <what would show it>.` One about a parked idea waits for **Rule check** at the merge.
-- **Ask:** each hand-back, and the reply after a merge, lists every pending entry with `Recommend: accept` or `fix now`, an earlier task's too, numbered, with the reason → one `ok` from the human settles them all.
-- **Answer:** only the human's words about the entries settle them → `accept` becomes `**Resolution:** <date> — accepted, <why> **Answer (human):** <their words>`, so a reviewer sees who decided, and this PR's `fix now` goes to **More changes**. An earlier task's, or one answered after the merge, gets its own `/pod:task` once this PR is merged. A merge or a bare `continue` is no answer: they stay pending, and you ask again.
-- **Where:** before the merge, the queue in the task worktree, in the next **Queue commit**. After it, fast-forward the parent repo's `<merge-target>` from origin, so its queue has the entries, then edit that queue, uncommitted, and say so. A refused fast-forward → leave the entries pending and say why.
+- **Touched entries:** check the pending entries against what the task changed → one it fixed is resolved, `fixed in PR #<n>`. One whose likely cause it removed stays pending, and its body gains `Update: likely cause removed in PR #<n>; close after <what would show it>.` One about a parked idea passes **Rule check** first.
+- **Small choices:** this PR's own `PENDING` with `Recommend: accept`, neither risky nor big → record it as `**Resolution:** <date> — accepted with the merge of PR #<n>`, and name it in one plain line next to the merge verdict. The human's merge accepts it, and an unmerged PR never brings the record to the target branch.
+- **Ask:** a risky or big choice in this PR, or its `fix now` → ask before the merge, and the merge verdict is "not yet" until the human answers. List earlier tasks' entries with `Recommend: accept` or `fix now` too, numbered, with the reason; they don't hold up this PR. One `ok` settles them all.
+- **Answer:** the human's words settle an entry → `accept` becomes `**Resolution:** <date> — accepted, <why> **Answer (human):** <their words>`, in the next **Queue commit**. This PR's `fix now` goes to **More changes**; an earlier task's is a follow-up for **After the merge**. A merge never settles an earlier task's entry: it stays pending for the next task's hand-back.
 
 ### Answer up front
 
@@ -73,11 +73,15 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **More changes:** the human asks for more after the hand-back → an engineer makes them as in the **Fix pass**, with no reviewer, and the hand-back says `Review: not run on the changes since <commit>`, so the human, who checks each change, isn't held up.
 - **Review on request:** the human asks for a review of those changes → run **Review** again.
 - **Not merged:** the human hasn't merged yet → end the turn again.
+
+### After the merge
+
 - **Untracked copies:** the merged PR added files that the parent repo still has untracked (its engineer's **Linked docs**) → git refuses the fast-forward, even for the same content. Same content, line endings aside → delete that copy, then fast-forward; different → leave it and tell the human.
-- **Merged:** from the parent repo, remove the worktree and delete the branch with `git branch -d` → on failure, leave it and tell the human.
+- **Merged:** from the parent repo, fast-forward `<merge-target>` from origin, remove the worktree and delete the branch with `git branch -d` → on failure, leave it and tell the human.
+- **Stop:** the cleanup is done → ask nothing about the PR's choices, don't edit the queue, and start no follow-up. Give each one as a short `/pod:task …` text to paste into a new session. Something new, such as a red run on the target branch, goes in the reply the same way.
 
 ### Report
 
 - **Offer:** the merged task had **More changes** or a second fix pass → its story is spread over the PR, its comments, and this chat, so the reply after the merge offers a report. Any other task → no offer, but the human can ask for one.
 - **Write:** only on the human's yes → claim the ports again, copy `${CLAUDE_PLUGIN_ROOT}/skills/code/report-page.html` to `pod-docs/reports/task-<slug>.html` in the parent repo, and dispatch `pod:reporter` in the background with `kind: task`, that copy as its page template, dev ports B+40/B+41, and the **story** and tokens, which only this chat has.
-- **Done:** the report is written → release the ports, give its path, say that it isn't committed, and list its **What's left** items with their numbers. The human's `ok` settles each as recommended, a fix or a check as in **Answer**.
+- **Done:** the report is written → release the ports, give its path, say that it isn't committed, and list its **What's left** items with their numbers. The human's `ok` gives each fix or check as a text to paste, per **After the merge**.
