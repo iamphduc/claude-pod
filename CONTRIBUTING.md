@@ -44,13 +44,13 @@ cd pod-flow && claude plugin test .
 
 `check-required-strings.mjs` checks that the rule files still contain each string listed in `.github/scripts/required-strings.txt`: the formats pod-flow, the evals, and other rule files read. It catches a trim that drops a contract. `check-agent-shape.mjs` checks every `agents/*.md` against `docs/templates/agent.md`: the frontmatter, the section order, and the shape of each dispatch field, guardrail, rule, and output field, and that none has a nested bullet. `check-skill-shape.mjs` does the same for `skills/*/SKILL.md` against `docs/templates/skill.md`: the description and emphasis on every skill, and the body shape on the skills in its `CONVERTED` list, which each skill conversion adds to. Both name the file, the line, and the template rule it breaks. A string it can't check is a promised behavior; after a trim, also check that each one the README, `docs/commands.md`, `docs/design.md`, and the changelog describe still has its rule.
 
-Before a release, run the eval cases tagged with each skill the PR changes. A `/pod:code` change also runs `autopilot`; an agent change runs `dispatch`. Run them all only when `evals/_fixtures/` or a template under `skills/init/scaffold/` changes, or every few releases (about $10). The cases use your Claude login, so they aren't in CI. One run per tag:
+Before a release, run only the eval cases that check a behavior the PR changes. Run them all only when a change can reach most of them, such as one to `pod-project.sh` in `evals/_fixtures/`, or every few releases (about $10). The cases use your Claude login, so they aren't in CI. One run per case:
 
 ```
-claude plugin eval . --scaffold --allow-tools Write Edit --ablation none --runs 1 --keep-temp --tag code
+claude plugin eval . --scaffold --allow-tools Write Edit --ablation none --runs 1 --keep-temp --case task-queue-settle
 ```
 
-Each case runs real Claude on a small scratch repo and checks the files it writes, the dispatch it sends, or its answer. A case's `prompt.md` says what it runs, and the comment in each grader says what it checks. A reviewer dispatch and Bash aren't allowed to run, so no reviewer or app starts: those cases check only the dispatch text or the start command in the answer.
+Each case runs real Claude on a small scratch repo and checks the files it writes, the dispatch it sends, or its answer. A case's `prompt.md` says what it runs, and the comment in each grader says what it checks. Use a regex only for an exact format, such as a queue line, a command, or a link, never for free wording: a correct answer in new words fails it. A reviewer dispatch and Bash aren't allowed to run, so no reviewer or app starts: those cases check only the dispatch text or the start command in the answer.
 
 The report shows only each grader's pass or fail, not what the agent said. `--keep-temp` keeps each run's folder, so you can read the agent's answer in `<folder>/out/trace.jsonl` and tell a real failure from a grader that matched the wrong text, without a paid re-run. The tool prints each folder's path and seals it as read-only: to delete one, run `chmod -R u+rwx <folder> && rm -rf <folder>`. The tool scans the whole plugin folder, so keep other git repos, such as a test project, outside it: many nested repos make every run fail with `ENAMETOOLONG` on Windows.
 
