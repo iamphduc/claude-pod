@@ -2,6 +2,11 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.31.0 — 2026-12-31
+
+- **`/pod:task` settles everything before you merge.** After a merge, pod asked you to accept choices that were in the PR you had just merged, and your answer became an uncommitted edit in your repo. Now your merge accepts the PR's small choices: the hand-back names each one next to the merge verdict, and the PR already records it. A risky or big choice is asked before the merge, and the PR isn't ready until you answer. An earlier task's entry still needs your words: a merge never accepts it ([#225](https://github.com/iamphduc/claude-pod/issues/225)).
+- **After the merge, `/pod:task` cleans up and stops.** It doesn't edit the queue, and it starts no follow-up in the old session. You get a short text for each one, to paste into a new session when you want.
+
 ## pod 0.30.0 — 2026-12-31
 
 - **A merged task can get a report.** After you merge a `/pod:task` that you asked to change, or that needed a second fix pass, pod offers one. Say yes, and the reporter writes `pod-docs/reports/task-<slug>.html` in the background, with before and after screenshots, each review round, what you asked for and picked, and the commits no reviewer checked. You can ask for one on any task. Before, that story was spread over the PR, its comments, and the chat, and the screenshots were lost with the session. A task without a report takes no longer than before ([#180](https://github.com/iamphduc/claude-pod/issues/180)).
