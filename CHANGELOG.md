@@ -2,6 +2,13 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.33.0 — 2027-01-01
+
+- **`/pod:task` waits for CI only when the work is done.** Each hand-back that can be a "yes" waits for one CI run, on the last commit. pod works on a draft PR, tests on your machine, and marks the PR ready at the end. Before, each hand-back waited for a commit that changed only the queue: 17.5 minutes in one run. If CI fails or you ask for changes, the PR goes back to draft first. A PR that needs your answer, or whose review still fails, comes back as a draft with no CI wait ([#229](https://github.com/iamphduc/claude-pod/issues/229)).
+- **All tests run on the final code.** Before the PR is ready, pod runs each test that hasn't run since the last change, slow ones too, and names those it couldn't run. Before, end-to-end tests could be skipped after a fix.
+- **CI that skipped every check is not a pass.** When no check ran on the last commit, pod says why. A job that your workflow always skips on a PR doesn't hold up the merge.
+- **To save the CI runs, your workflow must skip drafts:** see [`docs/commands.md`](docs/commands.md#run-ci-once-per-pr) for the lines to add. Without them pod still works, and CI runs on each push as before. A workflow that pod adds from now on has them.
+
 ## pod 0.32.0 — 2027-01-01
 
 - **Agents fix small bugs that users see, too.** Before, pod asked you about every bug whose fix changes what users see, even an obvious one such as text cut off on a phone. Now an engineer fixes it in the same PR, in its own commit, when the cause is known and the fix is a few lines, easy to undo, and can't lose data, weaken security, or change what people pay or are sent. The hand-back names every extra fix, whoever found it, in the server, the page, or a test, so you can object before you merge. Risky and big problems still come to you. This applies to `/pod:task`, `/pod:code`, and `/pod:autopilot`. The cost: a PR can hold a small visible fix that you didn't ask for.
