@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.35.0 — 2027-01-02
+
+- **`/pod:task` stops patching a fix that doesn't work.** When the second review finds several new bugs in code that the first fix pass added, pod first judges that approach. If it isn't sound, the second fix pass takes the code out or replaces it. When that drops something your task asked for, pod asks you first. Before, each bug got its own patch: in one PR, a file that the first fix had added got four bugs in round 2 and two more in round 3, and the review passed only once that code was gone ([#232](https://github.com/iamphduc/claude-pod/issues/232)).
+
 ## pod 0.34.0 — 2027-01-02
 
 - **The final plan PR of `/pod:code` and `/pod:autopilot` is a draft until the plan is closed out.** pod then marks it ready and waits for CI once, so the hand-back says whether CI passed, not `pending`. Before, CI ran again on each fix and on the docs commit at the end. A PR whose review still fails stays a draft. Wave PRs are unchanged ([#229](https://github.com/iamphduc/claude-pod/issues/229)).

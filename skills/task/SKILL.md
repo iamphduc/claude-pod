@@ -49,7 +49,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 - **PR text:** the reviewer reports `BODY` findings, on a `pass` too → correct the PR body yourself, from the diff and the commits, before the hand-back. They never go to the engineer and never start a fix pass or a re-check. The verdict stays in the reviewer's PR comment, never in the body.
 - **Fix pass:** `fix` → a fix pass, at most two in all: an engineer on the build's model in the same worktree and branch (the build engineer if it can still take a message, else a new one), with the task, its **merge-target branch**, its ports and browser, the PR URL, and **review findings** = the `FIX` lines.
 - **Body after a fix:** a fix pass is done → write the PR body again from its report, with its **Door** line and the fix commits (a one-way `undo:` also names them), then run a **Re-check**.
-- **Re-check:** the reviewer again, with `round: 2`, or `3` after the second fix pass, **round-1 head** (the branch head that round 1 reviewed), its findings so far, and each engineer's summary. `fix` → the second fix pass. After the second re-check, hand back, whatever the verdict.
+- **Re-check:** the reviewer again, with `round: 2`, or `3` after the second fix pass, **round-1 head** (the branch head that round 1 reviewed), its findings so far, and each engineer's summary. `fix` → the second fix pass. Several of its findings are in code that the first fix pass added → patch them only if that approach is sound; else the **review findings** open with what to take out or replace. That drops something the task asked for → ask the human first. After the second re-check, hand back, whatever the verdict.
 
 ### Settle the queue
 
