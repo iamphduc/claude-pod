@@ -100,6 +100,8 @@ skills/task/SKILL.md|Review: pass
 skills/task/SKILL.md|Review still failing
 skills/task/SKILL.md|Review: skipped (--no-review)
 # code skill
+skills/code/SKILL.md|**Ready:**
+skills/code/SKILL.md|gh pr ready --undo
 skills/code/SKILL.md|plan: <plan-slug>
 skills/code/SKILL.md|Plan <plan-slug> complete — final merge awaiting
 skills/code/SKILL.md|Reply 'run app' to start the app

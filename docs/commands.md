@@ -62,7 +62,7 @@ Each plan claims its own port range (3000, 3100, …) and records it in the plan
 
 Does the same as `/pod:code`, but merges each wave PR itself and moves on to the next sprint. It **stops and notifies you** when something looks risky: a failed check, an engineer who wouldn't merge its own work, a change that's hard to undo, or a limit you set. If a question comes up, it notifies you and keeps going with a default. Running it means you agree to the auto-merges.
 
-Autopilot never merges the final PR to `main`. At the end it opens that PR, has it reviewed, and stops for you to merge it, so nothing nobody read reaches `main` overnight. After you merge, reply `continue` (or run `/pod:autopilot` again) and pod cleans up the plan branch.
+Autopilot never merges the final PR to `main`. At the end it opens that PR, has it reviewed, and stops for you to merge it, so nothing nobody read reaches `main` overnight. That PR is a draft until the plan is closed out. Then pod marks it ready, waits for CI once, and fixes a failed check itself, within its limit of two fix passes. [Your workflow must skip drafts](#run-ci-once-per-pr) for this to save CI runs. After you merge, reply `continue` (or run `/pod:autopilot` again) and pod cleans up the plan branch.
 
 CI is optional but recommended. With CI, every check must pass before a merge. The full rules are in [`skills/autopilot/policy.md`](../skills/autopilot/policy.md).
 

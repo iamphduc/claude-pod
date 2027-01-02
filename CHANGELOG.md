@@ -2,6 +2,13 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.34.0 — 2027-01-02
+
+- **The final plan PR of `/pod:code` and `/pod:autopilot` is a draft until the plan is closed out.** pod then marks it ready and waits for CI once, so the hand-back says whether CI passed, not `pending`. Before, CI ran again on each fix and on the docs commit at the end. A PR whose review still fails stays a draft. Wave PRs are unchanged ([#229](https://github.com/iamphduc/claude-pod/issues/229)).
+- **pod fixes a failed CI on the final PR itself.** The PR goes back to draft, an engineer gets the failed checks, and the reviewer checks the fix. This counts toward the limit of two fix passes. When both are used, the hand-back names the failed checks.
+- **pod doesn't wait for CI on a `Review fixes` PR.** The final PR's CI covers the same code.
+- **Slow tests run again after a fix pass,** before the plan is closed out. Before, end-to-end tests could be skipped after a fix.
+
 ## pod 0.33.0 — 2027-01-01
 
 - **`/pod:task` waits for CI only when the work is done.** Each hand-back that can be a "yes" waits for one CI run, on the last commit. pod works on a draft PR, tests on your machine, and marks the PR ready at the end. Before, each hand-back waited for a commit that changed only the queue: 17.5 minutes in one run. If CI fails or you ask for changes, the PR goes back to draft first. A PR that needs your answer, or whose review still fails, comes back as a draft with no CI wait ([#229](https://github.com/iamphduc/claude-pod/issues/229)).
