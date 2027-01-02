@@ -1,6 +1,6 @@
 # PR body
 
-Every PR pod opens uses this body: `/pod:code` writes the wave, `Review fixes`, and final plan PRs, and `/pod:task` the task PR. Write it with `gh pr create --body-file` or `gh pr edit --body-file`. When the code changes (a fix pass, a new head), or a plan PR gets its review verdict, write the whole body again: it describes the end state, never a log of edits. A task PR's verdict stays in the reviewer's PR comment.
+Every PR pod opens uses this body: `/pod:code` writes the wave, `Review fixes`, and final plan PRs, and `/pod:task` the task PR. Write it with `gh pr create --body-file` or `gh pr edit --body-file`, from a file in a new folder of your own (`mktemp -d`): other sessions share `/tmp`, and a name such as `/tmp/pr1-body.md` can be theirs. When the code changes (a fix pass, a new head), or a plan PR gets its review verdict, write the whole body again: it describes the end state, never a log of edits. A task PR's verdict stays in the reviewer's PR comment.
 
 ```markdown
 <Door line>
