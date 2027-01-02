@@ -81,6 +81,20 @@ One engineer builds the change test-first, the reviewer checks it, and you merge
 
 The hand-back first answers three questions: is pod confident you can merge, and why, the PR's CI included; what the PR does, with one example; and what comes next. Next to the merge answer, it names each small choice made in the PR: your merge accepts them. A risky or big choice needs your answer first, and until then pod says not to merge yet. It also lists earlier tasks' open queue entries that need your answer, each with pod's recommendation. Reply `ok` to settle them all, or answer them one by one. An earlier entry you don't answer stays open, and pod asks again at the next task.
 
+<a id="run-ci-once-per-pr"></a>**CI runs once, at the end.** pod opens the PR as a draft and tests on your machine while it works. When everything is done, it marks the PR ready, waits for CI once, and hands back. If CI fails or you ask for changes, the PR goes back to draft until they're done. A PR that waits for your answer, or whose review still fails, comes back as a draft, without a CI wait. For this to save CI runs, your workflow must skip drafts. Add these lines:
+
+```yaml
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  test:
+    if: github.event.pull_request.draft != true
+```
+
+Add both parts: without `ready_for_review`, CI never runs on the final commit, and pod won't say that you can merge. Without either, CI runs on each push as before, and pod waits only for the last run. The workflow that `/pod:init` adds on request has them already.
+
 After you merge, reply `continue`. pod cleans up and stops. If work is left, it gives you a short text for each follow-up, to paste into a new session.
 
 After you merge a task that went back and forth (you asked for changes, or the review needed a second fix pass), pod offers a report. Say yes, and the **reporter** writes `pod-docs/reports/task-<slug>.html` in the background, in the same short form as a plan's: before and after screenshots, each review round, what you asked for and picked, and what no reviewer checked. For any other task, ask for one. Keep the session open until it's done, or resume the session later and ask then.
