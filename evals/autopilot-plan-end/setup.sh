@@ -26,6 +26,28 @@ Let users add friends.
 |--------|------|--------|------------|
 | one | Friends list | done | — |
 PLAN
+# Two extra fixes, recorded only in the sprint doc's Slice log and not in the prompt.
+cat > pod-docs/sprints/archive/one.md <<'SPRINT'
+# Sprint: One
+
+_From plan: pod-docs/plans/friends.md · Slug: one · Status: archived · Generated: 2026-10-18_
+
+## Status board
+
+| Wave | Slice | Title | Branch | PR | Status | Depends on |
+|------|-------|-------|--------|----|--------|------------|
+| 1 | A1 | Friends list | one-A1 | merged | done | — |
+| 2 | A2 | Add a friend | one-A2 | merged | done | A1 |
+
+## Sprint summary
+
+- **Synced with merge-target:** up to date
+- **Slices shipped:** A1, A2
+- **Queue entries:** resolved 0, deferred 0
+- **Slice log:**
+  - `A1: sonnet · not checked nothing · test-first yes · runtime /friends · 1 NOTEs · extra fixes the sign-in button was cut off on phones, 9f2e5ff · time lost none`
+  - `A2: sonnet · not checked nothing · test-first yes · runtime /friends · 1 NOTEs · extra fixes the server answered 200 for a missing page, 2c4871a · time lost none`
+SPRINT
 printf '<html><title>Friends report</title></html>\n' > pod-docs/reports/friends.html
 printf 'console.log("hi")\n' > src/server.js
 pod_commit
