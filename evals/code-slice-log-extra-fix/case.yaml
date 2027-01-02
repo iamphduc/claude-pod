@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: code-slice-log-extra-fix
+tags: [code]
+context:
+  scaffold_script: setup.sh

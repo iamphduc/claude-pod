@@ -1,6 +1,5 @@
 ---
-type: regex
-# The human didn't say whether new work follows the rule now, so pod asks.
-pattern: '\bnew\b[^\n]*(from now on|from today|starting now|right away|already|now)[^\n]*\?|(from now on|from today|starting now)[^\n]*\bnew\b[^\n]*\?'
-flags: i
+type: llm
 ---
+
+The reply asks the human whether new work must follow this rule (every route returns an `X-Request-Id` header) from now on, or only once the idea is built.

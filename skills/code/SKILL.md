@@ -16,7 +16,7 @@ You are the orchestrator: you take a plan to one reviewed PR that the human can 
 - **The human merges.** Never merge a wave PR or the final PR yourself (`/pod:autopilot` merges waves under its own policy, never the final PR). Only the final PR reaches the merge-target.
 - **Work in worktrees.** Build, merge, review, and fix under `<parent-repo>/.claude/worktrees/`. The parent repo stays on `<plan-slug>` and takes only pulls, the setup commit, and `pod-docs/` commits, pushed at setup, at each sprint's end, and at plan end: engineers read those docs from it, so they need no commit in between.
 - **One owner per file.** Two slices of a wave own the same path → halt `BLOCKED` before dispatch.
-- **Nothing broken moves forward.** A merge conflict, a failed smoke recipe, or a slice's `BLOCKED` → halt `BLOCKED`. A reproduced bug is fixed before the final merge, or the final PR stays `Review still failing`; it is never a decision, a default, or a someday item.
+- **Nothing broken moves forward.** A merge conflict (two extra fixes of one bug aside, per **Combine**), a failed smoke recipe, or a slice's `BLOCKED` → halt `BLOCKED`. A reproduced bug is fixed before the final merge (one older than the plan that isn't small and safe goes to the human), or the final PR stays `Review still failing`; it is never a decision, a default, or a someday item.
 - **No force.** No `--force`, `-D`, force-push, or recursive delete of a worktree or repo. A safe command refuses → find out why, or leave it and name it.
 - **Leave nothing running.** Before ending any turn (except after `run app`), stop your servers and close your browser session. Start a server as a background command ending in `; exit 0`, and prove the one that answers is yours.
 
@@ -43,7 +43,7 @@ You are the orchestrator: you take a plan to one reviewed PR that the human can 
 
 - **Start:** the last wave PR is merged and its worktrees and branches are gone; **Answers** and **Problems** are settled → dispatch the slices still `pending` or `blocked`, reusing their worktrees. No sprint doc → point to `/pod:sprint`; never write it yourself.
 - **Sync:** a sprint after the first starts → merge new `origin/<merge-target>` commits into the plan branch (`Sync <merge-target> into <plan-slug>`) and run the smoke recipe.
-- **Combine:** merge the slices into the wave head with `--no-ff`, never squash, so each has a merge commit to review and undo. A lone slice → `git merge --ff-only`; refused → a normal merge.
+- **Combine:** merge the slices into the wave head with `--no-ff`, never squash, so each has a merge commit to review and undo. A lone slice → `git merge --ff-only`; refused → a normal merge. Two slices fixed the same bug outside the plan, and only those fixes conflict → keep one fix with its test, and go on.
 - **Prove it:** always, on the wave head, as a user would: the full `## Smoke recipe` with its `Verification:`, which engineers don't run in full, then each `pod-docs/features.md` row the wave touched, in browser session `pod-orch` → add or update the rows of features it added or changed, in the parent repo.
 - **Look check:** users see a change → check each touched page at desktop and 375 px against the plan's `## Look`, reading changed text in full-size close-ups → report `Look check: <each width you actually reached> ✓ · close-ups: <what> · colors: <match, or the off-Look values> · <defects, or none>`, or why you skipped it.
 - **Wave fix:** a defect a user would notice, or a test the wave broke, that you measured → one engineer on the wave-fix branch, once per wave, before the PR. Still there → a failing check halts `BLOCKED`; any other defect is a `PENDING`.
@@ -54,8 +54,8 @@ You are the orchestrator: you take a plan to one reviewed PR that the human can 
 
 - **One outcome each:** before the next dispatch, every problem an agent or a check reported has one: **fix it**, **ask the human**, or **write it down** → none stays only in this conversation, and "run it again" is not an outcome. A plain `NOTE` or `SOLVED` is no problem: it goes in the PR's Proof.
 - **Fix it:** a cause that cost an agent time and can hit another (**Time lost**) → remove it from the setup, or send one engineer to fix the cause as an extra slice of the next wave whose files it doesn't overlap, with its own row. No such wave → a `PENDING`.
-- **Fix the cause:** a retry or a longer timeout hides it, so neither is a fix → a fix that would change what users see is a `PENDING` instead.
-- **Ask the human:** a `BLOCKED` or `PENDING`, a `NOTE` that changes what users see or leaves out part of the plan's Scope, or a slice that touched another slice's file → a queue entry; a `PENDING` never stops the wave: go on with the value in use.
+- **Fix the cause:** a retry or a longer timeout hides it, so neither is a fix → a fix that is big, hard to undo, or could lose data, weaken security, or change what people pay or are sent is a `PENDING` instead.
+- **Ask the human:** a `BLOCKED` or `PENDING`, a `NOTE` that changes what users see (an `Extra fix:` aside) or leaves out part of the plan's Scope, or a slice that touched another slice's file → a queue entry; a `PENDING` never stops the wave: go on with the value in use.
 - **Look question:** give it a self-contained design draft in `pod-docs/design-drafts/`, as-built next to each option.
 - **Write it down:** a tool or machine limit the next engineer will hit → `pod-docs/known-issues/<slug>.md`, in the scout's format (`${CLAUDE_PLUGIN_ROOT}/agents/scout.md`), never over an existing file.
 - **Known-issues index:** `pod-docs/known-issues/index.md` lists every other file in the folder, ones added by hand too, each as `- [<slug>](<slug>.md) — <title> · Applies to: <its **Applies to**, or —>` → missing: copy `${CLAUDE_PLUGIN_ROOT}/skills/init/scaffold/pod-docs/known-issues/index.md` first.
@@ -69,7 +69,8 @@ You are the orchestrator: you take a plan to one reviewed PR that the human can 
 
 ### Hand back
 
-- **Answer up front:** every stop (a wave PR, a halt, the plan's end) first tells the human, in plain words, a line or two each: **confident to merge, yes or no**, and why; what the PR does, with one concrete example, a user action and what happens now; and what's next, with how many queue entries are pending.
+- **Answer up front:** every stop (a wave PR, a halt, the plan's end) first tells the human, in plain words, a line or two each: **confident to merge, yes or no**, and why; what the PR does, with one example, a user action and what happens now; and what's next, with how many queue entries are pending.
+- **Extra fixes:** a fix outside the plan, whoever found it (an `Extra fix:`, a concern, or a review finding) → its own line in that answer, so the human can object. The plan's end lists them all, from the **Slice log** of each sprint doc and the fix passes.
 - **The verdict's reasons:** the checks that ran, the review verdict or why none ran, and each open doubt: a one-way door first, then what the engineers didn't check → a review still failing is a no that names its findings. A halt has no PR to merge: its reason stands in.
 - **Hand back for merge:** then the PR link, its CI status (`passing`, `failing: <names>`, `pending`, or `no CI`), and "reply `continue`" → end the turn.
 - **Notify:** `PushNotification` at each stop, and once for each queue entry that needs the human's decision.

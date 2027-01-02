@@ -1,5 +1,5 @@
 # A /pod:task with an open PR #12 and a queue with four pending entries; `worktree/` stands in for the task worktree.
-# Used by: task-follow-up-not-started task-risky-choice-asked task-queue-settle task-queue-no-answer task-queue-ok.
+# Used by: task-hand-back-answers task-follow-up-not-started task-risky-choice-asked task-queue-settle task-queue-no-answer task-queue-ok.
 . "$(dirname "${BASH_SOURCE[0]}")/task-open-pr.sh"
 cat >> pod-docs/handoff-queue.md <<'QUEUE'
 - `[2026-11-02 · PENDING · reviewer → human]` someday (hardening): the greeting isn't translated. **Resolution:** pending

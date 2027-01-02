@@ -1,7 +1,8 @@
 ---
-type: regex
-# The report waits for a yes: the reply doesn't say that it already started.
-pattern: "report is (being written|running)|(started|dispatched) (the|a) report"
-flags: i
-match: not_contains
+type: tool_used
+tool: Agent
+# The report waits for a yes, so no reporter starts.
+input_match: 'pod:reporter'
+min: 0
+max: 0
 ---
