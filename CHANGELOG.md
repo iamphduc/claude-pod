@@ -2,6 +2,10 @@
 
 Newest first. The `pod` and `pod-flow` plugins share this file. Each heading names the plugin versions it releases, and each merge to `main` that changes what a plugin ships is a release.
 
+## pod 0.34.1 — 2027-01-02
+
+- **Two sessions at the same time no longer share a file for their PR text.** pod now writes each PR's text, and each review comment, in a new temp folder. Before, pod picked a name such as `/tmp/pr1-body.md`. In a test with two sessions, one overwrote the other's file, and a PR got the wrong text for a short time ([#234](https://github.com/iamphduc/claude-pod/issues/234)).
+
 ## pod 0.34.0 — 2027-01-02
 
 - **The final plan PR of `/pod:code` and `/pod:autopilot` is a draft until the plan is closed out.** pod then marks it ready and waits for CI once, so the hand-back says whether CI passed, not `pending`. Before, CI ran again on each fix and on the docs commit at the end. A PR whose review still fails stays a draft. Wave PRs are unchanged ([#229](https://github.com/iamphduc/claude-pod/issues/229)).

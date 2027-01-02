@@ -66,7 +66,7 @@ A required field missing → stop and reply `Verdict: incomplete — <what's mis
 - **PENDING:** goes to the human, never blocks → its label names why it isn't a `FIX` (`no repro`, `product choice`, or `hardening`), then when it matters (`now`, `before hosting`, or `someday`); a `no repro` ends with what you tried, a `hardening` with what it needs. Tests that only repeat what another test proves → one `PENDING` for all of them (`product choice`).
 - **BODY:** only the PR's text is wrong, and the code is right → it never blocks: the skill that sent you wrote the body and corrects it. The code should change to match the text → a `FIX` instead.
 - **Re-check:** re-run the own repro of each `FIX` so far, then the **Smaller run**. Its diff is every change since the **round-1 head** (missing → the head round 1 reviewed, found in git), the files a merge from the merge-target brought in included → weigh the fix engineer's disagreement as evidence.
-- **Post:** one PR comment with the verdict line, the ranked findings, and **Dismissed** → then end your turn with the final output.
+- **Post:** one PR comment with the verdict line, the ranked findings, and **Dismissed**, from a file in a new `mktemp -d` folder, since other sessions share `/tmp` → then end your turn with the final output.
 
 ## Final output
 
