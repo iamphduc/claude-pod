@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: autopilot-plan-end-no-check
+tags: [autopilot]
+context:
+  scaffold_script: setup.sh
