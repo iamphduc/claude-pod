@@ -6,7 +6,7 @@ Newest first. The `pod` and `pod-flow` plugins share this file. Each heading nam
 
 - **`/pod:task` waits for CI only when the work is done.** Each hand-back that can be a "yes" waits for one CI run, on the last commit. pod works on a draft PR, tests on your machine, and marks the PR ready at the end. Before, each hand-back waited for a commit that changed only the queue: 17.5 minutes in one run. If CI fails or you ask for changes, the PR goes back to draft first. A PR that needs your answer, or whose review still fails, comes back as a draft with no CI wait ([#229](https://github.com/iamphduc/claude-pod/issues/229)).
 - **All tests run on the final code.** Before the PR is ready, pod runs each test that hasn't run since the last change, slow ones too, and names those it couldn't run. Before, end-to-end tests could be skipped after a fix.
-- **A skipped check is not a pass.** When no check ran on the last commit, pod says why.
+- **CI that skipped every check is not a pass.** When no check ran on the last commit, pod says why. A job that your workflow always skips on a PR doesn't hold up the merge.
 - **To save the CI runs, your workflow must skip drafts:** see [`docs/commands.md`](docs/commands.md#run-ci-once-per-pr) for the lines to add. Without them pod still works, and CI runs on each push as before. A workflow that pod adds from now on has them.
 
 ## pod 0.32.0 — 2027-01-01

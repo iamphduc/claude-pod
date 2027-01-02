@@ -95,7 +95,7 @@ skills/task/SKILL.md|kind: task
 skills/task/SKILL.md|**Draft:**
 skills/task/SKILL.md|gh pr ready --undo
 skills/task/SKILL.md|**Ready:**
-skills/task/SKILL.md|a skipped check is not a pass
+skills/task/SKILL.md|CI with every check skipped is not a pass
 skills/task/SKILL.md|Review: pass
 skills/task/SKILL.md|Review still failing
 skills/task/SKILL.md|Review: skipped (--no-review)

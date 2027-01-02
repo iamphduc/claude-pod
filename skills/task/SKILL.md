@@ -62,7 +62,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 ### Answer up front
 
 - **Why:** after a hand-back, the human most often asks whether to merge, what the PR does, and what's next → each hand-back answers all three first, a line or two each, as results in plain words, not a fixed format.
-- **Merge verdict:** confident to merge, yes or no, and why: the checks run, and any that couldn't, the PR's CI on its last commit, the review verdict, and each open doubt → a skipped check is not a pass, and a failed one is a **Fix pass**; `Review still failing` is a no that names its findings; `--no-review` says no review backs it; commits made since the last review are a doubt, named by ID.
+- **Merge verdict:** confident to merge, yes or no, and why: the checks run, and any that couldn't, the PR's CI on its last commit, the review verdict, and each open doubt → CI with every check skipped is not a pass, and a failed check is a **Fix pass**, with no re-check after `--no-review`; `Review still failing` is a no that names its findings; `--no-review` says no review backs it; commits made since the last review are a doubt, named by ID.
 - **Plain summary:** what the PR does, with one concrete example, a user action and what happens now → never a file list. Then one line for each fix outside the task, whoever found it (an `Extra fix:`, a concern, or a review finding), in the server, the page, or a test, so the human can object before the merge.
 - **What's next:** the next item, and how many pending queue entries remain → `none left` when the queue is empty.
 
@@ -70,7 +70,7 @@ Make one change into the branch the human is on, outside a plan's waves: one eng
 
 - **Hand back:** the PR URL and the branch it goes into; `Review: pass`, `Review still failing` with its `FIX` findings, `Review: skipped (--no-review)`, or `Review: not run on the changes since <commit>`; any `BLOCKED` the engineer reported; and that the worktree is kept, so the human can merge, fix by hand, or ask for more changes before replying `continue`.
 - **Queue commit:** just before each hand-back, write this task's queue entries in the task worktree and settle the others per **Settle the queue** → one `docs(queue): …` commit on the task branch, then **Sync**; a later round adds one new commit, never one per entry.
-- **Ready:** only CI is missing for a yes → after the **Queue commit** and its **Sync**, run the tests that haven't run on this code, slow ones too, then `gh pr ready`, and wait for CI. Anything else is missing → hand back the draft now.
+- **Ready:** only CI, if the project has any, is missing for a yes → after the **Queue commit** and its **Sync**, run the tests that haven't run on this code, slow ones too, then `gh pr ready`, and wait for CI. Anything else is missing → hand back the draft now, and say that it is one.
 - **Conflict:** a **Sync** merge stops on a conflict → only in `pod-docs/handoff-queue.md`, keep both sides' entries, an entry that one side settled only as settled, and commit the merge; in any other file, `git merge --abort` and hand back `Conflict with <merge-target> in <files>`, never a PR that is ready to merge.
 - **More changes:** the human asks for more after the hand-back → an engineer makes them as in the **Fix pass**, with no reviewer, and the hand-back says `Review: not run on the changes since <commit>`, so the human, who checks each change, isn't held up.
 - **Review on request:** the human asks for a review of those changes → run **Review** again.
